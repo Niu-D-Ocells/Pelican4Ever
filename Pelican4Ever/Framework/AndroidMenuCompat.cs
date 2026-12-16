@@ -66,7 +66,9 @@ namespace Pelican4Ever.Framework
             ReadMember<ClickableComponent>(menu, "demolishButton");
 
         public static bool IsCarpenterReadOnly(CarpenterMenu? menu) =>
-            ReadMember(menu, "readOnly");
+            ReadMember<bool>(menu, "readOnly", out bool value)
+                ? value
+                : ReadMember(menu, "_readOnly");
 
         public static int GetCarpenterBlueprintCount(CarpenterMenu? menu)
         {
@@ -170,8 +172,13 @@ namespace Pelican4Ever.Framework
 
             Type type = instance.GetType();
             PropertyInfo? prop = type.GetProperty(name, MemberFlags);
-            if (prop != null && prop.GetIndexParameters().Length == 0)
-                return prop.GetValue(instance);
+            if (prop != null
+                && prop.CanRead
+                && prop.GetIndexParameters().Length == 0
+                && prop.GetGetMethod(nonPublic: true) is { } getter)
+            {
+                return getter.Invoke(instance, null);
+            }
 
             FieldInfo? field = type.GetField(name, MemberFlags);
             return field?.GetValue(instance);
