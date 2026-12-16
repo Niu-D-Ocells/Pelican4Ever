@@ -3105,6 +3105,8 @@ namespace Pelican4Ever.Modules
                 {
                     var sheetOutdoors = MapCloneHelper.GetOutdoorsTileSheet(hostMap) ?? sampleTile?.TileSheet;
                     ApplyFarmWestPassageArtisanFinishes(hostMap, westPassage, sheetOutdoors);
+                    if (hostMap != null && sheetOutdoors != null)
+                        ApplyHostFarmHandRetouches(hostMap, sheetOutdoors, westPassageActive: true);
                 }
 
                 int maxWestX = string.Equals(locName, HostPlazaLayout.HostFarm, StringComparison.OrdinalIgnoreCase) ? 7 : 5;
