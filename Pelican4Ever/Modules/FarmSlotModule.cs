@@ -1546,7 +1546,7 @@ namespace Pelican4Ever.Modules
         private static void ApplyHostFarmHandRetouches(xTile.Map hostMap, xTile.Tiles.TileSheet sheet, bool westPassageActive)
         {
             foreach (HostFarmRetouch r in HostFarmRetouches.For(westPassageActive))
-                ApplyHandRetouchedTile(hostMap, sheet, r.Layer, r.X, r.Y, r.TileIndex);
+                MapCloneHelper.ApplyHandRetouchedTile(hostMap, sheet, r.Layer, r.X, r.Y, r.TileIndex);
         }
 
         /// <summary>
@@ -1562,25 +1562,8 @@ namespace Pelican4Ever.Modules
                     ? defaultSheet
                     : bridgeMap.GetTileSheet(r.TileSheetId);
                 if (sheet != null)
-                    ApplyHandRetouchedTile(bridgeMap, sheet, r.Layer, r.X, r.Y, r.TileIndex);
+                    MapCloneHelper.ApplyHandRetouchedTile(bridgeMap, sheet, r.Layer, r.X, r.Y, r.TileIndex);
             }
-        }
-
-        private static void ApplyHandRetouchedTile(xTile.Map map, xTile.Tiles.TileSheet sheet, string layerName, int x, int y, int tileIndex)
-        {
-            xTile.Layers.Layer? layer = map.GetLayer(layerName);
-            if (layer == null || x < 0 || x >= layer.LayerWidth || y < 0 || y >= layer.LayerHeight)
-                return;
-
-            // Como en Tiled: se cambia el gráfico y se conservan las propiedades de la casilla (p. ej. Type=Dirt, Passable=F)
-            xTile.Tiles.Tile? previous = layer.Tiles[x, y];
-            var tile = new xTile.Tiles.StaticTile(layer, sheet, xTile.Tiles.BlendMode.Alpha, tileIndex);
-            if (previous != null)
-            {
-                foreach (var property in previous.Properties)
-                    tile.Properties[property.Key] = property.Value;
-            }
-            layer.Tiles[x, y] = tile;
         }
 
         /// <summary>

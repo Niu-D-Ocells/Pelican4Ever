@@ -3744,6 +3744,54 @@ namespace Pelican4Ever.Framework
                     ? string.Join(" ", additions)
                     : $"{existingWarp.TrimEnd()} {string.Join(" ", additions)}";
             }
+
+            // Retoques hechos en Tiled sobre Town_Pelican4Ever.tmx (traslado del gate noreste a y=66..67,
+            // cierre de y=81..82 y corredor este del Museo y=92..93 sin muros invisibles).
+            TileSheet? landscapeSheet = townMap.GetTileSheet("Landscape") ?? grassSheet;
+            foreach (TownRetouch r in TownRetouches.All)
+            {
+                if (r.TileIndex is not { } tileIndex)
+                {
+                    Layer? layer = townMap.GetLayer(r.Layer);
+                    if (layer != null && r.X >= 0 && r.X < layer.LayerWidth && r.Y >= 0 && r.Y < layer.LayerHeight)
+                        layer.Tiles[r.X, r.Y] = null;
+                    continue;
+                }
+
+                TileSheet? sheet = string.IsNullOrEmpty(r.TileSheetId)
+                    ? landscapeSheet
+                    : townMap.GetTileSheet(r.TileSheetId);
+                if (sheet != null)
+                    ApplyHandRetouchedTile(townMap, sheet, r.Layer, r.X, r.Y, tileIndex);
+            }
+
+            // Sellar en el borde este las casillas abiertas inmediatamente debajo del gate noreste (y=68..69)
+            // para evitar salir del borde sin warp fuera de las filas 66..67.
+            int eastEdgeX = width - 1;
+            for (int y = HostPlazaLayout.TownEastBlacksmithGateFirstRow + HostPlazaLayout.TownEastBlacksmithGateRowCount;
+                 y <= HostPlazaLayout.TownEastBlacksmithGateFirstRow + HostPlazaLayout.TownEastBlacksmithGateRowCount + 1;
+                 y++)
+            {
+                if (y >= 0 && y < backLayer.LayerHeight && backLayer.Tiles[eastEdgeX, y] is { } edgeTile)
+                    edgeTile.Properties["Passable"] = "F";
+            }
+        }
+
+        internal static void ApplyHandRetouchedTile(Map map, TileSheet sheet, string layerName, int x, int y, int tileIndex)
+        {
+            Layer? layer = map.GetLayer(layerName);
+            if (layer == null || x < 0 || x >= layer.LayerWidth || y < 0 || y >= layer.LayerHeight)
+                return;
+
+            // Como en Tiled: se cambia el gráfico y se conservan las propiedades de la casilla (p. ej. Type=Dirt, Passable=F)
+            Tile? previous = layer.Tiles[x, y];
+            var tile = new StaticTile(layer, sheet, BlendMode.Alpha, tileIndex);
+            if (previous != null)
+            {
+                foreach (var property in previous.Properties)
+                    tile.Properties[property.Key] = property.Value;
+            }
+            layer.Tiles[x, y] = tile;
         }
 
         private static void SetGrassTile(Layer backLayer, TileSheet outdoorsSheet, int x, int y, int tileIndex = TerrainTileClassifier.SunnyGrassTileIndex)

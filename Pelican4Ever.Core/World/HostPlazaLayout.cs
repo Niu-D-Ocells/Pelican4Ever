@@ -35,13 +35,13 @@ namespace Pelican4Ever.Core.World
         public const int MaxBridges = 15;
         public const int MaxWestBridges = 3;
 
-        // Hallazgo empírico sobre Maps/Town.xnb (130x110) mediante TownInspect:
-        // - Este-Herrería (puentes pares 4,6,8,10,12,14): filas y=81..82 (inmediatamente al este de la herrería de Clint).
+        // Hallazgo empírico sobre Maps/Town.xnb (130x110) mediante TownInspect y retoque TMX (2026-12-16):
+        // - Este-Herrería / Noreste (puentes pares 4,6,8,10,12,14): filas y=66..67 (al norte de la vía y de la herrería de Clint).
         // - Este-Museo (puentes impares 5,7,9,11,13,15): filas y=92..93 (inmediatamente al este del Museo).
-        public const int TownEastBlacksmithGateFirstRow = 81;
+        public const int TownEastBlacksmithGateFirstRow = 66;
         public const int TownEastBlacksmithGateRowCount = 2;
         public const int TownEastBlacksmithArrivalX = 128;
-        public const int TownEastBlacksmithArrivalY = 81;
+        public const int TownEastBlacksmithArrivalY = 66;
 
         public const int TownEastMuseumGateFirstRow = 92;
         public const int TownEastMuseumGateRowCount = 2;

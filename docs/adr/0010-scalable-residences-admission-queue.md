@@ -105,7 +105,7 @@ Si no se cumple, 64 queda marcado como experimental y 32 como máximo soportado.
 ## Hallazgos empíricos de implementación
 
 1. **`Maps/Town.xnb` (130×110):**
-   * **Gate Este-Herrería (puentes pares `4, 6, 8, 10, 12, 14`):** filas `y = 81..82`, tallando `x = 111..129` con hierba transitable y warps en `x = 130` hacia `Pelican4Ever_Bridge_4 (1, 23..24)`. Retorno a `Town` en `(128, 81)` mirando al oeste.
+   * **Gate Este-Herrería / Noreste (puentes pares `4, 6, 8, 10, 12, 14`):** filas `y = 66..67` *(trasladado desde `81..82` el `2026-12-16`)*, tallando `x = 111..129` con hierba transitable y warps en `x = 130` hacia `Pelican4Ever_Bridge_4 (1, 23..24)`. Retorno a `Town` en `(128, 66)` mirando al oeste.
    * **Gate Este-Museo (puentes impares `5, 7, 9, 11, 13, 15`):** filas `y = 92..93`, tallando `x = 111..129` con hierba transitable y warps en `x = 130` hacia `Pelican4Ever_Bridge_5 (1, 23..24)`. Retorno a `Town` en `(128, 92)` mirando al oeste.
 2. **Desconexión voluntaria frente a caída de red:** `LidgrenClient.disconnect(neatly = true)` envía `OutgoingMessage` tipo `19` (`Multiplayer.disconnecting`) antes de cerrar el socket; las caídas de red y timeouts no lo envían.
 3. **Puentes `1..3` sin `AlwaysActive`:** la auditoría confirmó que ningún módulo depende de sincronizar `Pelican4Ever_Bridge_1..3` en clientes fuera de ellos; todos los puentes `1..15` quedan registrados con `AlwaysActive = false`.

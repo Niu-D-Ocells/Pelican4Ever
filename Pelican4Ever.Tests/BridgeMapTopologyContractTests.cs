@@ -59,7 +59,7 @@ namespace Pelican4Ever.Tests
             Assert.Contains(snapshot32.Maps, m => m.Id == "Town" && m.Kind == "town_anchor");
             Assert.Contains(snapshot32.Maps, m => m.Id == "Pelican4Ever_Bridge_4" && m.Chain == "east_blacksmith");
             Assert.Contains(snapshot32.Maps, m => m.Id == "Pelican4Ever_Bridge_5" && m.Chain == "east_museum");
-            Assert.Contains(snapshot32.Warps, w => w.Kind == "town_gate" && w.OriginMap == "Town" && w.OriginX == 130 && w.OriginY == 81 && w.DestinationMap == "Pelican4Ever_Bridge_4");
+            Assert.Contains(snapshot32.Warps, w => w.Kind == "town_gate" && w.OriginMap == "Town" && w.OriginX == 130 && w.OriginY == HostPlazaLayout.TownEastBlacksmithGateFirstRow && w.DestinationMap == "Pelican4Ever_Bridge_4");
             Assert.Contains(snapshot32.Warps, w => w.Kind == "town_gate" && w.OriginMap == "Town" && w.OriginX == 130 && w.OriginY == 92 && w.DestinationMap == "Pelican4Ever_Bridge_5");
             Assert.Empty(BridgeMapTopologyBuilder.Validate(snapshot32));
 
