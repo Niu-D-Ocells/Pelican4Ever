@@ -205,6 +205,7 @@ namespace Pelican4Ever.Framework
         {
             RawHelper.GameContent.InvalidateCache("Data/Locations");
             RawHelper.GameContent.InvalidateCache("Data/Objects");
+            RawHelper.GameContent.InvalidateCache("Data/Minecarts");
             RawHelper.GameContent.InvalidateCache("Data/Events/Farm");
             RawHelper.GameContent.InvalidateCache("Characters/Dialogue/Marnie");
             RawHelper.GameContent.InvalidateCache(asset =>

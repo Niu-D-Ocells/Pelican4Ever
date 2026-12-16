@@ -286,13 +286,21 @@ namespace Pelican4Ever.Tests
 
                 CoreI18n.Current = en;
                 Assert.Equal("Host Farm", PlazaCatalogFormatter.GetLocationDisplayName("Farm"));
-                Assert.Equal("Bridge 1", PlazaCatalogFormatter.GetLocationDisplayName("Pelican4Ever_Bridge_1"));
+                Assert.Equal("West Bridge", PlazaCatalogFormatter.GetLocationDisplayName("Pelican4Ever_Bridge_1"));
+                Assert.Equal("Far West Bridge", PlazaCatalogFormatter.GetLocationDisplayName("Pelican4Ever_Bridge_2"));
+                Assert.Equal("East Bridge (Blacksmith)", PlazaCatalogFormatter.GetLocationDisplayName("Pelican4Ever_Bridge_4"));
+                Assert.Equal("East Bridge (Museum)", PlazaCatalogFormatter.GetLocationDisplayName("Pelican4Ever_Bridge_5"));
+                Assert.Equal("West Bridge", en.Get("minecart.plaza_destination"));
                 Assert.Equal("Plot 01 (Host Farm - North West)", PlazaCatalogFormatter.GetDoorDescription("Farm_Portal_01"));
                 Assert.Equal("Plot 05 (Bridge 1 - North Left)", PlazaCatalogFormatter.GetDoorDescription("Farm_Portal_05"));
 
                 CoreI18n.Current = es;
                 Assert.Equal("Granja Host", PlazaCatalogFormatter.GetLocationDisplayName("Farm"));
-                Assert.Equal("Puente 1", PlazaCatalogFormatter.GetLocationDisplayName("Pelican4Ever_Bridge_1"));
+                Assert.Equal("Puente Oeste", PlazaCatalogFormatter.GetLocationDisplayName("Pelican4Ever_Bridge_1"));
+                Assert.Equal("Puente Oeste Lejano", PlazaCatalogFormatter.GetLocationDisplayName("Pelican4Ever_Bridge_2"));
+                Assert.Equal("Puente Este (Herrería)", PlazaCatalogFormatter.GetLocationDisplayName("Pelican4Ever_Bridge_4"));
+                Assert.Equal("Puente Este (Museo)", PlazaCatalogFormatter.GetLocationDisplayName("Pelican4Ever_Bridge_5"));
+                Assert.Equal("Puente Oeste", es.Get("minecart.plaza_destination"));
                 Assert.Equal("Parcela 01 (Granja Host - Norte Oeste)", PlazaCatalogFormatter.GetDoorDescription("Farm_Portal_01"));
                 Assert.Equal("Parcela 05 (Puente 1 - Norte Izquierda)", PlazaCatalogFormatter.GetDoorDescription("Farm_Portal_05"));
             }

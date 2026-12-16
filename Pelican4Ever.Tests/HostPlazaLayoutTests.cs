@@ -38,6 +38,21 @@ namespace Pelican4Ever.Tests
         }
 
         [Theory]
+        [InlineData(1, "location.bridge_west_1")]
+        [InlineData(2, "location.bridge_west_2")]
+        [InlineData(3, "location.bridge_west_3")]
+        [InlineData(4, "location.bridge_east_blacksmith_1")]
+        [InlineData(5, "location.bridge_east_museum_1")]
+        [InlineData(6, "location.bridge_east_blacksmith_2")]
+        [InlineData(7, "location.bridge_east_museum_2")]
+        [InlineData(14, "location.bridge_east_blacksmith_6")]
+        [InlineData(15, "location.bridge_east_museum_6")]
+        public void GetBridgeDisplayNameKey_MapsDirectionAndDepthWithoutNumbers(int bridgeNumber, string expectedKey)
+        {
+            Assert.Equal(expectedKey, HostPlazaLayout.GetBridgeDisplayNameKey(bridgeNumber));
+        }
+
+        [Theory]
         [InlineData("Farm", true)]
         [InlineData("farm", true)]
         [InlineData("FARM", true)]

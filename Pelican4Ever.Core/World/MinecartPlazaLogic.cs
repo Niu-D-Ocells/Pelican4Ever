@@ -32,6 +32,17 @@ namespace Pelican4Ever.Core.World
             return HostPlazaLayout.BridgeCount(farmSlotCount) >= 1;
         }
 
+        /// <summary>
+        /// Determina si un cliente debe mantener registrada en <c>Game1.locations</c> la ubicación puente
+        /// indicada para que <c>Game1.RequireLocation</c> (usado por <c>GameLocation.MinecartWarp</c>) no falle
+        /// al viajar en vagoneta desde mapas vanilla.
+        /// </summary>
+        public static bool ShouldEnsureClientBridgeLocation(string? locationName, int farmSlotCount)
+        {
+            return HostPlazaLayout.TryParseBridgeNumber(locationName, out int bridgeNumber)
+                && bridgeNumber <= HostPlazaLayout.BridgeCount(farmSlotCount);
+        }
+
         public static string GetDestinationIdForBridge(int bridgeNumber)
         {
             return bridgeNumber == 1 ? PlazaDestinationId : HostPlazaLayout.BridgeName(bridgeNumber);

@@ -32,11 +32,8 @@ namespace Pelican4Ever.Core.World
             if (string.Equals(locationName, HostPlazaLayout.HostFarm, StringComparison.OrdinalIgnoreCase))
                 return CoreI18n.Get("location.host_farm");
 
-            for (int i = 1; i <= HostPlazaLayout.MaxBridges; i++)
-            {
-                if (string.Equals(locationName, HostPlazaLayout.BridgeName(i), StringComparison.OrdinalIgnoreCase))
-                    return CoreI18n.Get("location.bridge", new { number = i });
-            }
+            if (HostPlazaLayout.TryParseBridgeNumber(locationName, out int bridgeNumber))
+                return CoreI18n.Get(HostPlazaLayout.GetBridgeDisplayNameKey(bridgeNumber));
 
             return locationName;
         }

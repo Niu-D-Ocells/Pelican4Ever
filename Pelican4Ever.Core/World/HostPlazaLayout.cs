@@ -55,6 +55,24 @@ namespace Pelican4Ever.Core.World
             return $"{BridgePrefix}{n}";
         }
 
+        /// <summary>
+        /// Devuelve la clave de localización (<c>i18n</c>) descriptiva para el puente <paramref name="n"/>
+        /// según su orientación cardinal (oeste de Granja Host o este de Town: Herrería/Museo) y su distancia.
+        /// </summary>
+        public static string GetBridgeDisplayNameKey(int n)
+        {
+            if (n < 1 || n > MaxBridges)
+                throw new ArgumentOutOfRangeException(nameof(n), n, $"El número de puente debe estar entre 1 y {MaxBridges}.");
+
+            if (n <= MaxWestBridges)
+                return $"location.bridge_west_{n}";
+
+            bool isBlacksmithBranch = n % 2 == 0;
+            int depth = (n - 2) / 2;
+            string branch = isBlacksmithBranch ? "blacksmith" : "museum";
+            return $"location.bridge_east_{branch}_{depth}";
+        }
+
         public static bool TryParseBridgeNumber(string? name, out int bridgeNumber)
         {
             bridgeNumber = 0;

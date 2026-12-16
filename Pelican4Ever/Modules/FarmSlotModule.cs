@@ -287,7 +287,7 @@ namespace Pelican4Ever.Modules
                             bridgeData = new LocationData();
                             data[name] = bridgeData;
                         }
-                        bridgeData.DisplayName = I18n.Get("location.bridge", new { number = n });
+                        bridgeData.DisplayName = I18n.Get(HostPlazaLayout.GetBridgeDisplayNameKey(n));
                         bridgeData.CanPlantHere = false;
                         bridgeData.CreateOnLoad ??= new CreateLocationData();
                         bridgeData.CreateOnLoad.MapPath = $"Maps/{name}";
@@ -637,7 +637,7 @@ namespace Pelican4Ever.Modules
                     {
                         string displayName = dest.BridgeNumber == 1
                             ? I18n.Get("minecart.plaza_destination")
-                            : I18n.Get("location.bridge", new { number = dest.BridgeNumber });
+                            : I18n.Get(HostPlazaLayout.GetBridgeDisplayNameKey(dest.BridgeNumber));
 
                         var mcDest = new StardewValley.GameData.Minecarts.MinecartDestinationData
                         {
@@ -1546,21 +1546,41 @@ namespace Pelican4Ever.Modules
         private static void ApplyHostFarmHandRetouches(xTile.Map hostMap, xTile.Tiles.TileSheet sheet, bool westPassageActive)
         {
             foreach (HostFarmRetouch r in HostFarmRetouches.For(westPassageActive))
-            {
-                xTile.Layers.Layer? layer = hostMap.GetLayer(r.Layer);
-                if (layer == null || r.X < 0 || r.X >= layer.LayerWidth || r.Y < 0 || r.Y >= layer.LayerHeight)
-                    continue;
+                ApplyHandRetouchedTile(hostMap, sheet, r.Layer, r.X, r.Y, r.TileIndex);
+        }
 
-                // Como en Tiled: se cambia el gráfico y se conservan las propiedades de la casilla (p. ej. Type=Dirt)
-                xTile.Tiles.Tile? previous = layer.Tiles[r.X, r.Y];
-                var tile = new xTile.Tiles.StaticTile(layer, sheet, xTile.Tiles.BlendMode.Alpha, r.TileIndex);
-                if (previous != null)
-                {
-                    foreach (var property in previous.Properties)
-                        tile.Properties[property.Key] = property.Value;
-                }
-                layer.Tiles[r.X, r.Y] = tile;
+        /// <summary>
+        /// Aplica los retoques de casillas hechos en Tiled sobre <c>Pelican4Ever_Bridge_OesteSellado.tmx</c>
+        /// y extendidos a toda la cadena de puentes. Se aplican al final de <see cref="ComposeBridgeMap"/>
+        /// conservando las propiedades existentes en cada casilla.
+        /// </summary>
+        private static void ApplyBridgeHandRetouches(xTile.Map bridgeMap, xTile.Tiles.TileSheet defaultSheet, bool eastPassageActive)
+        {
+            foreach (BridgeRetouch r in BridgeRetouches.For(eastPassageActive))
+            {
+                xTile.Tiles.TileSheet? sheet = string.IsNullOrEmpty(r.TileSheetId)
+                    ? defaultSheet
+                    : bridgeMap.GetTileSheet(r.TileSheetId);
+                if (sheet != null)
+                    ApplyHandRetouchedTile(bridgeMap, sheet, r.Layer, r.X, r.Y, r.TileIndex);
             }
+        }
+
+        private static void ApplyHandRetouchedTile(xTile.Map map, xTile.Tiles.TileSheet sheet, string layerName, int x, int y, int tileIndex)
+        {
+            xTile.Layers.Layer? layer = map.GetLayer(layerName);
+            if (layer == null || x < 0 || x >= layer.LayerWidth || y < 0 || y >= layer.LayerHeight)
+                return;
+
+            // Como en Tiled: se cambia el gráfico y se conservan las propiedades de la casilla (p. ej. Type=Dirt, Passable=F)
+            xTile.Tiles.Tile? previous = layer.Tiles[x, y];
+            var tile = new xTile.Tiles.StaticTile(layer, sheet, xTile.Tiles.BlendMode.Alpha, tileIndex);
+            if (previous != null)
+            {
+                foreach (var property in previous.Properties)
+                    tile.Properties[property.Key] = property.Value;
+            }
+            layer.Tiles[x, y] = tile;
         }
 
         /// <summary>
@@ -1588,6 +1608,11 @@ namespace Pelican4Ever.Modules
                 {
                     ClearDoorAreaOnMap(bldLayer, frontLayer, alwaysFrontLayer, backLayer, door, sampleTile);
                 }
+            }
+
+            if (MapCloneHelper.GetOutdoorsTileSheet(bridgeMap) is { } outdoorsBridgeSheet)
+            {
+                ApplyBridgeHandRetouches(bridgeMap, outdoorsBridgeSheet, eastPassageActive: bridgeLoc.East != null);
             }
 
             return bridgeMap;
@@ -1927,6 +1952,7 @@ namespace Pelican4Ever.Modules
             else
             {
                 ResetClientConcurrencyStateOnSaveLoaded();
+                EnsureClientBridgeLocations();
 
                 // Cliente: pedir al host el estado más actualizado de residencias
                 context?.Helper.Multiplayer.SendMessage(
@@ -2076,6 +2102,63 @@ namespace Pelican4Ever.Modules
             for (int i = 1; i <= HostPlazaLayout.MaxBridges; i++)
             {
                 context.Helper.GameContent.InvalidateCache($"Maps/{HostPlazaLayout.BridgeName(i)}");
+            }
+
+            if (!Context.IsMainPlayer && Context.IsWorldReady)
+            {
+                EnsureClientBridgeLocations();
+            }
+        }
+
+        private static void EnsureClientBridgeLocations()
+        {
+            if (Context.IsMainPlayer || context == null || Game1.locations == null)
+                return;
+
+            int bridges = HostPlazaLayout.BridgeCount(context.Config.FarmSlotCount);
+            for (int n = 1; n <= bridges; n++)
+            {
+                EnsureClientBridgeLocation(HostPlazaLayout.BridgeName(n));
+            }
+        }
+
+        private static bool EnsureClientBridgeLocation(string bridgeName)
+        {
+            if (Context.IsMainPlayer || context == null || Game1.locations == null)
+                return false;
+
+            if (!MinecartPlazaLogic.ShouldEnsureClientBridgeLocation(bridgeName, context.Config.FarmSlotCount))
+                return false;
+
+            if (Game1.getLocationFromName(bridgeName) != null)
+                return true;
+
+            try
+            {
+                string canonicalName = HostPlazaLayout.TryParseBridgeNumber(bridgeName, out int n)
+                    ? HostPlazaLayout.BridgeName(n)
+                    : bridgeName;
+
+                if (Game1.locationData != null && !Game1.locationData.ContainsKey(canonicalName))
+                {
+                    var freshData = context.Helper.GameContent.Load<Dictionary<string, LocationData>>("Data/Locations");
+                    if (freshData.TryGetValue(canonicalName, out LocationData? freshEntry) && freshEntry != null)
+                        Game1.locationData[canonicalName] = freshEntry;
+                }
+
+                var bridgeLoc = new GameLocation($"Maps/{canonicalName}", canonicalName)
+                {
+                    isOutdoors = { Value = true },
+                    isAlwaysActive = { Value = false }
+                };
+                Game1.locations.Add(bridgeLoc);
+                context.Monitor.Log($"[FarmSlotModule] Cliente: puente activo '{canonicalName}' registrado en Game1.locations.", LogLevel.Trace);
+                return true;
+            }
+            catch (Exception ex)
+            {
+                context.Monitor.Log($"[FarmSlotModule] No se pudo registrar el puente '{bridgeName}' en el cliente: {ex.Message}", LogLevel.Warn);
+                return false;
             }
         }
 
@@ -4077,6 +4160,7 @@ namespace Pelican4Ever.Modules
 
                     context.Monitor.Log($"[FarmSlotModule] Sincronización de residencias recibida del host ({context.WorldState.Doors.Count} ocupadas, {context.WorldState.Annexes.Count} anexos).", LogLevel.Info);
                     RefreshSlotLocationData();
+                    EnsureClientBridgeLocations();
                     EnsureClientVisitorAnnexStubs(myDoor);
 
                     // Los anexos de la residencia que aún no existen en este cliente se piden al host para poder
@@ -6170,11 +6254,18 @@ namespace Pelican4Ever.Modules
 
         public static void Prefix_RequireLocation(string name, bool isStructure)
         {
-            if (!Context.IsMainPlayer || !Context.IsWorldReady || isStructure
-                || !string.Equals(name, "FarmCave", StringComparison.OrdinalIgnoreCase))
+            if (!Context.IsWorldReady || isStructure || string.IsNullOrWhiteSpace(name))
                 return;
 
-            EnsureHostFarmCave();
+            if (Context.IsMainPlayer)
+            {
+                if (string.Equals(name, "FarmCave", StringComparison.OrdinalIgnoreCase))
+                    EnsureHostFarmCave();
+                return;
+            }
+
+            if (HostPlazaLayout.TryParseBridgeNumber(name, out _))
+                EnsureClientBridgeLocation(name);
         }
 
         public static bool Prefix_WarpFarmer(ref LocationRequest locationRequest, ref int tileX, ref int tileY, ref int facingDirectionAfterWarp)

@@ -36,5 +36,21 @@ namespace Pelican4Ever.Tests
             var cfg = new ServerConfig();
             Assert.False(cfg.BypassMinecartUnlockRequirement);
         }
+
+        [Theory]
+        [InlineData("Pelican4Ever_Bridge_1", 16, true)]
+        [InlineData("pelican4ever_bridge_3", 16, true)]
+        [InlineData("Pelican4Ever_Bridge_4", 16, false)]
+        [InlineData("Pelican4Ever_Bridge_4", 32, true)]
+        [InlineData("Pelican4Ever_Bridge_7", 32, true)]
+        [InlineData("Pelican4Ever_Bridge_8", 32, false)]
+        [InlineData("Pelican4Ever_Bridge_15", 64, true)]
+        [InlineData("Town", 32, false)]
+        [InlineData("", 32, false)]
+        [InlineData(null, 32, false)]
+        public void ShouldEnsureClientBridgeLocation_MatchesActiveChain(string? locationName, int farmSlotCount, bool expected)
+        {
+            Assert.Equal(expected, MinecartPlazaLogic.ShouldEnsureClientBridgeLocation(locationName, farmSlotCount));
+        }
     }
 }
