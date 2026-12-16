@@ -129,8 +129,17 @@ namespace Pelican4Ever.Core.Networking
         /// <see cref="SemVer"/> ignora el sufijo <c>-dev</c>, así que los clientes <c>0.6.0-dev</c> siguen entrando; los
         /// cambios posteriores que ven los clientes (mapa de la Granja Host, TASK-2802) son de aspecto más una casilla de valla.
         /// </para>
+        /// <para>
+        /// <b>Release v0.6.2 (base 0.6.1):</b> elevada a <c>0.6.2</c>. Cada cliente compone sus propios mapas en
+        /// <c>AssetRequested</c> y comparte definiciones en <c>Core/World</c>: <c>MapCloneHelper.cs</c> cambia bordes,
+        /// capas y conectividad del anexo <c>FourCorners</c> y mueve la puerta noreste de <c>Town</c> (<c>y = 66..67</c>),
+        /// mientras <c>HostFarmRetouches.cs</c>, <c>BridgeRetouches.cs</c> y <c>TownRetouches.cs</c> hornean los retoques
+        /// de Tiled; también entran nombres/vagoneta de puentes, modos/disposiciones de anfitrión (ADR-0017) y el guard
+        /// de Android para <c>CarpenterMenu.readOnly</c>. Un cliente <c>0.6.1</c> caminaría sobre mapas/warps distintos
+        /// a los del host. <see cref="ProtocolRevision"/> no cambia.
+        /// </para>
         /// </summary>
-        public static readonly SemVer MinCompatibleClientVersion = new(0, 6, 0);
+        public static readonly SemVer MinCompatibleClientVersion = new(0, 6, 2);
 
         private static readonly HashSet<string> HostOnlyFiles = new(StringComparer.OrdinalIgnoreCase)
         {
