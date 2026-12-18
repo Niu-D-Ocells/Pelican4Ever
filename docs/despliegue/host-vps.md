@@ -404,6 +404,7 @@ sudo systemctl start pelican4ever-vps
 | Un cliente es expulsado al entrar | Versión del mod o del modpack distinta | El log del servidor dice el motivo exacto (`player.rejected`) |
 | La partida no carga al arrancar | `AutoHostSaveName` no coincide con la carpeta | El log dice `SaveMissing`; comprueba el nombre exacto de la carpeta en `Saves/` |
 | El reloj va desfasado | `TimeZoneId` incorrecto o el servidor con otra zona | `Timedatectl` y `TimeZoneId` deben coincidir |
+| Tras las 02:00 no aparece `rollover.completed`, el reloj sigue en `2550` y los checkpoints dicen `RolloverActive` | El host se quedó en el resumen de envíos: `/health` muestra `ActiveMenuName: ShippingMenu` y `BlockingEpisode.WaitKind: Fade` ([TASK-2709](../../backlog.md#incidencia-2026-12-18-shippingmenu)) | Confirma el resumen en el host (botón OK; con el puente de Stardew Voyager, `curl -s -X POST --data '' 'http://127.0.0.1:25557/dismiss_menu?steps=1'`). **No reinicies**: se recargaría el guardado previo al cambio de día. Comprueba después `rollover.completed` con el backup del día nuevo en `/api/v1/host/events` |
 
 Comprobaciones rápidas:
 
