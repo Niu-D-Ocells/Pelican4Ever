@@ -143,6 +143,72 @@ Devuelve un `HostMapDto` con `LocationName`, `Width`, `Height`, `Tiles`, `Player
 
 `Players` contiene marcadores con `PlayerId`, `Name`, `TileX`, `TileY`, `IsHost`; `Warps` contiene `TileX`, `TileY`, `TargetMap`, `TargetX`, `TargetY`. Cada consulta del mundo se ejecuta en el hilo principal y exige el mismo token que las demás rutas.
 
+### `GET /api/v1/host/farmer?playerId=N`
+
+Ficha de **un** granjero, conectado o no, leída en el hilo principal sin escribir nada (TASK-3018). La pide Yuki para la ficha privada «My Farmer» de Discord, siempre con el `PlayerId` resuelto por el `DiscordUserId` de quien pulsa; `pelican-ops` sólo deja pedirla a ese llamante. `400` si `playerId` falta o no es un entero; `404` si no hay ningún granjero con ese id en la partida cargada.
+
+**Respuesta `200 OK` (`HostFarmerSheetDto`):**
+```json
+{
+  "PlayerId": -1375562964767351794,
+  "Name": "mTx",
+  "IsOnline": false,
+  "Money": 12840,
+  "SharedWallet": false,
+  "TotalMoneyEarned": 48210,
+  "Stamina": 212,
+  "MaxStamina": 270,
+  "Health": 100,
+  "MaxHealth": 100,
+  "Skills": [
+    { "Name": "Farming", "Level": 6, "Experience": 4120, "Professions": ["Rancher"] },
+    { "Name": "Fishing", "Level": 3, "Experience": 1020, "Professions": [] }
+  ],
+  "Inventory": [
+    { "Slot": 0, "ItemId": "(T)Axe", "Name": "Axe", "Stack": 1, "Quality": 0, "Category": -99 },
+    { "Slot": 7, "ItemId": "(O)24", "Name": "Parsnip", "Stack": 15, "Quality": 1, "Category": -75 }
+  ],
+  "InventoryCapacity": 24,
+  "Friendships": [
+    { "Npc": "Leah", "DisplayName": "Leah", "Points": 1520, "Hearts": 6, "Status": "Friendly" }
+  ],
+  "Quests": [ { "Title": "Fish Stew", "DaysLeft": 2 } ],
+  "Stats": { "DaysPlayed": 41, "ItemsShipped": 812, "FishCaught": 64, "MonstersKilled": 120, "GeodesCracked": 9 },
+  "UnreadMail": 1,
+  "Appearance": { "HairColor": "#C15B32", "PantsColor": "#2E5590", "EyeColor": "#7A4F2C", "SkinIndex": 2, "IsMale": true }
+}
+```
+
+- `Skills` va siempre en el orden de `Farmer.experiencePoints` (Farming, Fishing, Foraging, Mining, Combat, Luck) con el nivel **base**, sin buffs. Las profesiones vanilla salen por su nombre inglés; las de otros mods, como `Profession #N` en la última habilidad.
+- `Money` es el oro del jugador; con cartera compartida (`SharedWallet: true`) es el del equipo.
+- `Friendships` va de más a menos puntos; `Hearts` son corazones completos (250 puntos cada uno).
+- `Inventory` sólo lista casillas ocupadas, con su índice real (`Slot`) y la calidad vanilla (0 normal, 1 plata, 2 oro, 4 iridio).
+
+### `GET /api/v1/host/farmer/chests?playerId=N`
+
+Cofres de la residencia del jugador con su contenido (TASK-3018): la granja de su hueco, su cueva, su bodega, su invernadero, los interiores de sus edificios y sus anexos. Con co-residencia (ADR-0014) son los mismos cofres para propietario e inquilino. Nunca incluye cofres de otra residencia ni de zonas comunes. Mismos `400`/`404` que la ficha.
+
+**Respuesta `200 OK` (`HostFarmerChestsDto`):**
+```json
+{
+  "PlayerId": -1375562964767351794,
+  "ResidenceSlotId": "Pelican4Ever_Farm_02",
+  "Chests": [
+    {
+      "LocationName": "Pelican4Ever_Farm_02",
+      "TileX": 61, "TileY": 14,
+      "Kind": "None",
+      "Color": "#55AA44",
+      "Capacity": 36,
+      "Items": [ { "Slot": 0, "ItemId": "(O)388", "Name": "Wood", "Stack": 412, "Quality": 0, "Category": -16 } ]
+    }
+  ],
+  "OmittedChests": 0
+}
+```
+
+`Kind` es el `SpecialChestType` del juego (`None` para un cofre normal, `BigChest`, `JunimoChest`…) o `Fridge` para la nevera de la casa. `Color` va vacío si el cofre no tiene color elegido. Se devuelven como mucho 48 cofres, ordenados por ubicación y casilla; `OmittedChests` dice cuántos quedaron fuera. Un cofre Junimo enseña su contenido compartido, que es el mismo en toda la partida.
+
 ### `POST /api/v1/host/festival/start`
 
 Equivale a `/evento empezar` en `FestivalParticipationModule`. Cierra la inscripción actual y arranca la siguiente tanda del evento principal únicamente para los jugadores apuntados.

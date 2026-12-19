@@ -765,6 +765,27 @@ namespace Pelican4Ever.Modules
                     break;
                 }
 
+                case "GET /api/v1/host/farmer":
+                case "GET /api/v1/host/farmer/chests":
+                {
+                    // Una ficha cada vez y por id: quien llama (pelican-ops) decide de quién puede pedirla.
+                    if (!FarmerSheetLogic.TryParsePlayerId(req.QueryString["playerId"], out long playerId))
+                    {
+                        TryWriteError(res, HttpStatusCode.BadRequest, "playerId es obligatorio y debe ser un entero distinto de 0.");
+                        break;
+                    }
+                    object? sheet = route.Path.EndsWith("/chests", StringComparison.Ordinal)
+                        ? ExecuteOnGameThread<object?>(() => FarmerSheetBuilder.BuildChests(playerId, context!.WorldState))
+                        : ExecuteOnGameThread<object?>(() => FarmerSheetBuilder.BuildSheet(playerId));
+                    if (sheet == null)
+                    {
+                        TryWriteError(res, HttpStatusCode.NotFound, $"No hay ningún granjero con playerId {playerId} en la partida cargada.");
+                        break;
+                    }
+                    WriteJson(res, sheet);
+                    break;
+                }
+
                 case "GET /api/v1/host/map":
                 {
                     string locationName = req.QueryString["location"] ?? "Town";

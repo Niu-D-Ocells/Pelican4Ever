@@ -3065,3 +3065,9 @@ El terremoto tiene una incidencia confirmada en Pelican4Ever. Para los demás ca
     2. Identificar y corregir la causa, con una prueba de regresión automatizada cuando sea viable.
     3. Verificar en Android que procesar geodas por correo no cierra el juego y conserva el cobro y la entrega previstos; documentar la prueba real y su build.
     4. Comprobar que la corrección no rompe el procesamiento por correo en escritorio.
+
+
+- [ ] **TASK-3018 · Ficha del granjero y cofres de su residencia en la API del host**
+  * **Prioridad:** Media. **Estado:** implementada; falta la verificación en vivo. **Origen:** `YUK-06` (fase 1) de Yuki: la ficha privada «My Farmer» de Discord necesita oro, habilidades, inventario y cofres, que ningún endpoint exponía.
+  * **Resolución:** `GET /api/v1/host/farmer?playerId=N` (`HostFarmerSheetDto`: oro, habilidades con profesiones, energía y salud, inventario, amistades, misiones, estadísticas, correo sin leer y colores del aspecto) y `GET /api/v1/host/farmer/chests?playerId=N` (`HostFarmerChestsDto`: cofres de la granja del hueco, cueva, bodega, invernadero, edificios y anexos, tope 48). Ambas de sólo lectura en el hilo principal (`FarmerSheetBuilder`); lógica pura en `FarmerSheetLogic` con `FarmerSheetLogicTests`. Contrato en [`host-api.md`](docs/host-api.md). Sin cambio de suelo de cliente: sólo host.
+  * **Pendiente:** verificación en vivo con un granjero conectado y otro desconectado tras el despliegue.
