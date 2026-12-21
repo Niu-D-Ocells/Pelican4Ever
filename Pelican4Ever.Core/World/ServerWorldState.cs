@@ -117,7 +117,7 @@ namespace Pelican4Ever.Core.World
     {
         public const string SaveDataKey = "Pelican4Ever.ServerWorldState";
 
-        public const int CurrentSchemaVersion = 10;
+        public const int CurrentSchemaVersion = 11;
 
         public int SchemaVersion { get; set; } = CurrentSchemaVersion;
 
@@ -490,6 +490,25 @@ namespace Pelican4Ever.Core.World
                 changed = true;
             }
 
+            // v10 → v11: cadena paralela «Ecos de los Junimos» por jugador (Issues #18–#20).
+            if (SchemaVersion < 11)
+            {
+                if (Players != null)
+                {
+                    foreach (PlayerRecord player in Players.Values)
+                    {
+                        if (player == null)
+                            continue;
+                        if (player.JunimoEcho == null)
+                            player.JunimoEcho = new Pelican4Ever.Core.Quests.JunimoEchoRecord();
+                        else
+                            player.JunimoEcho.EnsureInitialized();
+                    }
+                }
+                SchemaVersion = 11;
+                changed = true;
+            }
+
             if (PendingMailItemOrders == null)
             {
                 PendingMailItemOrders = new List<PendingMailItemOrder>();
@@ -564,6 +583,15 @@ namespace Pelican4Ever.Core.World
                     {
                         player.ActiveFoodBuffs = new List<PersistedFoodBuff>();
                         changed = true;
+                    }
+                    if (player != null && player.JunimoEcho == null)
+                    {
+                        player.JunimoEcho = new Pelican4Ever.Core.Quests.JunimoEchoRecord();
+                        changed = true;
+                    }
+                    else
+                    {
+                        player?.JunimoEcho?.EnsureInitialized();
                     }
                 }
             }
