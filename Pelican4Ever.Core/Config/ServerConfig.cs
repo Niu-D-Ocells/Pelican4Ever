@@ -124,6 +124,26 @@ namespace Pelican4Ever.Core.Config
         /// <summary>Multiplicador del precio de gemas, minerales y menas; neutro por defecto.</summary>
         public float MineralPriceMultiplier { get; set; } = 1.0f;
 
+        // ─────────────────────────── Mercado vecinal ───────────────────────────
+
+        /// <summary>Días de obra en Robin para construir el Puesto del Mercado Vecinal (3×2).</summary>
+        public int MarketStallBuildDays { get; set; } = 2;
+
+        /// <summary>Coste en oro del Puesto del Mercado Vecinal en Robin.</summary>
+        public int MarketStallBuildCostGold { get; set; } = 500;
+
+        /// <summary>Madera requerida para construir el Puesto del Mercado Vecinal en Robin.</summary>
+        public int MarketStallBuildWood { get; set; } = 100;
+
+        /// <summary>Piedra requerida para construir el Puesto del Mercado Vecinal en Robin.</summary>
+        public int MarketStallBuildStone { get; set; } = 25;
+
+        /// <summary>Máximo de ofertas vendidas retenidas en <c>ServerWorldState.MarketListings</c>.</summary>
+        public int MarketSoldHistoryLimit { get; set; } = 50;
+
+        /// <summary>Días máximos que se conserva una oferta vendida antes de podarse del historial.</summary>
+        public int MarketSoldHistoryMaxDays { get; set; } = 7;
+
         /// <summary>Cupo diario de XP por habilidad tras el multiplicador fijo; ausente o cero lo desactiva.</summary>
         public Dictionary<string, int> SkillDailyFullXp { get; set; } = new()
         {
@@ -546,6 +566,18 @@ namespace Pelican4Ever.Core.Config
                 errors.Add($"{nameof(SkullCavernDescentBaseCost)} debe ser finito y no negativo.");
             if (!double.IsFinite(SkullCavernDescentDepthDivisor) || SkullCavernDescentDepthDivisor < 0)
                 errors.Add($"{nameof(SkullCavernDescentDepthDivisor)} debe ser finito y no negativo.");
+            if (MarketStallBuildDays is < 0 or > 14)
+                errors.Add($"{nameof(MarketStallBuildDays)} debe estar entre 0 y 14.");
+            if (MarketStallBuildCostGold < 0)
+                errors.Add($"{nameof(MarketStallBuildCostGold)} no puede ser negativo.");
+            if (MarketStallBuildWood < 0)
+                errors.Add($"{nameof(MarketStallBuildWood)} no puede ser negativo.");
+            if (MarketStallBuildStone < 0)
+                errors.Add($"{nameof(MarketStallBuildStone)} no puede ser negativo.");
+            if (MarketSoldHistoryLimit < 0)
+                errors.Add($"{nameof(MarketSoldHistoryLimit)} no puede ser negativo.");
+            if (MarketSoldHistoryMaxDays < 0)
+                errors.Add($"{nameof(MarketSoldHistoryMaxDays)} no puede ser negativo.");
             if (FarmSlotCount is not ((>= 1 and <= 16) or 32 or 64))
                 errors.Add($"{nameof(FarmSlotCount)} debe estar entre 1 y 16, o ser 32 o 64.");
             if (MaxDevicesPerPlayer is < 1 or > MaxDevicesPerPlayerLimit)

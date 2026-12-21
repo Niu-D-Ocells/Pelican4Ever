@@ -5,6 +5,7 @@ using Microsoft.Xna.Framework;
 using Pelican4Ever.Core.Economy;
 using Pelican4Ever.Framework;
 using Pelican4Ever.Models;
+using Pelican4Ever.UI;
 using StardewModdingAPI;
 using StardewModdingAPI.Events;
 using StardewValley;
@@ -29,6 +30,7 @@ namespace Pelican4Ever.Modules
         {
             context = ctx;
             RegisterDeliveries(ctx);
+            RegisterAssets(ctx);
             ctx.Helper.Events.GameLoop.OneSecondUpdateTicked += (_, _) => CompleteMarketDeposits();
 
             ctx.Helper.Events.Input.ButtonPressed += OnButtonPressed;
@@ -46,6 +48,14 @@ namespace Pelican4Ever.Modules
         private void OnSaveLoaded(object? sender, SaveLoadedEventArgs e)
         {
             RegisterMarketCommands();
+            if (Context.IsMainPlayer && context != null)
+            {
+                CommunityMarketLogic.PruneSoldListings(
+                    context.WorldState.MarketListings,
+                    context.Config.MarketSoldHistoryLimit,
+                    DateTimeOffset.UtcNow,
+                    TimeSpan.FromDays(context.Config.MarketSoldHistoryMaxDays));
+            }
             CheckPendingMarketGold(Game1.player);
         }
 
@@ -100,17 +110,11 @@ namespace Pelican4Ever.Modules
             if (!e.Button.IsActionButton())
                 return;
 
-            // Interacción con el tablón del mercado vecinal en Town Plaza o Farm Central Plaza
+            // Respaldo de interacción para el puesto de Town si un mapa en caché aún no recargó la propiedad Action
             if (Game1.currentLocation is { } location && Game1.activeClickableMenu == null)
             {
                 Vector2 grabTile = e.Cursor.GrabTile;
-
-                // La zona del mercado es invisible: nunca secuestrar el clic de algo que ocupe la casilla
-                bool tileOccupied = location.getBuildingAt(grabTile) != null
-                    || location.objects.ContainsKey(grabTile)
-                    || location.GetFurnitureAt(grabTile) != null;
-
-                if (!tileOccupied && CommunityMarketLogic.IsMarketInteractionTile(location.NameOrUniqueName, (int)grabTile.X, (int)grabTile.Y))
+                if (CommunityMarketLogic.IsMarketInteractionTile(location.NameOrUniqueName, (int)grabTile.X, (int)grabTile.Y))
                 {
                     OpenMarketMenu();
                     context.Helper.Input.Suppress(e.Button);
@@ -120,101 +124,39 @@ namespace Pelican4Ever.Modules
 
         public static void OpenMarketMenu()
         {
-            if (Game1.currentLocation == null)
+            if (context == null || Game1.currentLocation == null)
                 return;
 
-            Response[] choices = new[]
-            {
-                new Response("Browse", I18n.Get("market.menu.browse")),
-                new Response("Sell", I18n.Get("market.menu.sell")),
-                new Response("Manage", I18n.Get("market.menu.manage")),
-                new Response("Cancel", I18n.Get("dialog.exit"))
-            };
-
-            QuestionDialog.Ask(
-                I18n.Get("market.board_title"),
-                choices,
-                (who, whichAnswer) =>
-                {
-                    switch (whichAnswer)
-                    {
-                        case "Browse":
-                            ShowBrowseMenu();
-                            break;
-                        case "Sell":
-                            PromptSellHeldItem();
-                            break;
-                        case "Manage":
-                            ShowManageMyListingsMenu();
-                            break;
-                    }
-                }
-            );
+            MarkMarketNoticeSeen();
+            Game1.playSound("bigSelect");
+            Game1.activeClickableMenu = new CommunityMarketMenu(context);
         }
 
-        private static void ShowBrowseMenu()
+        internal static void RequestBuyListing(MarketListing listing) => ExecutePurchase(listing);
+
+        internal static void RequestPublishListing(Item item, int price) => PublishListing(item, price);
+
+        internal static void RequestCancelListing(MarketListing listing) => CancelListing(listing);
+
+        internal static bool HasLocalDepositInFlight() =>
+            context != null && Game1.player != null
+            && context.WorldState.MarketListings.Any(l => l.SellerId == Game1.player.UniqueMultiplayerID && l.DepositSlot.HasValue);
+
+        internal static int GetPendingMarketGoldForLocalPlayer()
         {
-            if (context == null || Game1.currentLocation == null) return;
+            if (context == null || Game1.player == null)
+                return 0;
 
-            long myId = Game1.player.UniqueMultiplayerID;
-            List<MarketListing> activeListings = context.WorldState.MarketListings
-                .Where(l => l.IsReserved && !l.IsSold && l.SellerId != myId)
-                .OrderByDescending(l => l.CreatedAtUtc)
-                .Take(5)
-                .ToList();
-
-            if (activeListings.Count == 0)
-            {
-                Game1.drawObjectDialogue(I18n.Get("market.no_listings"));
-                return;
-            }
-
-            var choices = new List<Response>();
-            foreach (MarketListing listing in activeListings)
-            {
-                string text = $"{listing.ItemDisplayName} (x{listing.Stack}) - {listing.PriceGold}g ({listing.SellerName})";
-                choices.Add(new Response(listing.ListingId, text));
-            }
-            choices.Add(new Response("Cancel", I18n.Get("dialog.back")));
-
-            QuestionDialog.Ask(
-                I18n.Get("market.available_listings"),
-                choices.ToArray(),
-                (who, whichAnswer) =>
-                {
-                    if (whichAnswer == "Cancel")
-                        return;
-
-                    MarketListing? selected = activeListings.FirstOrDefault(l => l.ListingId == whichAnswer);
-                    if (selected != null)
-                    {
-                        ConfirmPurchase(selected);
-                    }
-                }
-            );
+            return context.WorldState.Players.TryGetValue(Game1.player.UniqueMultiplayerID, out var record)
+                ? record.PendingMarketGold
+                : 0;
         }
 
-        private static void ConfirmPurchase(MarketListing listing)
+        internal static void NotifyMarketStateChanged()
         {
-            if (Game1.currentLocation == null || context == null) return;
-
-            Response[] choices = new[]
-            {
-                new Response("Buy", I18n.Get("market.buy_confirm", new { price = listing.PriceGold })),
-                new Response("Cancel", I18n.Get("dialog.cancel"))
-            };
-
-            QuestionDialog.Ask(
-                I18n.Get("market.buy_question", new { item = listing.ItemDisplayName, stack = listing.Stack, seller = listing.SellerName, price = listing.PriceGold }),
-                choices,
-                (who, whichAnswer) =>
-                {
-                    if (whichAnswer == "Buy")
-                    {
-                        ExecutePurchase(listing);
-                    }
-                }
-            );
+            UpdateUnseenListingNotice();
+            if (Game1.activeClickableMenu is CommunityMarketMenu marketMenu)
+                marketMenu.RefreshListings();
         }
 
         private static void ExecutePurchase(MarketListing listing)
@@ -249,39 +191,6 @@ namespace Pelican4Ever.Modules
             }
         }
 
-        private static void PromptSellHeldItem()
-        {
-            Item? held = Game1.player.CurrentItem;
-            if (held == null)
-            {
-                Game1.drawObjectDialogue(I18n.Get("market.must_hold_item"));
-                return;
-            }
-
-            if (held is Tool && !(held is MeleeWeapon || held is Slingshot))
-            {
-                Game1.drawObjectDialogue(I18n.Get("market.cannot_sell_tools"));
-                return;
-            }
-
-            int suggestedPrice = Math.Max(10, held.salePrice(true) * held.Stack);
-
-            Game1.activeClickableMenu = new NumberSelectionMenu(
-                I18n.Get("market.gold_price_prompt", new { item = held.DisplayName, stack = held.Stack }),
-                (number, price, who) =>
-                {
-                    if (number > 0)
-                    {
-                        PublishListing(held, number);
-                    }
-                },
-                price: -1,
-                minValue: 1,
-                maxValue: 999999,
-                defaultNumber: suggestedPrice
-            );
-        }
-
         private static void PublishListing(Item item, int price)
         {
             if (context == null) return;
@@ -311,45 +220,6 @@ namespace Pelican4Ever.Modules
             else
                 context.Helper.Multiplayer.SendMessage(payload, MarketMessages.CreateListingRequest,
                     new[] { context.Manifest.UniqueID }, new[] { Game1.MasterPlayer.UniqueMultiplayerID });
-        }
-
-        private static void ShowManageMyListingsMenu()
-        {
-            if (context == null || Game1.currentLocation == null) return;
-
-            long myId = Game1.player.UniqueMultiplayerID;
-            List<MarketListing> myListings = context.WorldState.MarketListings
-                .Where(l => l.IsReserved && !l.IsSold && l.SellerId == myId)
-                .ToList();
-
-            if (myListings.Count == 0)
-            {
-                Game1.drawObjectDialogue(I18n.Get("market.no_active_listings"));
-                return;
-            }
-
-            var choices = new List<Response>();
-            foreach (MarketListing listing in myListings)
-            {
-                choices.Add(new Response(listing.ListingId, I18n.Get("market.withdraw_listing", new { item = listing.ItemDisplayName, stack = listing.Stack, price = listing.PriceGold })));
-            }
-            choices.Add(new Response("Cancel", I18n.Get("dialog.back")));
-
-            QuestionDialog.Ask(
-                I18n.Get("market.my_listings_title"),
-                choices.ToArray(),
-                (who, whichAnswer) =>
-                {
-                    if (whichAnswer == "Cancel")
-                        return;
-
-                    MarketListing? selected = myListings.FirstOrDefault(l => l.ListingId == whichAnswer);
-                    if (selected != null)
-                    {
-                        CancelListing(selected);
-                    }
-                }
-            );
         }
 
         private static void CancelListing(MarketListing listing)
@@ -424,6 +294,7 @@ namespace Pelican4Ever.Modules
                 if (syncedList != null)
                 {
                     context.WorldState.MarketListings = syncedList;
+                    NotifyMarketStateChanged();
                 }
             }
         }
@@ -569,6 +440,17 @@ namespace Pelican4Ever.Modules
         private static void BroadcastMarketSync()
         {
             if (context == null) return;
+
+            if (Context.IsMainPlayer)
+            {
+                CommunityMarketLogic.PruneSoldListings(
+                    context.WorldState.MarketListings,
+                    context.Config.MarketSoldHistoryLimit,
+                    DateTimeOffset.UtcNow,
+                    TimeSpan.FromDays(context.Config.MarketSoldHistoryMaxDays));
+            }
+
+            NotifyMarketStateChanged();
 
             context.Helper.Multiplayer.SendMessage(
                 context.WorldState.MarketListings,

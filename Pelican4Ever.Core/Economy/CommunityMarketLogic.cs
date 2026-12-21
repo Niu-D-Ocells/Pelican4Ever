@@ -1,8 +1,34 @@
 using System;
+using System.Collections.Generic;
+using System.Linq;
 using Pelican4Ever.Core.Localization;
 
 namespace Pelican4Ever.Core.Economy
 {
+    public enum MarketCategoryFilter
+    {
+        All,
+        Crops,
+        Fish,
+        Artisan,
+        Resources,
+        Other
+    }
+
+    public enum MarketSortOrder
+    {
+        Newest,
+        PriceAsc,
+        PriceDesc
+    }
+
+    public sealed record MarketPageResult<T>(
+        IReadOnlyList<T> Items,
+        int PageIndex,
+        int TotalPages,
+        int TotalCount
+    );
+
     public enum MarketTransactionStatus
     {
         Success,
@@ -12,7 +38,8 @@ namespace Pelican4Ever.Core.Economy
         InvalidListing,
         InvalidPrice,
         InvalidStack,
-        NotTheSeller
+        NotTheSeller,
+        DepositInFlight
     }
 
     public record MarketTransactionResult(
@@ -29,6 +56,9 @@ namespace Pelican4Ever.Core.Economy
     {
         public const int MinPrice = 1;
         public const int MaxPrice = 999999;
+        public const int DefaultPageSize = 6;
+        public const int DefaultSoldHistoryLimit = 50;
+        public const int DefaultSoldHistoryMaxDays = 7;
 
         public static bool IsDepositObserved(MarketListing listing, bool slotEmpty, long currentCount) =>
             listing.DepositSlot.HasValue && !listing.IsReserved && slotEmpty
@@ -36,30 +66,119 @@ namespace Pelican4Ever.Core.Economy
             && currentCount == listing.DepositCountBefore - listing.Stack;
 
         /// <summary>
-        /// Comprueba si la baldosa pulsada en la ubicación actual corresponde a un punto de interacción del Mercado Vecinal.
-        /// Se ubica en la Plaza Central de Pelican Town (fuente) o en la Plaza Central de la Granja Host.
+        /// Comprueba si la baldosa pulsada corresponde al Puesto del Mercado Vecinal fijo en Pelican Town
+        /// (huella 3×2 en tiles 62..64, Y 68..69; zona reservada 61..65, Y 67..71).
+        /// En la Granja Host y residencias privadas el puesto es un edificio construible en <c>Data/Buildings</c>.
         /// </summary>
         public static bool IsMarketInteractionTile(string? locationName, int tileX, int tileY)
         {
-            if (string.IsNullOrWhiteSpace(locationName))
-                return false;
-
-            // En Pelican Town: Plaza Central / Fuente del Pueblo (tiles 56..60, Y 68..72)
-            // Completamente alejado de la tienda de Pierre (tiles 40..45, Y 55..58) para no bloquear su entrada.
-            if (string.Equals(locationName, "Town", StringComparison.OrdinalIgnoreCase))
-            {
-                return tileX >= 56 && tileX <= 60 && tileY >= 68 && tileY <= 72;
-            }
-
-            // En la Granja Host (Plaza Central): explanada al este del cajón de envíos (tiles 74..76, Y 14..16).
-            // Libre de la puerta de la Farmhouse (64,15), del buzón (68,16) y del cajón de envíos (71..72,14).
-            if (string.Equals(locationName, "Farm", StringComparison.OrdinalIgnoreCase))
-            {
-                return tileX >= 74 && tileX <= 76 && tileY >= 14 && tileY <= 16;
-            }
-
-            return false;
+            return MarketStallPlacementLogic.IsTownStallTile(locationName, tileX, tileY);
         }
+
+        /// <summary>
+        /// Filtra y ordena las ofertas activas del mercado vecinal según vista, categoría y criterio de ordenación.
+        /// </summary>
+        public static IReadOnlyList<MarketListing> FilterAndSortListings(
+            IEnumerable<MarketListing>? source,
+            long viewerId,
+            bool mineOnly,
+            MarketCategoryFilter category = MarketCategoryFilter.All,
+            MarketSortOrder sort = MarketSortOrder.Newest,
+            Func<MarketListing, MarketCategoryFilter>? categoryResolver = null)
+        {
+            if (source == null)
+                return Array.Empty<MarketListing>();
+
+            IEnumerable<MarketListing> query = mineOnly
+                ? source.Where(l => !l.IsSold && l.SellerId == viewerId && (l.IsReserved || l.DepositSlot.HasValue))
+                : source.Where(l => l.IsReserved && !l.IsSold && l.SellerId != viewerId);
+
+            if (!mineOnly && category != MarketCategoryFilter.All && categoryResolver != null)
+                query = query.Where(l => categoryResolver(l) == category);
+
+            query = sort switch
+            {
+                MarketSortOrder.PriceAsc => query.OrderBy(l => l.PriceGold).ThenByDescending(l => l.CreatedAtUtc),
+                MarketSortOrder.PriceDesc => query.OrderByDescending(l => l.PriceGold).ThenByDescending(l => l.CreatedAtUtc),
+                _ => query.OrderByDescending(l => l.CreatedAtUtc).ThenBy(l => l.PriceGold)
+            };
+
+            return query.ToList();
+        }
+
+        /// <summary>Pagina una colección ordenada con índice acotado a <c>[0, TotalPages - 1]</c>.</summary>
+        public static MarketPageResult<T> Paginate<T>(IReadOnlyList<T>? items, int pageIndex, int pageSize = DefaultPageSize)
+        {
+            if (items == null || items.Count == 0)
+                return new MarketPageResult<T>(Array.Empty<T>(), 0, 1, 0);
+
+            int safePageSize = Math.Max(1, pageSize);
+            int totalPages = (int)Math.Ceiling(items.Count / (double)safePageSize);
+            int clampedPage = Math.Clamp(pageIndex, 0, totalPages - 1);
+            int skip = clampedPage * safePageSize;
+            int take = Math.Min(safePageSize, items.Count - skip);
+
+            var slice = new List<T>(take);
+            for (int i = 0; i < take; i++)
+                slice.Add(items[skip + i]);
+
+            return new MarketPageResult<T>(slice, clampedPage, totalPages, items.Count);
+        }
+
+        /// <summary>
+        /// Poda únicamente ofertas ya vendidas antiguas o por encima del límite histórico,
+        /// sin tocar ofertas activas, reservadas ni depósitos en curso.
+        /// </summary>
+        public static int PruneSoldListings(
+            IList<MarketListing>? listings,
+            int maxSoldToKeep,
+            DateTimeOffset nowUtc,
+            TimeSpan maxSoldAge)
+        {
+            if (listings == null || listings.Count == 0)
+                return 0;
+
+            int safeLimit = Math.Max(0, maxSoldToKeep);
+            DateTimeOffset cutoff = maxSoldAge <= TimeSpan.Zero ? DateTimeOffset.MaxValue : nowUtc - maxSoldAge;
+
+            var soldOrdered = listings
+                .Where(l => l.IsSold)
+                .OrderByDescending(l => l.SoldAtUtc ?? l.CreatedAtUtc)
+                .ToList();
+
+            var toRemove = new HashSet<MarketListing>();
+            for (int i = 0; i < soldOrdered.Count; i++)
+            {
+                MarketListing candidate = soldOrdered[i];
+                DateTimeOffset soldAt = candidate.SoldAtUtc ?? candidate.CreatedAtUtc;
+                if (i >= safeLimit || (maxSoldAge > TimeSpan.Zero && soldAt < cutoff))
+                    toRemove.Add(candidate);
+            }
+
+            if (toRemove.Count == 0)
+                return 0;
+
+            for (int i = listings.Count - 1; i >= 0; i--)
+            {
+                if (toRemove.Contains(listings[i]))
+                    listings.RemoveAt(i);
+            }
+
+            return toRemove.Count;
+        }
+
+        /// <summary>
+        /// Clasifica un objeto por categoría vanilla de Stardew Valley (<c>Object.Category</c>)
+        /// para el filtro rápido del menú de mercado.
+        /// </summary>
+        public static MarketCategoryFilter ClassifyCategory(int vanillaCategory) => vanillaCategory switch
+        {
+            -75 or -79 or -80 or -81 => MarketCategoryFilter.Crops,   // vegetales, frutas, flores, forraje
+            -4 => MarketCategoryFilter.Fish,                          // peces
+            -26 or -27 or -18 or -14 or -5 or -6 => MarketCategoryFilter.Artisan, // artesanales, jarabes, animales
+            -16 or -15 or -12 or -2 or -28 => MarketCategoryFilter.Resources,     // recursos, menas, minerales, gemas, botín
+            _ => MarketCategoryFilter.Other
+        };
 
         /// <summary>
         /// Determina si las coordenadas corresponden a la entrada o tablón de la tienda de Pierre en Town (tiles 40..45, Y 55..58).

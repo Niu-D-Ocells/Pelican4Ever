@@ -27,6 +27,12 @@
   "ArtisanPriceMultiplier": 1.0,
   "FishPriceMultiplier": 1.0,
   "MineralPriceMultiplier": 1.0,
+  "MarketStallBuildDays": 2,
+  "MarketStallBuildCostGold": 500,
+  "MarketStallBuildWood": 100,
+  "MarketStallBuildStone": 25,
+  "MarketSoldHistoryLimit": 50,
+  "MarketSoldHistoryMaxDays": 7,
   "SkillDailyFullXp": {
     "Fishing": 300,
     "Foraging": 300,

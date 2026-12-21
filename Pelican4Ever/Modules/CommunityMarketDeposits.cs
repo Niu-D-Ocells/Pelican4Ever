@@ -131,11 +131,17 @@ namespace Pelican4Ever.Modules
         private static long CountListingItems(Farmer seller, string itemId, int quality) =>
             seller.Items.Where(i => i?.QualifiedItemId == itemId && i.Quality == quality).Sum(i => (long)i!.Stack);
 
-        private static void ShowListingRejected() =>
+        private static void ShowListingRejected()
+        {
             Game1.addHUDMessage(new HUDMessage(I18n.Get("market.listing_rejected"), HUDMessage.error_type));
+            NotifyMarketStateChanged();
+        }
 
-        private static void ShowListingPublished(MarketListing listing) =>
+        private static void ShowListingPublished(MarketListing listing)
+        {
             Game1.addHUDMessage(new HUDMessage(I18n.Get("market.listing_published",
                 new { item = listing.ItemDisplayName, price = listing.PriceGold }), HUDMessage.newQuest_type));
+            NotifyMarketStateChanged();
+        }
     }
 }

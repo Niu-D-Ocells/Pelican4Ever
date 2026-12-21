@@ -158,25 +158,25 @@ namespace Pelican4Ever.Tests
         }
 
         [Theory]
-        [InlineData("Town", 58, 70, true)]   // Town fountain center
-        [InlineData("Town", 56, 68, true)]   // Town fountain corner
-        [InlineData("Town", 60, 72, true)]   // Town fountain corner
-        [InlineData("Farm", 75, 15, true)]   // Host Farm market center (east of shipping bin)
-        [InlineData("Farm", 74, 14, true)]   // Host Farm market corner
-        [InlineData("Farm", 76, 16, true)]   // Host Farm market corner
-        [InlineData("Farm", 64, 15, false)]  // Host Farmhouse door (must NOT be market interaction)
-        [InlineData("Farm", 66, 15, false)]  // Host Farmhouse front area
+        [InlineData("Town", 62, 68, true)]   // Town market stall back-left tile
+        [InlineData("Town", 63, 68, true)]   // Town market stall back-center tile (clears litter Town:47)
+        [InlineData("Town", 64, 68, true)]   // Town market stall back-right tile
+        [InlineData("Town", 62, 69, true)]   // Town market stall front-left action tile
+        [InlineData("Town", 63, 69, true)]   // Town market stall front-center action tile
+        [InlineData("Town", 64, 69, true)]   // Town market stall front-right action tile
+        [InlineData("Town", 58, 70, false)]  // Old invisible Town yard zone (moved +5X, -1Y)
+        [InlineData("Town", 61, 67, false)]  // Surrounding margin tile (not stall footprint)
+        [InlineData("Town", 65, 71, false)]  // Surrounding margin tile (not stall footprint)
+        [InlineData("Farm", 75, 15, false)]  // No invisible Farm zone: host builds stall via Robin
+        [InlineData("Farm", 64, 15, false)]  // Host Farmhouse door
         [InlineData("Farm", 68, 16, false)]  // Host mailbox
-        [InlineData("Farm", 71, 14, false)]  // Shipping bin (left tile)
-        [InlineData("Farm", 72, 14, false)]  // Shipping bin (right tile)
+        [InlineData("Farm", 71, 14, false)]  // Shipping bin
         [InlineData("Town", 43, 56, false)]  // Pierre's door
-        [InlineData("Town", 44, 57, false)]  // Pierre's door
         [InlineData("Town", 10, 10, false)]  // Other Town tile
-        [InlineData("Farm", 40, 20, false)]  // Other Farm tile
         [InlineData("Pelican4Ever_Farm_01", 75, 15, false)] // Private farm slot
-        [InlineData("", 58, 70, false)]      // Empty location
-        [InlineData(null, 58, 70, false)]    // Null location
-        public void IsMarketInteractionTile_TriggersOnlyAtDesignatedPlazas(string? locationName, int tileX, int tileY, bool expected)
+        [InlineData("", 63, 69, false)]      // Empty location
+        [InlineData(null, 63, 69, false)]    // Null location
+        public void IsMarketInteractionTile_TriggersOnlyAtTownStallFootprint(string? locationName, int tileX, int tileY, bool expected)
         {
             bool isMarket = CommunityMarketLogic.IsMarketInteractionTile(locationName, tileX, tileY);
             Assert.Equal(expected, isMarket);
