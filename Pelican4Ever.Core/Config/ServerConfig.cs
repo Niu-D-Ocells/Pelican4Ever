@@ -144,6 +144,9 @@ namespace Pelican4Ever.Core.Config
         /// <summary>Días máximos que se conserva una oferta vendida antes de podarse del historial.</summary>
         public int MarketSoldHistoryMaxDays { get; set; } = 7;
 
+        /// <summary>Si es true, cada jugador desbloquea su propia Llave Oxidada al alcanzar 60 donaciones personales en Gunther.</summary>
+        public bool IndividualMuseumRustyKey { get; set; } = true;
+
         /// <summary>Cupo diario de XP por habilidad tras el multiplicador fijo; ausente o cero lo desactiva.</summary>
         public Dictionary<string, int> SkillDailyFullXp { get; set; } = new()
         {

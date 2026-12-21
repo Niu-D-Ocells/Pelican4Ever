@@ -117,7 +117,7 @@ namespace Pelican4Ever.Core.World
     {
         public const string SaveDataKey = "Pelican4Ever.ServerWorldState";
 
-        public const int CurrentSchemaVersion = 11;
+        public const int CurrentSchemaVersion = 12;
 
         public int SchemaVersion { get; set; } = CurrentSchemaVersion;
 
@@ -126,6 +126,9 @@ namespace Pelican4Ever.Core.World
         /// Permanece en 0 hasta que <c>HostEventRelayModule</c> repara el estado en vivo de la partida.
         /// </summary>
         public int HostEventMigrationVersion { get; set; }
+
+        /// <summary>Indica si ya se ejecutó el backfill único de <c>MuseumPieces</c> al anfitrión (v12).</summary>
+        public bool MuseumHostBackfillDone { get; set; }
 
         /// <summary>Registros de jugadores (clave: UniqueMultiplayerID). Fuente única de la verdad del estado del jugador.</summary>
         public Dictionary<long, PlayerRecord> Players { get; set; } = new();
@@ -509,6 +512,21 @@ namespace Pelican4Ever.Core.World
                 changed = true;
             }
 
+            // v11 → v12: colección personal de Gunther / Museo (1 ítem por jugador de cada).
+            if (SchemaVersion < 12)
+            {
+                if (Players != null)
+                {
+                    foreach (PlayerRecord player in Players.Values)
+                    {
+                        if (player != null && player.MuseumDonations == null)
+                            player.MuseumDonations = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+                    }
+                }
+                SchemaVersion = 12;
+                changed = true;
+            }
+
             if (PendingMailItemOrders == null)
             {
                 PendingMailItemOrders = new List<PendingMailItemOrder>();
@@ -582,6 +600,11 @@ namespace Pelican4Ever.Core.World
                     if (player != null && player.ActiveFoodBuffs == null)
                     {
                         player.ActiveFoodBuffs = new List<PersistedFoodBuff>();
+                        changed = true;
+                    }
+                    if (player != null && player.MuseumDonations == null)
+                    {
+                        player.MuseumDonations = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
                         changed = true;
                     }
                     if (player != null && player.JunimoEcho == null)

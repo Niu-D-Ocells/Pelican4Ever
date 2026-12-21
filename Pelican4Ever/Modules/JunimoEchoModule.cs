@@ -33,7 +33,7 @@ namespace Pelican4Ever.Modules
         private static ModContext? context;
         private static Texture2D? cachedGlow;
         private static readonly HashSet<string> clientCompletedRooms = new(StringComparer.OrdinalIgnoreCase);
-        private static readonly HashSet<(long PlayerId, string StepId)> inFlightRemoteClaims = new();
+        private static readonly Dictionary<(long PlayerId, string StepId), string> inFlightRemoteClaims = new();
 
         public string Name => "JunimoEcho";
 
@@ -147,7 +147,9 @@ namespace Pelican4Ever.Modules
 
         private static void OnPeerDisconnected(object? sender, PeerDisconnectedEventArgs e)
         {
-            inFlightRemoteClaims.RemoveWhere(entry => entry.PlayerId == e.Peer.PlayerID);
+            var stale = inFlightRemoteClaims.Keys.Where(k => k.PlayerId == e.Peer.PlayerID).ToList();
+            foreach (var key in stale)
+                inFlightRemoteClaims.Remove(key);
         }
 
         private static void OnAssetRequested(object? sender, AssetRequestedEventArgs e)
@@ -481,14 +483,17 @@ namespace Pelican4Ever.Modules
             if (e.FromPlayerID != Game1.MasterPlayer.UniqueMultiplayerID || !Context.IsWorldReady)
                 return;
 
-            if (e.Type == JunimoEchoMessages.SyncState && e.ReadAs<JunimoEchoSyncPayload>() is { } sync)
+            if (e.Type == JunimoEchoMessages.SyncState && e.ReadAs<JunimoEchoSyncPayload>() is { } sync && sync.Record != null)
             {
                 var localRec = context.WorldState.GetOrCreatePlayer(Game1.player.UniqueMultiplayerID, Game1.player.Name);
                 sync.Record.EnsureInitialized();
                 localRec.JunimoEcho = sync.Record;
                 clientCompletedRooms.Clear();
-                foreach (string room in sync.CompletedRooms)
-                    clientCompletedRooms.Add(room);
+                if (sync.CompletedRooms != null)
+                {
+                    foreach (string room in sync.CompletedRooms)
+                        clientCompletedRooms.Add(room);
+                }
                 NotifyMenuRefresh();
             }
             else if (e.Type == JunimoEchoMessages.ConsumeOffering && e.ReadAs<PendingJunimoEchoDelivery>() is { } delivery)
@@ -545,6 +550,25 @@ namespace Pelican4Ever.Modules
                 JunimoEchoMessages.SyncState,
                 new[] { context.Manifest.UniqueID },
                 new[] { playerId });
+
+            // Reenviar recompensa final idempotente en reconexión/sync por si se perdió el paquete anterior.
+            if (rec.JunimoEcho.GrandRewardClaimed && playerId != Game1.player.UniqueMultiplayerID)
+            {
+                var grandDelivery = new PendingJunimoEchoDelivery
+                {
+                    ReceiptId = JunimoEchoCatalog.BuildReceiptId(playerId, JunimoEchoCatalog.GrandRewardStepId),
+                    PlayerId = playerId,
+                    StepId = JunimoEchoCatalog.GrandRewardStepId,
+                    Items = JunimoEchoCatalog.GrandRewardItems.ToList(),
+                    Gold = JunimoEchoCatalog.GrandRewardGold,
+                    IsGrandReward = true
+                };
+                context.Helper.Multiplayer.SendMessage(
+                    grandDelivery,
+                    JunimoEchoMessages.DeliverReward,
+                    new[] { context.Manifest.UniqueID },
+                    new[] { playerId });
+            }
         }
 
         private static void HandleClaimRequest(long playerId, JunimoEchoClaimPayload payload)
@@ -641,15 +665,18 @@ namespace Pelican4Ever.Modules
             }
             else
             {
-                // En cliente remoto: NO marcamos Completed ni enviamos éxito hasta recibir ClaimAck
-                // tras el consumo real en el cliente propietario (evita soft-locks y desincronizaciones).
+                // En cliente remoto: nonce impredecible + NO marcamos Completed hasta recibir ClaimAck válido
+                // tras el consumo real en el cliente propietario (cierra forja de Ack y soft-locks).
                 var claimKey = (playerId, step.StepId);
-                if (!inFlightRemoteClaims.Add(claimKey))
+                if (inFlightRemoteClaims.ContainsKey(claimKey))
                     return;
+
+                string nonce = Guid.NewGuid().ToString("N");
+                inFlightRemoteClaims[claimKey] = nonce;
 
                 var delivery = new PendingJunimoEchoDelivery
                 {
-                    ReceiptId = validation.ReceiptId,
+                    ReceiptId = nonce,
                     PlayerId = playerId,
                     StepId = step.StepId,
                     Items = step.Rewards.ToList(),
@@ -669,11 +696,13 @@ namespace Pelican4Ever.Modules
             if (step == null)
                 return;
 
-            inFlightRemoteClaims.Remove((playerId, step.StepId));
-
-            string expectedReceipt = JunimoEchoCatalog.BuildReceiptId(playerId, step.StepId);
-            if (!string.Equals(ack.ReceiptId, expectedReceipt, StringComparison.Ordinal))
+            var claimKey = (playerId, step.StepId);
+            if (!inFlightRemoteClaims.TryGetValue(claimKey, out string? expectedNonce)
+                || string.IsNullOrEmpty(expectedNonce)
+                || !string.Equals(ack.ReceiptId, expectedNonce, StringComparison.Ordinal))
                 return;
+
+            inFlightRemoteClaims.Remove(claimKey);
 
             if (!ack.Success)
             {
@@ -696,10 +725,11 @@ namespace Pelican4Ever.Modules
             if (context == null || Game1.player == null || delivery.PlayerId != Game1.player.UniqueMultiplayerID)
                 return;
 
-            string key = JunimoEchoCatalog.BuildModDataReceiptKey(delivery.ReceiptId);
+            string logicalReceiptId = JunimoEchoCatalog.BuildReceiptId(Game1.player.UniqueMultiplayerID, delivery.StepId);
+            string key = JunimoEchoCatalog.BuildModDataReceiptKey(logicalReceiptId);
             if (Game1.player.modData.ContainsKey(key))
             {
-                // Ya fue consumido y recompensado antes: re-confirmar idempotente sin volver a cobrar ni entregar.
+                // Ya fue consumido y recompensado antes: re-confirmar con el nonce actual sin cobrar/entregar otra vez.
                 SendAckToHost(delivery.ReceiptId, delivery.StepId, success: true, "junimo_echo.step.completed");
                 return;
             }
@@ -712,7 +742,15 @@ namespace Pelican4Ever.Modules
             }
 
             ConsumeRequirementsFromLocalPlayer(step);
-            DeliverRewardsToLocalPlayer(delivery);
+            DeliverRewardsToLocalPlayer(new PendingJunimoEchoDelivery
+            {
+                ReceiptId = logicalReceiptId,
+                PlayerId = delivery.PlayerId,
+                StepId = delivery.StepId,
+                Items = delivery.Items,
+                Gold = delivery.Gold,
+                IsGrandReward = delivery.IsGrandReward
+            });
             SendAckToHost(delivery.ReceiptId, delivery.StepId, success: true, "junimo_echo.step.completed");
             NotifyMenuRefresh();
         }

@@ -22,7 +22,7 @@ namespace Pelican4Ever.UI
         private const int PreferredWidth = 920;
         private const int PreferredHeight = 680;
         private const int InnerMargin = 28;
-        private const int RowHeight = 62;
+        private const int RowHeight = 58;
         private const float PillScale = 2.5f;
 
         private readonly ModContext context;
@@ -33,7 +33,6 @@ namespace Pelican4Ever.UI
         private string? bannerText;
         private bool bannerIsError;
         private int bannerTicks;
-        private Item? hoveredItem;
         private string hoverText = string.Empty;
         private int rowsStartY;
 
@@ -55,11 +54,11 @@ namespace Pelican4Ever.UI
 
         private void RecalculateLayout()
         {
-            width = Math.Min(PreferredWidth, Math.Max(740, Game1.uiViewport.Width - 40));
-            height = Math.Min(PreferredHeight, Math.Max(600, Game1.uiViewport.Height - 40));
+            width = Math.Min(PreferredWidth, Math.Max(480, Game1.uiViewport.Width - 24));
+            height = Math.Min(PreferredHeight, Math.Max(420, Game1.uiViewport.Height - 24));
             Vector2 topLeft = Utility.getTopLeftPositionForCenteringOnScreen(width, height);
-            xPositionOnScreen = (int)topLeft.X;
-            yPositionOnScreen = (int)topLeft.Y;
+            xPositionOnScreen = Math.Max(0, (int)topLeft.X);
+            yPositionOnScreen = Math.Max(0, (int)topLeft.Y);
 
             if (upperRightCloseButton != null)
             {
@@ -142,7 +141,6 @@ namespace Pelican4Ever.UI
         public override void performHoverAction(int x, int y)
         {
             base.performHoverAction(x, y);
-            hoveredItem = null;
             hoverText = string.Empty;
 
             JunimoEchoRecord record = JunimoEchoModule.GetLocalPlayerRecord();
@@ -170,6 +168,15 @@ namespace Pelican4Ever.UI
                     hoverText = BuildRewardTooltip(step);
                 }
                 return;
+            }
+
+            if (grandButton != null && grandButton.containsPoint(x, y))
+            {
+                hoverText = record.GrandRewardClaimed
+                    ? I18n.Get("junimo_echo.ui.completed_badge")
+                    : (record.TotalStepsCompleted >= JunimoEchoCatalog.Steps.Count
+                        ? I18n.Get("junimo_echo.grand.reward_hint")
+                        : I18n.Get("junimo_echo.error.grand_locked"));
             }
         }
 
@@ -250,24 +257,24 @@ namespace Pelican4Ever.UI
 
                 drawTextureBox(b, Game1.mouseCursors, new Rectangle(384, 396, 15, 15), xPositionOnScreen + InnerMargin, rowY, width - InnerMargin * 2, rowH, rowBg, 3f, drawShadow: false);
 
+                // Vista compacta de recompensa duplicada (×2)
+                string rewText = BuildRewardTag(step);
+                Vector2 rwSize = Game1.smallFont.MeasureString(rewText);
+                Utility.drawTextWithShadow(b, rewText, Game1.smallFont, new Vector2(btn.bounds.X - rwSize.X - 14, rowY + 6), new Color(175, 108, 18));
+
                 float textX = xPositionOnScreen + InnerMargin + 14;
-                float maxLeftW = btn.bounds.X - textX - 180;
+                float maxTitleW = Math.Max(80f, btn.bounds.X - rwSize.X - textX - 24f);
                 string stepTitle = $"{I18n.Get(step.NameKey)}  [{record.GetStepCounter(step.StepId)}]";
-                DrawFittedText(b, stepTitle, Game1.smallFont, new Vector2(textX, rowY + 6), Math.Max(160f, maxLeftW), Game1.textColor);
+                DrawFittedText(b, stepTitle, Game1.smallFont, new Vector2(textX, rowY + 6), maxTitleW, Game1.textColor);
 
                 string reqSummary = BuildRequirementSummary(step);
                 DrawFittedText(
                     b,
                     reqSummary,
                     Game1.smallFont,
-                    new Vector2(textX, rowY + 30),
-                    Math.Max(180f, btn.bounds.X - textX - 18),
+                    new Vector2(textX, rowY + 28),
+                    Math.Max(120f, btn.bounds.X - textX - 18f),
                     canMeet || status == JunimoEchoStepStatus.Completed ? new Color(46, 118, 52) : Game1.textColor * 0.72f);
-
-                // Vista compacta de recompensa duplicada (×2)
-                string rewText = BuildRewardTag(step);
-                Vector2 rwSize = Game1.smallFont.MeasureString(rewText);
-                Utility.drawTextWithShadow(b, rewText, Game1.smallFont, new Vector2(btn.bounds.X - rwSize.X - 14, rowY + 6), new Color(175, 108, 18));
 
                 Color btnTint = status switch
                 {
@@ -320,9 +327,7 @@ namespace Pelican4Ever.UI
             }
 
             base.draw(b);
-            if (hoveredItem != null)
-                drawToolTip(b, hoveredItem.getDescription(), hoveredItem.DisplayName, hoveredItem);
-            else if (!string.IsNullOrEmpty(hoverText))
+            if (!string.IsNullOrEmpty(hoverText))
                 drawHoverText(b, hoverText, Game1.smallFont);
             drawMouse(b);
         }

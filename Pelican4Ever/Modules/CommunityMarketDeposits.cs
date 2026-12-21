@@ -25,7 +25,7 @@ namespace Pelican4Ever.Modules
 
             int slot = request.InventorySlot ?? -1;
             Item? item = seller != null && slot >= 0 && slot < seller.Items.Count ? seller.Items[slot] : null;
-            if (seller == null || item == null || item is Tool and not (MeleeWeapon or Slingshot)
+            if (seller == null || item == null || !CanSellMarketItem(item, out _)
                 || item.QualifiedItemId != request.ItemId || item.Stack != request.Stack || item.Quality != request.Quality
                 || item.Stack > item.maximumStackSize()
                 || !CommunityMarketLogic.ValidateNewListing(item.QualifiedItemId, item.Stack, request.PriceGold).Valid
