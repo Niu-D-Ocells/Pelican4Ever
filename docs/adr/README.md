@@ -27,6 +27,7 @@ por otro ADR. La tabla es el índice; el detalle está en cada fichero.
 | [0018](0018-community-market-stall-asset.md) | Puesto físico del Mercado Vecinal (`3×2`): prop estacional en `Town` (`62..64, 68..69`), edificio construible en Robin (`2` días) y menú nativo `CommunityMarketMenu` | Aceptado | 2026-12-21 |
 | [0019](0019-junimo-echo-cc-rewards-for-all.md) | Cadena paralela «Ecos de los Junimos» (`#18–#20`): recompensas `×2` por jugador, contador por misión y Relicario `1×2` en el Centro Comunitario | Aceptado | 2026-12-21 |
 | [0020](0020-gunther-personal-museum-collection.md) | Colección personal de Gunther / Museo: vitrina compartida + 1 ítem por jugador de cada y recompensas individuales | Aceptado | 2026-12-21 |
+| [0021](0021-joja-development-contracts-for-all.md) | Contratos de Desarrollo Joja: contraparte de `ADR-0019` para ruta Joja, recompensas `×2` por jugador, contador por misión y Terminal Joja `1×2` | Aceptado | 2026-12-21 |
 
 ## Cómo leerlos
 

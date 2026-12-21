@@ -71,6 +71,7 @@ namespace Pelican4Ever
                 new ChatChannelModule(),
                 new CommunityMarketModule(),
                 new JunimoEchoModule(),
+                new JojaContractModule(),
                 new PersonalMuseumModule(),
                 new EconomyModule(),
                 new FurnaceUnlockModule(),
