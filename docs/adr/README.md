@@ -25,6 +25,7 @@ por otro ADR. La tabla es el índice; el detalle está en cada fichero.
 | [0016](0016-multi-device-player-binding.md) | Vinculación de múltiples dispositivos por peón (`p4e_device_link`, tope configurable) y restauración de identidad local desde `GlobalData` | Aceptado (amplía 0007) | 2026-12-09 |
 | [0017](0017-host-event-disposition-modes.md) | Modos de anfitrión (`human`/`agent`/`headless`) y hoja declarativa de disposiciones ante eventos, con timeout por regla y sin timeout universal | Aceptado | 2026-12-10 |
 | [0018](0018-community-market-stall-asset.md) | Puesto físico del Mercado Vecinal (`3×2`): prop estacional en `Town` (`62..64, 68..69`), edificio construible en Robin (`2` días) y menú nativo `CommunityMarketMenu` | Aceptado | 2026-12-21 |
+| [0019](0019-junimo-echo-cc-rewards-for-all.md) | Cadena paralela «Ecos de los Junimos» (`#18–#20`): recompensas `×2` por jugador, contador por misión y Relicario `1×2` en el Centro Comunitario | Aceptado | 2026-12-21 |
 
 ## Cómo leerlos
 

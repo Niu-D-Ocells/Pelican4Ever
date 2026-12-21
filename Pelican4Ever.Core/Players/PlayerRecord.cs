@@ -115,6 +115,9 @@ namespace Pelican4Ever.Core.Players
         /// <summary>Premios de festival ganados y aún no confirmados por su cliente (claves de <c>FestivalPrizeLogic.PrizeKey</c>).</summary>
         public List<string> PendingFestivalPrizes { get; set; } = new();
 
+        /// <summary>Progreso individual y contadores de la cadena paralela «Ecos de los Junimos» (Issues #18–#20).</summary>
+        public Pelican4Ever.Core.Quests.JunimoEchoRecord JunimoEcho { get; set; } = new();
+
         /// <summary>Registro del ciclo de adopción de mascota de ranura (Épica 20).</summary>
         public Pelican4Ever.Core.Pets.PetAdoptionRecord PetAdoption { get; set; } = new();
 

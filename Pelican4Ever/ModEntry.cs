@@ -70,6 +70,7 @@ namespace Pelican4Ever
                 new MailOrderModule(),
                 new ChatChannelModule(),
                 new CommunityMarketModule(),
+                new JunimoEchoModule(),
                 new EconomyModule(),
                 new FurnaceUnlockModule(),
                 new RecipeFallbackModule(),
