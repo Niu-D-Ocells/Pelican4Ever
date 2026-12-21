@@ -118,6 +118,9 @@ namespace Pelican4Ever.Core.Players
         /// <summary>Progreso individual y contadores de la cadena paralela «Ecos de los Junimos» (Issues #18–#20).</summary>
         public Pelican4Ever.Core.Quests.JunimoEchoRecord JunimoEcho { get; set; } = new();
 
+        /// <summary>Piezas (QualifiedItemId) donadas personalmente a Gunther (máximo 1 unidad de cada tipo por jugador).</summary>
+        public HashSet<string> MuseumDonations { get; set; } = new(StringComparer.OrdinalIgnoreCase);
+
         /// <summary>Registro del ciclo de adopción de mascota de ranura (Épica 20).</summary>
         public Pelican4Ever.Core.Pets.PetAdoptionRecord PetAdoption { get; set; } = new();
 
