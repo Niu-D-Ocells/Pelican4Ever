@@ -117,7 +117,7 @@ namespace Pelican4Ever.Core.World
     {
         public const string SaveDataKey = "Pelican4Ever.ServerWorldState";
 
-        public const int CurrentSchemaVersion = 12;
+        public const int CurrentSchemaVersion = 13;
 
         public int SchemaVersion { get; set; } = CurrentSchemaVersion;
 
@@ -527,6 +527,25 @@ namespace Pelican4Ever.Core.World
                 changed = true;
             }
 
+            // v12 → v13: cadena paralela «Contratos de Desarrollo Joja» por jugador (ADR-0021).
+            if (SchemaVersion < 13)
+            {
+                if (Players != null)
+                {
+                    foreach (PlayerRecord player in Players.Values)
+                    {
+                        if (player == null)
+                            continue;
+                        if (player.JojaContracts == null)
+                            player.JojaContracts = new Pelican4Ever.Core.Quests.JojaContractRecord();
+                        else
+                            player.JojaContracts.EnsureInitialized();
+                    }
+                }
+                SchemaVersion = 13;
+                changed = true;
+            }
+
             if (PendingMailItemOrders == null)
             {
                 PendingMailItemOrders = new List<PendingMailItemOrder>();
@@ -615,6 +634,15 @@ namespace Pelican4Ever.Core.World
                     else
                     {
                         player?.JunimoEcho?.EnsureInitialized();
+                    }
+                    if (player != null && player.JojaContracts == null)
+                    {
+                        player.JojaContracts = new Pelican4Ever.Core.Quests.JojaContractRecord();
+                        changed = true;
+                    }
+                    else
+                    {
+                        player?.JojaContracts?.EnsureInitialized();
                     }
                 }
             }
