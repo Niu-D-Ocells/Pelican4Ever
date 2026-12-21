@@ -10,7 +10,9 @@ using StardewModdingAPI;
 using StardewModdingAPI.Events;
 using StardewValley;
 using StardewValley.Menus;
+using StardewValley.Objects;
 using StardewValley.Tools;
+using SObject = StardewValley.Object;
 
 namespace Pelican4Ever.Modules
 {
@@ -50,11 +52,15 @@ namespace Pelican4Ever.Modules
             RegisterMarketCommands();
             if (Context.IsMainPlayer && context != null)
             {
+                var protectedIds = new HashSet<string>(
+                    context.WorldState.PendingMarketDeliveries.Values.Select(d => d.ListingId),
+                    StringComparer.Ordinal);
                 CommunityMarketLogic.PruneSoldListings(
                     context.WorldState.MarketListings,
                     context.Config.MarketSoldHistoryLimit,
                     DateTimeOffset.UtcNow,
-                    TimeSpan.FromDays(context.Config.MarketSoldHistoryMaxDays));
+                    TimeSpan.FromDays(context.Config.MarketSoldHistoryMaxDays),
+                    protectedIds);
             }
             CheckPendingMarketGold(Game1.player);
         }
@@ -134,7 +140,43 @@ namespace Pelican4Ever.Modules
 
         internal static void RequestBuyListing(MarketListing listing) => ExecutePurchase(listing);
 
-        internal static void RequestPublishListing(Item item, int price) => PublishListing(item, price);
+        internal static (bool Ok, string Error) RequestPublishListing(Item item, int price) => PublishListing(item, price);
+
+        internal static bool CanSellMarketItem(Item? item, out string errorKey)
+        {
+            if (item == null)
+            {
+                errorKey = "market.invalid_item";
+                return false;
+            }
+            if (item is Tool && !(item is MeleeWeapon || item is Slingshot))
+            {
+                errorKey = "market.cannot_sell_tools";
+                return false;
+            }
+            if (item is SObject questObj && questObj.questItem.Value)
+            {
+                errorKey = "market.invalid_item";
+                return false;
+            }
+            if (item is SObject obj && !string.IsNullOrEmpty(obj.preservedParentSheetIndex.Value))
+            {
+                errorKey = "market.invalid_item";
+                return false;
+            }
+            if (item is MeleeWeapon weapon && (weapon.enchantments.Count > 0 || weapon.GetTotalForgeLevels() > 0))
+            {
+                errorKey = "market.invalid_item";
+                return false;
+            }
+            if (item is CombinedRing)
+            {
+                errorKey = "market.invalid_item";
+                return false;
+            }
+            errorKey = string.Empty;
+            return true;
+        }
 
         internal static void RequestCancelListing(MarketListing listing) => CancelListing(listing);
 
@@ -191,20 +233,21 @@ namespace Pelican4Ever.Modules
             }
         }
 
-        private static void PublishListing(Item item, int price)
+        private static (bool Ok, string Error) PublishListing(Item item, int price)
         {
-            if (context == null) return;
+            if (context == null) return (false, I18n.Get("market.invalid_item"));
+
+            if (!CanSellMarketItem(item, out string reasonKey))
+                return (false, I18n.Get(reasonKey));
 
             var (valid, error) = CommunityMarketLogic.ValidateNewListing(item.QualifiedItemId, item.Stack, price);
             if (!valid)
-            {
-                Game1.drawObjectDialogue(error);
-                return;
-            }
+                return (false, error);
 
             int slot = Game1.player.Items.IndexOf(item);
             if (slot < 0)
-                return;
+                return (false, I18n.Get("market.invalid_item"));
+
             var payload = new CreateListingPayload
             {
                 RequestId = Guid.NewGuid().ToString("N"),
@@ -220,6 +263,7 @@ namespace Pelican4Ever.Modules
             else
                 context.Helper.Multiplayer.SendMessage(payload, MarketMessages.CreateListingRequest,
                     new[] { context.Manifest.UniqueID }, new[] { Game1.MasterPlayer.UniqueMultiplayerID });
+            return (true, string.Empty);
         }
 
         private static void CancelListing(MarketListing listing)
@@ -443,11 +487,15 @@ namespace Pelican4Ever.Modules
 
             if (Context.IsMainPlayer)
             {
+                var protectedIds = new HashSet<string>(
+                    context.WorldState.PendingMarketDeliveries.Values.Select(d => d.ListingId),
+                    StringComparer.Ordinal);
                 CommunityMarketLogic.PruneSoldListings(
                     context.WorldState.MarketListings,
                     context.Config.MarketSoldHistoryLimit,
                     DateTimeOffset.UtcNow,
-                    TimeSpan.FromDays(context.Config.MarketSoldHistoryMaxDays));
+                    TimeSpan.FromDays(context.Config.MarketSoldHistoryMaxDays),
+                    protectedIds);
             }
 
             NotifyMarketStateChanged();

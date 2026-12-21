@@ -144,5 +144,22 @@ namespace Pelican4Ever.Tests
                 new[] { "active", "pending_deposit", "sold_recent_1", "sold_recent_2" },
                 list.Select(l => l.ListingId).ToArray());
         }
+
+        [Fact]
+        public void PruneSoldListings_ProtectsSoldListingWithPendingDelivery()
+        {
+            var now = new DateTimeOffset(2026, 12, 21, 12, 0, 0, TimeSpan.Zero);
+            var list = new List<MarketListing>
+            {
+                new() { ListingId = "sold_pending", IsSold = true, SoldAtUtc = now.AddDays(-30) },
+                new() { ListingId = "sold_expired", IsSold = true, SoldAtUtc = now.AddDays(-30) },
+            };
+
+            var protectedIds = new HashSet<string> { "sold_pending" };
+            int removed = CommunityMarketLogic.PruneSoldListings(list, maxSoldToKeep: 0, now, TimeSpan.FromDays(7), protectedIds);
+
+            Assert.Equal(1, removed);
+            Assert.Equal("sold_pending", Assert.Single(list).ListingId);
+        }
     }
 }

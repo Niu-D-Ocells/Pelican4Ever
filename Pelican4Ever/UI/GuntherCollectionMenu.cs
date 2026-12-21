@@ -50,6 +50,11 @@ namespace Pelican4Ever.UI
         private int bannerTicks;
         private int visibleRows = 6;
         private int maxScrollRow;
+        private int gridStartY;
+        private int cachedPersonalCount;
+        private int cachedGlobalCount;
+        private int cachedTotalCount;
+        private string cachedLegend = string.Empty;
 
         public GuntherCollectionMenu(ModContext ctx, LibraryMuseum museumLocation)
             : base(0, 0, PreferredWidth, PreferredHeight, showUpperRightCloseButton: true)
@@ -74,11 +79,11 @@ namespace Pelican4Ever.UI
 
         private void RecalculateLayout()
         {
-            width = Math.Min(PreferredWidth, Math.Max(740, Game1.uiViewport.Width - 40));
-            height = Math.Min(PreferredHeight, Math.Max(560, Game1.uiViewport.Height - 72));
+            width = Math.Min(PreferredWidth, Math.Max(480, Game1.uiViewport.Width - 24));
+            height = Math.Min(PreferredHeight, Math.Max(420, Game1.uiViewport.Height - TabHeight - 24));
             Vector2 topLeft = Utility.getTopLeftPositionForCenteringOnScreen(width, height);
-            xPositionOnScreen = (int)topLeft.X;
-            yPositionOnScreen = Math.Max(TabHeight + 12, (int)topLeft.Y + 20);
+            xPositionOnScreen = Math.Max(0, (int)topLeft.X);
+            yPositionOnScreen = Math.Max(TabHeight + 8, (int)topLeft.Y + 18);
 
             if (upperRightCloseButton != null)
             {
@@ -95,44 +100,47 @@ namespace Pelican4Ever.UI
             for (int i = 0; i < tabKeys.Length; i++)
             {
                 string label = I18n.Get(tabKeys[i]);
-                int tw = Math.Max(180, (int)Math.Ceiling(Game1.smallFont.MeasureString(label).X) + 48);
+                int tw = Math.Max(160, (int)Math.Ceiling(Game1.smallFont.MeasureString(label).X) + 40);
                 tabButtons.Add(new ClickableComponent(new Rectangle(tx, yPositionOnScreen - TabHeight + 8, tw, TabHeight), label));
                 tx += tw + 10;
             }
 
-            int availH = height - 180;
-            visibleRows = Math.Max(4, availH / SlotSize);
+            cachedLegend = Game1.parseText(I18n.Get("museum.menu.legend"), Game1.smallFont, width - InnerMargin * 2);
+            int legendH = (int)Math.Ceiling(Game1.smallFont.MeasureString(cachedLegend).Y);
+            gridStartY = Math.Max(yPositionOnScreen + 106, yPositionOnScreen + 68 + legendH + 14);
 
-            upArrow = new ClickableComponent(new Rectangle(xPositionOnScreen + width - 56, yPositionOnScreen + 110, 40, 40), "Up");
-            downArrow = new ClickableComponent(new Rectangle(xPositionOnScreen + width - 56, yPositionOnScreen + height - 120, 40, 40), "Down");
-        }
+            int availH = Math.Max(SlotSize * 2, yPositionOnScreen + height - 24 - gridStartY);
+            visibleRows = Math.Max(2, availH / SlotSize);
 
-        private List<string> GetFilteredIds()
-        {
-            var all = PersonalMuseumModule.GetDonatableCatalogIds();
-            return all.Where(id =>
-            {
-                bool isArch = ItemContextTagManager.HasBaseTag(id, "item_type_arch");
-                return currentTab == CollectionTab.Artifacts ? isArch : !isArch;
-            }).OrderBy(id => GetPreviewItem(id).DisplayName, StringComparer.CurrentCultureIgnoreCase).ToList();
+            upArrow = new ClickableComponent(new Rectangle(xPositionOnScreen + width - 56, gridStartY, 40, 40), "Up");
+            downArrow = new ClickableComponent(new Rectangle(xPositionOnScreen + width - 56, yPositionOnScreen + height - 80, 40, 40), "Down");
         }
 
         private void RebuildGrid()
         {
             visibleCells.Clear();
-            var ids = GetFilteredIds();
+            var allCatalog = PersonalMuseumModule.GetDonatableCatalogIds();
+            var personal = PersonalMuseumModule.GetLocalDonations();
+            var global = PersonalMuseumModule.GetGlobalMuseumItemIds();
+            cachedTotalCount = allCatalog.Count;
+            cachedPersonalCount = personal.Count;
+            cachedGlobalCount = global.Count;
+
+            var ids = allCatalog.Where(id =>
+            {
+                bool isArch = ItemContextTagManager.HasBaseTag(id, "item_type_arch");
+                return currentTab == CollectionTab.Artifacts ? isArch : !isArch;
+            }).OrderBy(id => GetPreviewItem(id).DisplayName, StringComparer.CurrentCultureIgnoreCase).ToList();
+
             int totalRows = (int)Math.Ceiling(ids.Count / (double)Columns);
             maxScrollRow = Math.Max(0, totalRows - visibleRows);
             scrollRow = Math.Clamp(scrollRow, 0, maxScrollRow);
-
-            var personal = PersonalMuseumModule.GetLocalDonations();
-            var global = PersonalMuseumModule.GetGlobalMuseumItemIds();
 
             int maxGridW = width - InnerMargin * 2 - 44;
             int step = Math.Min(SlotSize, maxGridW / Columns);
             int gridW = Columns * step;
             int startX = xPositionOnScreen + (width - 36 - gridW) / 2;
-            int startY = yPositionOnScreen + 106;
+            int startY = gridStartY;
 
             int firstIdx = scrollRow * Columns;
             int count = Math.Min(visibleRows * Columns, ids.Count - firstIdx);
@@ -299,6 +307,9 @@ namespace Pelican4Ever.UI
                             },
                             (who, answer) =>
                             {
+                                Game1.dialogueUp = false;
+                                if (Game1.player != null)
+                                    Game1.player.CanMove = true;
                                 if (answer == "Yes")
                                     PersonalMuseumModule.RequestDonateItem(itemId);
                                 Game1.activeClickableMenu = this;
@@ -335,18 +346,13 @@ namespace Pelican4Ever.UI
 
             drawTextureBox(b, Game1.menuTexture, new Rectangle(0, 256, 60, 60), xPositionOnScreen, yPositionOnScreen, width, height, Color.White);
 
-            int personalCount = PersonalMuseumModule.GetLocalDonations().Count;
-            int globalCount = PersonalMuseumModule.GetGlobalMuseumItemIds().Count;
-            int totalCount = PersonalMuseumModule.GetDonatableCatalogIds().Count;
-
             string title = I18n.Get("museum.menu.title");
-            string stats = $"{personalCount}/{totalCount} · {I18n.Get("museum.menu.global_short", new { count = globalCount })}";
+            string stats = $"{cachedPersonalCount}/{cachedTotalCount} · {I18n.Get("museum.menu.global_short", new { count = cachedGlobalCount })}";
             Vector2 ssz = Game1.smallFont.MeasureString(stats);
             Utility.drawTextWithShadow(b, stats, Game1.smallFont, new Vector2(xPositionOnScreen + width - ssz.X - 60, yPositionOnScreen + 28), new Color(46, 118, 52));
             Utility.drawTextWithShadow(b, title, Game1.dialogueFont, new Vector2(xPositionOnScreen + InnerMargin, yPositionOnScreen + 20), Game1.textColor);
 
-            string legend = Game1.parseText(I18n.Get("museum.menu.legend"), Game1.smallFont, width - InnerMargin * 2);
-            Utility.drawTextWithShadow(b, legend, Game1.smallFont, new Vector2(xPositionOnScreen + InnerMargin, yPositionOnScreen + 68), Game1.textColor * 0.75f);
+            Utility.drawTextWithShadow(b, cachedLegend, Game1.smallFont, new Vector2(xPositionOnScreen + InnerMargin, yPositionOnScreen + 68), Game1.textColor * 0.75f);
 
             foreach (var (comp, _, preview, state) in visibleCells)
             {

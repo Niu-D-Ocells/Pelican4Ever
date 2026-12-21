@@ -247,7 +247,7 @@ namespace Pelican4Ever.Modules
                 AnyPlayerSeenCcCeremony = AnyFarmerSeenEvent(allClaimedFarmers, HostEventMigrationLogic.CcCeremonyEventId),
                 AnyPlayerSeenJojaCeremony = AnyFarmerSeenEvent(allClaimedFarmers, HostEventMigrationLogic.JojaCeremonyEventId),
                 HasRustyKey = master.mailReceived.Contains(HostEventMigrationLogic.HasRustyKeyMailId),
-                MuseumPiecesCount = Game1.netWorldState.Value.MuseumPieces.Length,
+                MuseumPiecesCount = context.Config.IndividualMuseumRustyKey ? 0 : Game1.netWorldState.Value.MuseumPieces.Length,
                 AnyPlayerSeenMuseumRustyTrigger = AnyFarmerSeenEvent(allClaimedFarmers, HostEventMigrationLogic.MuseumRustyTriggerEventId)
             };
 

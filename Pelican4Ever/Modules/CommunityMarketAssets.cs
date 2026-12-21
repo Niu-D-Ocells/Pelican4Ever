@@ -186,6 +186,7 @@ namespace Pelican4Ever.Modules
                 NameForGeneralType = I18n.Get("market.stall.name"),
                 Description = I18n.Get("market.stall.description"),
                 Texture = MarketStallSheetKey,
+                SourceRect = new Rect(0, 0, MarketStallPlacementLogic.SpriteWidthPx, MarketStallPlacementLogic.SpriteHeightPx),
                 SeasonOffset = new Point(MarketStallPlacementLogic.SpriteWidthPx, 0),
                 Size = new Point(MarketStallPlacementLogic.FootprintWidth, MarketStallPlacementLogic.FootprintHeight),
                 DrawShadow = true,

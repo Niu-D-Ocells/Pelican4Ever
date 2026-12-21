@@ -133,7 +133,8 @@ namespace Pelican4Ever.Core.Economy
             IList<MarketListing>? listings,
             int maxSoldToKeep,
             DateTimeOffset nowUtc,
-            TimeSpan maxSoldAge)
+            TimeSpan maxSoldAge,
+            ISet<string>? protectedListingIds = null)
         {
             if (listings == null || listings.Count == 0)
                 return 0;
@@ -142,7 +143,7 @@ namespace Pelican4Ever.Core.Economy
             DateTimeOffset cutoff = maxSoldAge <= TimeSpan.Zero ? DateTimeOffset.MaxValue : nowUtc - maxSoldAge;
 
             var soldOrdered = listings
-                .Where(l => l.IsSold)
+                .Where(l => l.IsSold && (protectedListingIds == null || !protectedListingIds.Contains(l.ListingId)))
                 .OrderByDescending(l => l.SoldAtUtc ?? l.CreatedAtUtc)
                 .ToList();
 

@@ -86,23 +86,7 @@ namespace Pelican4Ever.UI
 
         private void RecalculateLayout()
         {
-            width = Math.Min(PreferredWidth, Math.Max(720, Game1.uiViewport.Width - 40));
-            height = Math.Min(PreferredHeight, Math.Max(540, Game1.uiViewport.Height - 72));
-            Vector2 topLeft = Utility.getTopLeftPositionForCenteringOnScreen(width, height);
-            xPositionOnScreen = (int)topLeft.X;
-            yPositionOnScreen = Math.Max(tabHeight + 12, (int)topLeft.Y + 22);
-
-            if (upperRightCloseButton != null)
-            {
-                upperRightCloseButton.bounds = new Rectangle(
-                    xPositionOnScreen + width - 36,
-                    yPositionOnScreen - 12,
-                    48,
-                    48);
-            }
-
-            // Pestañas superiores ajustadas a la anchura real del texto
-            tabButtons.Clear();
+            // Pestañas superiores medidas primero para calcular yPositionOnScreen sin valor stale
             string[] tabKeys = { "market.tab.browse", "market.tab.sell", "market.tab.manage" };
             int maxTabTextH = 0;
             var tabSizes = new List<(string Label, Vector2 Size)>(tabKeys.Length);
@@ -115,11 +99,27 @@ namespace Pelican4Ever.UI
             }
             tabHeight = Math.Max(56, maxTabTextH + 26);
 
+            width = Math.Min(PreferredWidth, Math.Max(480, Game1.uiViewport.Width - 24));
+            height = Math.Min(PreferredHeight, Math.Max(420, Game1.uiViewport.Height - tabHeight - 24));
+            Vector2 topLeft = Utility.getTopLeftPositionForCenteringOnScreen(width, height);
+            xPositionOnScreen = Math.Max(0, (int)topLeft.X);
+            yPositionOnScreen = Math.Max(tabHeight + 8, (int)topLeft.Y + 18);
+
+            if (upperRightCloseButton != null)
+            {
+                upperRightCloseButton.bounds = new Rectangle(
+                    xPositionOnScreen + width - 36,
+                    yPositionOnScreen - 12,
+                    48,
+                    48);
+            }
+
+            tabButtons.Clear();
             int tabX = xPositionOnScreen + 24;
             int tabGap = 10;
             for (int i = 0; i < tabSizes.Count; i++)
             {
-                int tabW = Math.Max(156, (int)Math.Ceiling(tabSizes[i].Size.X) + 48);
+                int tabW = Math.Max(140, (int)Math.Ceiling(tabSizes[i].Size.X) + 40);
                 tabButtons.Add(new ClickableComponent(
                     new Rectangle(tabX, yPositionOnScreen - tabHeight + 10, tabW, tabHeight),
                     tabSizes[i].Label)
@@ -528,10 +528,10 @@ namespace Pelican4Ever.UI
                     if (item == null)
                         return;
 
-                    if (item is Tool && !(item is MeleeWeapon || item is Slingshot))
+                    if (!CommunityMarketModule.CanSellMarketItem(item, out string reasonKey))
                     {
                         Game1.playSound("cancel");
-                        ShowStatusBanner(I18n.Get("market.cannot_sell_tools"));
+                        ShowStatusBanner(I18n.Get(reasonKey));
                         return;
                     }
 
@@ -572,7 +572,8 @@ namespace Pelican4Ever.UI
 
         private void OpenPricePickerForItem(Item item)
         {
-            int suggestedPrice = Math.Max(10, item.salePrice(true) * item.Stack);
+            long rawSuggested = (long)item.salePrice(true) * Math.Max(1, item.Stack);
+            int suggestedPrice = (int)Math.Clamp(rawSuggested, 10L, CommunityMarketLogic.MaxPrice);
             Game1.playSound("bigSelect");
 
             bool submitted = false;
@@ -583,9 +584,17 @@ namespace Pelican4Ever.UI
                     submitted = true;
                     if (number > 0)
                     {
-                        CommunityMarketModule.RequestPublishListing(item, number);
-                        currentTab = MarketTab.Manage;
-                        currentPage = 0;
+                        var (ok, error) = CommunityMarketModule.RequestPublishListing(item, number);
+                        if (ok)
+                        {
+                            currentTab = MarketTab.Manage;
+                            currentPage = 0;
+                        }
+                        else
+                        {
+                            Game1.playSound("cancel");
+                            ShowStatusBanner(error);
+                        }
                     }
                     Game1.activeClickableMenu = this;
                     RecalculateLayout();
@@ -941,7 +950,7 @@ namespace Pelican4Ever.UI
             foreach (var (comp, slotIdx) in inventorySlots)
             {
                 Item? item = slotIdx < Game1.player.Items.Count ? Game1.player.Items[slotIdx] : null;
-                bool isBlockedTool = item is Tool && !(item is MeleeWeapon || item is Slingshot);
+                bool isBlockedTool = item != null && !CommunityMarketModule.CanSellMarketItem(item, out _);
                 bool hovered = comp.containsPoint(Game1.getMouseX(), Game1.getMouseY());
 
                 b.Draw(

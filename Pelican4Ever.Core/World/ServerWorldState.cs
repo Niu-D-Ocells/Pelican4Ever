@@ -125,10 +125,10 @@ namespace Pelican4Ever.Core.World
         /// Versión aplicada de la migración de estado de eventos <c>/H</c> (v0.4.9).
         /// Permanece en 0 hasta que <c>HostEventRelayModule</c> repara el estado en vivo de la partida.
         /// </summary>
+        public int HostEventMigrationVersion { get; set; }
+
         /// <summary>Indica si ya se ejecutó el backfill único de <c>MuseumPieces</c> al anfitrión (v12).</summary>
         public bool MuseumHostBackfillDone { get; set; }
-
-        public int HostEventMigrationVersion { get; set; }
 
         /// <summary>Registros de jugadores (clave: UniqueMultiplayerID). Fuente única de la verdad del estado del jugador.</summary>
         public Dictionary<long, PlayerRecord> Players { get; set; } = new();

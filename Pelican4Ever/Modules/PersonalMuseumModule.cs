@@ -26,7 +26,7 @@ namespace Pelican4Ever.Modules
     {
         private static ModContext? context;
         private static Farmer? activeRewardQueryPlayer;
-        private static readonly HashSet<(long PlayerId, string ItemId)> inFlightDonations = new();
+        private static readonly Dictionary<(long PlayerId, string ItemId), string> inFlightDonations = new();
 
         public string Name => "PersonalMuseum";
 
@@ -40,7 +40,11 @@ namespace Pelican4Ever.Modules
             ctx.Helper.Events.GameLoop.ReturnedToTitle += (_, _) => inFlightDonations.Clear();
             ctx.Helper.Events.Multiplayer.PeerConnected += OnPeerConnected;
             ctx.Helper.Events.Multiplayer.PeerDisconnected += (_, e) =>
-                inFlightDonations.RemoveWhere(entry => entry.PlayerId == e.Peer.PlayerID);
+            {
+                var stale = inFlightDonations.Keys.Where(k => k.PlayerId == e.Peer.PlayerID).ToList();
+                foreach (var key in stale)
+                    inFlightDonations.Remove(key);
+            };
             ctx.Helper.Events.Multiplayer.ModMessageReceived += OnModMessageReceived;
 
             ctx.Patch(
@@ -142,6 +146,10 @@ namespace Pelican4Ever.Modules
                 choices.ToArray(),
                 (who, answer) =>
                 {
+                    Game1.dialogueUp = false;
+                    if (Game1.player != null)
+                        Game1.player.CanMove = true;
+
                     if (answer == "PersonalCollection")
                     {
                         Game1.playSound("bigSelect");
@@ -153,7 +161,11 @@ namespace Pelican4Ever.Modules
                     }
                     else if (answer == "Rearrange")
                     {
-                        __instance.OpenRearrangeMenu();
+                        var mtx = AccessTools.Field(typeof(LibraryMuseum), "mutex")?.GetValue(__instance) as StardewValley.Network.NetMutex;
+                        if (mtx?.IsLocked() == true)
+                            Game1.drawObjectDialogue(Game1.content.LoadString("Strings\\UI:NPC_Busy", Game1.RequireCharacter("Gunther").displayName));
+                        else
+                            __instance.OpenRearrangeMenu();
                     }
                 });
 
@@ -188,14 +200,15 @@ namespace Pelican4Ever.Modules
                 if (reward?.TargetContextTags == null)
                     continue;
                 foreach (var req in reward.TargetContextTags)
-                    targetTags.Add(req.Tag);
+                {
+                    if (req?.Tag != null)
+                        targetTags.Add(req.Tag);
+                }
             }
 
-            var rec = context.WorldState.GetOrCreatePlayer(target.UniqueMultiplayerID, target.Name);
-            rec.MuseumDonations ??= new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-
+            context.WorldState.Players.TryGetValue(target.UniqueMultiplayerID, out var rec);
             __result = MuseumDonationLogic.CountPersonalDonationsByTag(
-                rec.MuseumDonations,
+                rec?.MuseumDonations,
                 targetTags,
                 (itemId, tag) => ItemContextTagManager.HasBaseTag(itemId, tag));
             return false;
@@ -301,7 +314,7 @@ namespace Pelican4Ever.Modules
             if (e.FromPlayerID != Game1.MasterPlayer.UniqueMultiplayerID || !Context.IsWorldReady)
                 return;
 
-            if (e.Type == MuseumMessages.SyncState && e.ReadAs<MuseumSyncPayload>() is { } sync)
+            if (e.Type == MuseumMessages.SyncState && e.ReadAs<MuseumSyncPayload>() is { } sync && sync.PersonalDonations != null)
             {
                 var localRec = context.WorldState.GetOrCreatePlayer(Game1.player.UniqueMultiplayerID, Game1.player.Name);
                 localRec.MuseumDonations = new HashSet<string>(sync.PersonalDonations.Select(MuseumDonationLogic.NormalizeQualifiedObjectId), StringComparer.OrdinalIgnoreCase);
@@ -377,11 +390,14 @@ namespace Pelican4Ever.Modules
             else
             {
                 var key = (playerId, normalized);
-                if (!inFlightDonations.Add(key))
+                if (inFlightDonations.ContainsKey(key))
                     return;
 
+                string nonce = Guid.NewGuid().ToString("N");
+                inFlightDonations[key] = nonce;
+
                 context.Helper.Multiplayer.SendMessage(
-                    new MuseumConsumePayload { ReceiptId = validation.ReceiptId, ItemId = normalized },
+                    new MuseumConsumePayload { ReceiptId = nonce, ItemId = normalized },
                     MuseumMessages.ConsumeItem,
                     new[] { context.Manifest.UniqueID },
                     new[] { playerId });
@@ -394,10 +410,19 @@ namespace Pelican4Ever.Modules
                 return;
 
             string normalized = MuseumDonationLogic.NormalizeQualifiedObjectId(ack.ItemId);
-            inFlightDonations.Remove((playerId, normalized));
-
-            if (!string.Equals(ack.ReceiptId, MuseumDonationLogic.BuildReceiptId(playerId, normalized), StringComparison.Ordinal))
+            var key = (playerId, normalized);
+            if (!inFlightDonations.TryGetValue(key, out string? expectedNonce)
+                || string.IsNullOrEmpty(expectedNonce)
+                || !string.Equals(ack.ReceiptId, expectedNonce, StringComparison.Ordinal))
                 return;
+
+            inFlightDonations.Remove(key);
+
+            if (!LibraryMuseum.IsItemSuitableForDonation(normalized, checkDonatedItems: false))
+            {
+                SendDonateResult(playerId, normalized, false, "museum.error.not_donatable", false, false);
+                return;
+            }
 
             if (!ack.Success)
             {
@@ -429,7 +454,8 @@ namespace Pelican4Ever.Modules
             // Si aún no está en la vitrina física global, exponerlo automáticamente en el primer hueco libre.
             TryPlaceInGlobalMuseumIfNew(normalized);
 
-            bool completedAll = rec.MuseumDonations.Count >= GetDonatableCatalogIds().Count;
+            var catalog = GetDonatableCatalogIds();
+            bool completedAll = catalog.Count > 0 && catalog.All(rec.MuseumDonations.Contains);
             if (playerId == Game1.player.UniqueMultiplayerID)
             {
                 if (outcome.UnlockedRustyKey && context.Config.IndividualMuseumRustyKey)
