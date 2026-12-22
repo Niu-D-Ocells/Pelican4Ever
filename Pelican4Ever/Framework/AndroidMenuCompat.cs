@@ -62,6 +62,17 @@ namespace Pelican4Ever.Framework
                        .FirstOrDefault(m => string.Equals(m.Name, "tryToPurchaseItem", StringComparison.Ordinal));
         }
 
+        /// <summary>
+        /// Reconoce la lista de objetos perdidos por nombre, sin referencia compilada al tipo ni a sus campos:
+        /// no consta que existan en Android y una sola referencia rota impide cargar el ensamblado.
+        /// </summary>
+        public static bool IsItemListMenu(IClickableMenu? menu) =>
+            string.Equals(menu?.GetType().FullName, "StardewValley.Menus.ItemListMenu", StringComparison.Ordinal);
+
+        /// <summary>Botón OK de la lista de objetos perdidos, o <c>null</c> si el menú no lo expone.</summary>
+        public static ClickableComponent? GetItemListOkButton(IClickableMenu? menu) =>
+            ReadMember<ClickableComponent>(menu, "okButton");
+
         public static ClickableComponent? GetCarpenterDemolishButton(CarpenterMenu? menu) =>
             ReadMember<ClickableComponent>(menu, "demolishButton");
 

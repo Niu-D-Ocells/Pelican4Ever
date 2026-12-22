@@ -24,7 +24,8 @@ namespace Pelican4Ever.Core.Server
         DismissLetter = 5,
         SkipEvent = 6,
         ForceExitEvent = 7,
-        AnswerKnownSafeQuestion = 8
+        AnswerKnownSafeQuestion = 8,
+        ConfirmItemList = 9
     }
 
     /// <summary>Huella nativa del episodio que se compara con las reglas (sin texto localizado).</summary>
@@ -139,6 +140,12 @@ namespace Pelican4Ever.Core.Server
                         Id = "vanilla.shipping",
                         Match = new HostEventMatch { MenuKind = nameof(HostBlockingMenuKind.ShippingMenu) },
                         Disposition = nameof(HostEventDisposition.ConfirmShipping)
+                    },
+                    new()
+                    {
+                        Id = "vanilla.items-lost",
+                        Match = new HostEventMatch { MenuKind = nameof(HostBlockingMenuKind.ItemListMenu) },
+                        Disposition = nameof(HostEventDisposition.ConfirmItemList)
                     },
                     new()
                     {

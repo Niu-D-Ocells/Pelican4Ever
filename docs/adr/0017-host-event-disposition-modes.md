@@ -44,7 +44,7 @@ La campaña `LIVE-2702` necesita una especificación que separe esas tres dispos
 | Modo | Quién decide | Acciones automáticas | Timeout | Hoja |
 | --- | --- | --- | --- | --- |
 | `human` | La persona | Ninguna. El guardia solo observa y publica. | Ninguno | Se ignora |
-| `agent` | El guardia acotado | Solo esperas nativas reconocidas y seguras: aviso nocturno informativo, `ShippingMenu`, avance de diálogo informativo, cierre de carta vanilla y confirmación de menús acotados. | `HostEventAutoResolveDelaySeconds` para las autorizadas; al vencer sin acción → espera protegida + diagnóstico | No se usa |
+| `agent` | El guardia acotado | Solo esperas nativas reconocidas y seguras: aviso nocturno informativo, `ShippingMenu`, lista de objetos perdidos (`ItemListMenu`), avance de diálogo informativo, cierre de carta vanilla y confirmación de menús acotados. | `HostEventAutoResolveDelaySeconds` para las autorizadas; al vencer sin acción → espera protegida + diagnóstico | No se usa |
 | `headless` | La hoja configurada | Solo la disposición de la regla que coincide, dentro de los invariantes duros. | `TimeoutMs` de la regla; `OnTimeout` si vence | Obligatoria (configurada o por defecto) |
 
 En los tres modos, una decisión de jugador pendiente, un diálogo de otro mod, un festival, un relevo de eventos o un `SaveGameMenu` en curso se protegen. La diferencia es quién puede sacarlos de ahí: una persona en `human`, el agente con diagnóstico acotado en `agent`, y la hoja + operador en `headless`.
@@ -88,7 +88,7 @@ En los tres modos, una decisión de jugador pendiente, un diálogo de otro mod, 
 - `DefaultDisposition`: opcional; por defecto `Protect`. Solo admite disposiciones no destructivas. Se aplica a todo episodio que no coincide con ninguna regla (§3.4), siempre sujeto a los invariantes duros.
 - `Rules[]`: ordenadas; **gana la primera regla que coincide**. El cargador rechaza `Id` duplicados, reglas sin ningún campo de `Match` y disposiciones desconocidas.
 - `Match` admite: `Source` (`CurrentEvent`, `FarmEvent`, `MenuOnly`), `EventType`, `EventId`, `NightEvent` (`StrangeCapsule`, `Meteorite`, `AnimalAttack`, `Owl`, `Earthquake`, `RaccoonStump`, `Unknown`), `MenuKind`, `QuestionKey`, `IsQuestion`, `Owner` (`Host`, `ExternalMod`, `Relay`) y `Festival`.
-- Disposiciones no destructivas: `Protect`, `AdvanceDialogue`, `AnswerKnownSafeQuestion`, `ConfirmNativeNotice`, `ConfirmShipping`, `CancelConfirmation`, `DismissLetter`, `SkipEvent`.
+- Disposiciones no destructivas: `Protect`, `AdvanceDialogue`, `AnswerKnownSafeQuestion`, `ConfirmNativeNotice`, `ConfirmShipping`, `ConfirmItemList`, `CancelConfirmation`, `DismissLetter`, `SkipEvent`.
 - Disposiciones destructivas: `ForceExitEvent`. Exigen `AcknowledgeRisk: true` en la misma regla; sin ello la regla se rechaza al cargar.
 - `TimeoutMs`: `0` usa `HostEventAutoResolveDelaySeconds`. `OnTimeout`: `Protect` por defecto; puede ser cualquier disposición de la regla, incluida una destructiva ya reconocida.
 
@@ -165,6 +165,7 @@ En cada tick del hilo del juego:
 | `vanilla.night.capsule` | `FarmEvent` + `SoundInTheNightEvent` + `StrangeCapsule` + `DialogueBox` | `ConfirmNativeNotice` | `HostEventAutoResolveDelaySeconds` |
 | `vanilla.night.windstorm` | `FarmEvent` + `SoundInTheNightEvent` + `RaccoonStump` + `DialogueBox` | `ConfirmNativeNotice` | `HostEventAutoResolveDelaySeconds` |
 | `vanilla.shipping` | `MenuOnly` + `ShippingMenu` | `ConfirmShipping` | `HostEventAutoResolveDelaySeconds` |
+| `vanilla.items-lost` | `ItemListMenu` | `ConfirmItemList` | `HostEventAutoResolveDelaySeconds` |
 | `vanilla.letter` | `MenuOnly` + `LetterViewerMenu` | `DismissLetter` | `HostEventAutoResolveDelaySeconds` |
 | `vanilla.confirmation.cancel` | `ConfirmationDialog` | `CancelConfirmation` | `HostEventAutoResolveDelaySeconds` |
 | `vanilla.dialogue.pet-adoption` | `DialogueBox` + `QuestionKey: pet` + `IsQuestion: true` | `AnswerKnownSafeQuestion` | `HostEventAutoResolveDelaySeconds` |

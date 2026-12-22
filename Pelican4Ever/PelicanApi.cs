@@ -78,6 +78,15 @@ namespace Pelican4Ever
         /// <summary>Indica si hay una secuencia de rollover diario en curso.</summary>
         public bool IsRolloverBusy() => DailyRolloverModule.IsBusy;
 
+        /// <summary>Indica si el jugador local está sentado en el suelo (TASK-2711). <c>Farmer.IsSitting()</c> no lo cuenta.</summary>
+        public bool IsGroundSitting() => GroundSitModule.IsLocalSittingOnGround;
+
+        /// <summary>
+        /// Sienta o levanta del suelo al jugador local, con las mismas condiciones que la tecla (TASK-2711).
+        /// Hay que llamarlo desde el hilo del juego. Devuelve si el estado final es el pedido.
+        /// </summary>
+        public bool SetGroundSitting(bool sit) => GroundSitModule.SetLocalSitting(sit);
+
         /// <summary>
         /// Registra un callback síncrono invocado antes de <c>SaveGame.Save()</c> en checkpoints y rollovers
         /// donde SMAPI no dispara <c>GameLoop.Saving</c> (TASK-2601 / CP-604).
