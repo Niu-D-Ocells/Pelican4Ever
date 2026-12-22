@@ -126,7 +126,7 @@ namespace Pelican4Ever.Core.Quests
                 Rewards: new[]
                 {
                     new JunimoEchoReward("(O)72", 4),   // Diamond (2 × 2)
-                    new JunimoEchoReward("(O)287", 6),  // Mega Bomb (3 × 2)
+                    new JunimoEchoReward("(O)287", 6),  // Bomb (3 × 2)
                     new JunimoEchoReward("(O)253", 4)   // Triple Shot Espresso (2 × 2)
                 },
                 RewardGold: 0

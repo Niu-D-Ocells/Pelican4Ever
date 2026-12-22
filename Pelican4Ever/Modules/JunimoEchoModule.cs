@@ -30,10 +30,11 @@ namespace Pelican4Ever.Modules
     public sealed class JunimoEchoModule : IModule
     {
         private const string ShrineLightSourceId = "Pelican4Ever_JunimoEcho_Shrine";
+        private static readonly TimeSpan ClaimNonceTtl = TimeSpan.FromSeconds(20);
         private static ModContext? context;
         private static Texture2D? cachedGlow;
         private static readonly HashSet<string> clientCompletedRooms = new(StringComparer.OrdinalIgnoreCase);
-        private static readonly Dictionary<(long PlayerId, string StepId), string> inFlightRemoteClaims = new();
+        private static readonly Dictionary<(long PlayerId, string StepId), (string Nonce, DateTimeOffset ExpiresUtc)> inFlightRemoteClaims = new();
 
         public string Name => "JunimoEcho";
 
@@ -122,11 +123,14 @@ namespace Pelican4Ever.Modules
 
             try
             {
-                if (Game1.getLocationFromName("CommunityCenter") is CommunityCenter cc)
+                bool isJojaRoute = Game1.MasterPlayer?.mailReceived.Contains("JojaMember") == true;
+                if (!isJojaRoute && Game1.getLocationFromName("CommunityCenter") is CommunityCenter cc
+                    && !(cc.mapPath.Value?.Contains("Joja", StringComparison.OrdinalIgnoreCase) ?? false))
                 {
                     context.Helper.GameContent.InvalidateCache("Maps/CommunityCenter_Refurbished");
                     context.Helper.GameContent.InvalidateCache("Maps/CommunityCenter_Ruins");
                     cc.reloadMap();
+                    cc.MakeMapModifications(force: true);
                 }
             }
             catch (Exception ex)
@@ -348,7 +352,10 @@ namespace Pelican4Ever.Modules
 
         public static void OpenShrineMenu()
         {
-            if (context == null || !Context.IsWorldReady)
+            if (context == null || !Context.IsWorldReady || Game1.eventUp || Game1.isFestival() || Game1.isWarping || Game1.fadeToBlack)
+                return;
+
+            if (Game1.activeClickableMenu != null && Game1.activeClickableMenu is not StardewValley.Menus.ChatBox)
                 return;
 
             if (!Context.IsMainPlayer)
@@ -513,6 +520,11 @@ namespace Pelican4Ever.Modules
 
         private static bool CheckHostRoomComplete(JunimoEchoStep step)
         {
+            // Exclusividad de ruta frente a ADR-0021: en una partida de ruta Joja, JojaCDMenu también
+            // otorga correos cc* (ccVault, ccPantry, etc.), pero NO debe desbloquear Ecos de los Junimos.
+            if (Game1.MasterPlayer != null && Game1.MasterPlayer.mailReceived.Contains("JojaMember"))
+                return false;
+
             if (Game1.MasterPlayer != null)
             {
                 if (Game1.MasterPlayer.hasCompletedCommunityCenter()
@@ -668,11 +680,12 @@ namespace Pelican4Ever.Modules
                 // En cliente remoto: nonce impredecible + NO marcamos Completed hasta recibir ClaimAck válido
                 // tras el consumo real en el cliente propietario (cierra forja de Ack y soft-locks).
                 var claimKey = (playerId, step.StepId);
-                if (inFlightRemoteClaims.ContainsKey(claimKey))
+                DateTimeOffset now = DateTimeOffset.UtcNow;
+                if (inFlightRemoteClaims.TryGetValue(claimKey, out var active) && active.ExpiresUtc > now)
                     return;
 
                 string nonce = Guid.NewGuid().ToString("N");
-                inFlightRemoteClaims[claimKey] = nonce;
+                inFlightRemoteClaims[claimKey] = (nonce, now + ClaimNonceTtl);
 
                 var delivery = new PendingJunimoEchoDelivery
                 {
@@ -697,9 +710,17 @@ namespace Pelican4Ever.Modules
                 return;
 
             var claimKey = (playerId, step.StepId);
-            if (!inFlightRemoteClaims.TryGetValue(claimKey, out string? expectedNonce)
-                || string.IsNullOrEmpty(expectedNonce)
-                || !string.Equals(ack.ReceiptId, expectedNonce, StringComparison.Ordinal))
+            if (!inFlightRemoteClaims.TryGetValue(claimKey, out var expected))
+                return;
+
+            if (expected.ExpiresUtc <= DateTimeOffset.UtcNow)
+            {
+                inFlightRemoteClaims.Remove(claimKey);
+                return;
+            }
+
+            if (string.IsNullOrEmpty(expected.Nonce)
+                || !string.Equals(ack.ReceiptId, expected.Nonce, StringComparison.Ordinal))
                 return;
 
             inFlightRemoteClaims.Remove(claimKey);

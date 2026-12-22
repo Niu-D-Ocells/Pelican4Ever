@@ -32,15 +32,22 @@ namespace Pelican4Ever.Tests
         public void IsProjectUnlockedByMails_EnforcesJojaRouteExclusivityAndCaseInsensitivity()
         {
             var vault = JojaContractCatalog.FindStep("Vault")!;
+            var pantry = JojaContractCatalog.FindStep("Pantry")!;
             var theater = JojaContractCatalog.FindStep("MovieTheater")!;
 
-            // Ruta pura CC (sin JojaMember ni joja*): NO debe desbloquear contratos Joja.
+            // Ruta pura CC (sin JojaMember): NO debe desbloquear contratos Joja.
             Assert.False(JojaContractCatalog.IsProjectUnlockedByMails(vault, new[] { "ccVault" }));
             Assert.False(JojaContractCatalog.IsProjectUnlockedByMails(theater, new[] { "ccMovieTheater" }));
 
-            // Correo Joja directo (incluye variante heredada "JojaVault"): sí desbloquea.
-            Assert.True(JojaContractCatalog.IsProjectUnlockedByMails(vault, new[] { "jojaVault" }));
-            Assert.True(JojaContractCatalog.IsProjectUnlockedByMails(vault, new[] { "JojaVault" }));
+            // Fuga del invernadero privado del host en ruta CC (jojaPantry/ccPantry SIN JojaMember): bloqueado.
+            Assert.False(JojaContractCatalog.IsProjectUnlockedByMails(pantry, new[] { "jojaPantry", "ccPantry" }));
+            Assert.False(JojaContractCatalog.IsProjectUnlockedByMails(vault, new[] { "jojaVault" }));
+            Assert.False(JojaContractCatalog.IsProjectUnlockedByMails(vault, new[] { "JojaVault" }));
+
+            // Con JojaMember + correo Joja (incluye variante heredada "JojaVault"): sí desbloquea.
+            Assert.True(JojaContractCatalog.IsProjectUnlockedByMails(vault, new[] { "JojaMember", "jojaVault" }));
+            Assert.True(JojaContractCatalog.IsProjectUnlockedByMails(vault, new[] { "JojaMember", "JojaVault" }));
+            Assert.True(JojaContractCatalog.IsProjectUnlockedByMails(pantry, new[] { "JojaMember", "jojaPantry" }));
             Assert.True(JojaContractCatalog.IsProjectUnlockedByMails(theater, new[] { "ccMovieTheaterJoja" }));
 
             // JojaMember + cc* equivalente: sí desbloquea.
@@ -130,6 +137,7 @@ namespace Pelican4Ever.Tests
         {
             Assert.Same(JojaContractCatalog.WarehouseCandidateTiles, JojaContractCatalog.GetCandidateTilesForLocation("CommunityCenter"));
             Assert.Same(JojaContractCatalog.JojaMartCandidateTiles, JojaContractCatalog.GetCandidateTilesForLocation("JojaMart"));
+            Assert.Empty(JojaContractCatalog.GetCandidateTilesForLocation("Town"));
         }
 
         [Fact]

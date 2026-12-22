@@ -25,7 +25,7 @@ Los issues `#18` (objetivo global), `#19` (diseño de cadena paralela con recomp
 | `Pantry` | `0` | `ccPantry` | Queso `(O)424` ×2 + Mayonesa `(O)306` ×2 | Aspersor de calidad `(O)621` ×2 + `2.000g` |
 | `FishTank` | `2` | `ccFishTank` | Cebo `(O)685` ×50 + Fibra `(O)771` ×30 + Alga `(O)152` ×5 | Plato del mar `(O)242` ×4 + Anzuelo giratorio `(O)687` ×2 + `1.500g` |
 | `BoilerRoom` | `3` | `ccBoilerRoom` | Lingote de hierro `(O)335` ×4 + Lingote de oro `(O)336` ×2 + Cuarzo `(O)80` ×4 | Lingote de iridio `(O)337` ×2 + Omnigeoda `(O)749` ×6 + `1.500g` |
-| `Vault` | `4` | `ccVault` | `10.000g` | Diamante `(O)72` ×4 + Megabomba `(O)287` ×6 + Expreso triple `(O)253` ×4 |
+| `Vault` | `4` | `ccVault` | `10.000g` | Diamante `(O)72` ×4 + Bomba `(O)287` ×6 + Expreso triple `(O)253` ×4 |
 | `Bulletin` | `5` | `ccBulletin` | Café `(O)395` ×4 + Jarabe de arce `(O)724` ×2 + Tela `(O)428` ×2 | Calabaza dorada `(O)373` ×2 + `2.500g` |
 | `GrandEcho` (`6/6`) | — | — | Completar los 6 ecos | Esquirla prismática `(O)74` ×2 + `5.000g` |
 

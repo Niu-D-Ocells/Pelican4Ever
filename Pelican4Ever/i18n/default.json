@@ -285,6 +285,7 @@
   "junimo_echo.error.missing_offering": "You do not have the required offering.",
   "junimo_echo.error.grand_locked": "Complete all 6 echoes to claim the grand reward.",
   "joja_contract.kiosk.name": "Joja Development Terminal",
+  "joja_contract.cmd.help": "Opens the Joja Development Terminal (/joja or /contratos)",
   "joja_contract.dialogue.none_unlocked": "Terminal standby. Activate a Joja Membership and complete a Joja Community Development project to unlock contracts.",
   "joja_contract.dialogue.greeting": "JojaCorp authorizes individual bonus contracts for completed development projects. Submit supplies for doubled rewards (×2)!",
   "joja_contract.dialogue.all_done": "All six corporate contracts fulfilled! Thank you for keeping Pelican Town thriving.",

@@ -31,10 +31,14 @@ namespace Pelican4Ever.Modules
     public sealed class JojaContractModule : IModule
     {
         private const string KioskLightSourceId = "Pelican4Ever_JojaContract_Kiosk";
+        private static readonly TimeSpan ClaimNonceTtl = TimeSpan.FromSeconds(20);
         private static ModContext? context;
         private static Texture2D? cachedGlow;
         private static readonly HashSet<string> clientCompletedProjects = new(StringComparer.OrdinalIgnoreCase);
-        private static readonly Dictionary<(long PlayerId, string StepId), string> inFlightRemoteClaims = new();
+        private static readonly Dictionary<(long PlayerId, string StepId), (string Nonce, DateTimeOffset ExpiresUtc)> inFlightRemoteClaims = new();
+        private static Map? cachedTileMap;
+        private static string? cachedTileLocationName;
+        private static (int X, int Y)? cachedPlacedKioskTile;
 
         public string Name => "JojaContract";
 
@@ -52,6 +56,7 @@ namespace Pelican4Ever.Modules
                 cachedGlow = null;
                 clientCompletedProjects.Clear();
                 inFlightRemoteClaims.Clear();
+                InvalidateKioskTileCache();
             };
             ctx.Helper.Events.Player.Warped += (_, _) => EnsureKioskLight();
             ctx.Helper.Events.Multiplayer.PeerConnected += OnPeerConnected;
@@ -79,12 +84,12 @@ namespace Pelican4Ever.Modules
         {
             try
             {
-                if (!ChatCommands.Exists("joja"))
+                if (!ChatCommands.Exists("joja") && !ChatCommands.Exists("contratos"))
                 {
                     ChatCommands.Register(
                         "joja",
                         (command, chat) => OpenKioskMenu(),
-                        name => "Abre la Terminal Joja (/joja o /contratos)",
+                        name => I18n.Get("joja_contract.cmd.help"),
                         new[] { "contratos" },
                         mainOnly: false,
                         multiplayerOnly: false,
@@ -103,6 +108,7 @@ namespace Pelican4Ever.Modules
             cachedGlow = null;
             clientCompletedProjects.Clear();
             inFlightRemoteClaims.Clear();
+            InvalidateKioskTileCache();
 
             if (context == null)
                 return;
@@ -112,7 +118,7 @@ namespace Pelican4Ever.Modules
                 var record = context.WorldState.GetOrCreatePlayer(Game1.player.UniqueMultiplayerID, Game1.player.Name);
                 record.JojaContracts.EnsureInitialized();
             }
-            else
+            else if (Game1.MasterPlayer != null)
             {
                 context.Helper.Multiplayer.SendMessage(
                     new object(),
@@ -129,10 +135,13 @@ namespace Pelican4Ever.Modules
                     jm.reloadMap();
                 }
 
-                if (Game1.getLocationFromName("CommunityCenter") is CommunityCenter cc)
+                bool isJojaRoute = Game1.MasterPlayer?.mailReceived.Contains(JojaContractCatalog.JojaMemberMailId) == true;
+                if (Game1.getLocationFromName("CommunityCenter") is CommunityCenter cc
+                    && (isJojaRoute || (cc.mapPath.Value?.Contains("Joja", StringComparison.OrdinalIgnoreCase) ?? false)))
                 {
                     context.Helper.GameContent.InvalidateCache("Maps/CommunityCenter_Joja");
                     cc.reloadMap();
+                    cc.MakeMapModifications(force: true);
                 }
             }
             catch (Exception ex)
@@ -140,6 +149,7 @@ namespace Pelican4Ever.Modules
                 context.Monitor.Log($"[JojaContract] No se pudo recargar el mapa de JojaMart/Almacén: {ex.Message}", LogLevel.Warn);
             }
 
+            InvalidateKioskTileCache();
             EnsureKioskLight();
         }
 
@@ -234,30 +244,48 @@ namespace Pelican4Ever.Modules
             buildings.Tiles[bx, by] = baseTile;
         }
 
+        private static void InvalidateKioskTileCache()
+        {
+            cachedTileMap = null;
+            cachedTileLocationName = null;
+            cachedPlacedKioskTile = null;
+        }
+
         private static (int X, int Y)? FindPlacedKioskTile(GameLocation? location)
         {
             if (location?.Map == null)
                 return null;
 
-            Layer? buildings = location.Map.GetLayer("Buildings");
-            if (buildings == null)
-                return null;
-
-            foreach (var (cx, cy) in JojaContractCatalog.GetCandidateTilesForLocation(location.Name))
+            if (ReferenceEquals(cachedTileMap, location.Map)
+                && string.Equals(cachedTileLocationName, location.Name, StringComparison.OrdinalIgnoreCase))
             {
-                if (cx < 0 || cx >= buildings.LayerWidth || cy < 1 || cy >= buildings.LayerHeight)
-                    continue;
+                return cachedPlacedKioskTile;
+            }
 
-                Tile? tile = buildings.Tiles[cx, cy];
-                if (tile != null
-                    && tile.Properties.TryGetValue("Action", out var actionVal)
-                    && JojaContractCatalog.IsJojaContractAction(actionVal.ToString()))
+            Layer? buildings = location.Map.GetLayer("Buildings");
+            (int X, int Y)? found = null;
+            if (buildings != null)
+            {
+                foreach (var (cx, cy) in JojaContractCatalog.GetCandidateTilesForLocation(location.Name))
                 {
-                    return (cx, cy);
+                    if (cx < 0 || cx >= buildings.LayerWidth || cy < 1 || cy >= buildings.LayerHeight)
+                        continue;
+
+                    Tile? tile = buildings.Tiles[cx, cy];
+                    if (tile != null
+                        && tile.Properties.TryGetValue("Action", out var actionVal)
+                        && JojaContractCatalog.IsJojaContractAction(actionVal.ToString()))
+                    {
+                        found = (cx, cy);
+                        break;
+                    }
                 }
             }
 
-            return null;
+            cachedTileMap = location.Map;
+            cachedTileLocationName = location.Name;
+            cachedPlacedKioskTile = found;
+            return found;
         }
 
         private static bool IsCandidateFree(Layer back, Layer buildings, Layer front, int x, int y)
@@ -269,10 +297,18 @@ namespace Pelican4Ever.Modules
             if (backTile == null
                 || backTile.TileIndexProperties.ContainsKey("Passable")
                 || backTile.Properties.ContainsKey("Passable")
-                || backTile.TileIndexProperties.ContainsKey("Water"))
+                || backTile.TileIndexProperties.ContainsKey("Water")
+                || backTile.Properties.ContainsKey("Water")
+                || backTile.Properties.ContainsKey("TouchAction")
+                || backTile.TileIndexProperties.ContainsKey("TouchAction")
+                || backTile.Properties.ContainsKey("Warp")
+                || backTile.Properties.ContainsKey("NPCWarp"))
                 return false;
 
-            return buildings.Tiles[x, y] == null && front.Tiles[x, y - 1] == null;
+            return buildings.Tiles[x, y] == null
+                && buildings.Tiles[x, y - 1] == null
+                && front.Tiles[x, y] == null
+                && front.Tiles[x, y - 1] == null;
         }
 
         public static bool Prefix_Location_PerformAction(
@@ -364,10 +400,13 @@ namespace Pelican4Ever.Modules
 
         public static void OpenKioskMenu()
         {
-            if (context == null || !Context.IsWorldReady || Game1.eventUp)
+            if (context == null || !Context.IsWorldReady || Game1.eventUp || Game1.isFestival() || Game1.isWarping || Game1.fadeToBlack)
                 return;
 
-            if (!Context.IsMainPlayer)
+            if (Game1.activeClickableMenu != null && Game1.activeClickableMenu is not StardewValley.Menus.ChatBox)
+                return;
+
+            if (!Context.IsMainPlayer && Game1.MasterPlayer != null)
             {
                 context.Helper.Multiplayer.SendMessage(
                     new object(),
@@ -496,7 +535,7 @@ namespace Pelican4Ever.Modules
                 return;
             }
 
-            if (e.FromPlayerID != Game1.MasterPlayer.UniqueMultiplayerID || !Context.IsWorldReady)
+            if (Game1.MasterPlayer == null || e.FromPlayerID != Game1.MasterPlayer.UniqueMultiplayerID || !Context.IsWorldReady)
                 return;
 
             if (e.Type == JojaContractMessages.SyncState && e.ReadAs<JojaContractSyncPayload>() is { } sync && sync.Record != null)
@@ -616,8 +655,6 @@ namespace Pelican4Ever.Modules
                 }
                 else
                 {
-                    context.Helper.Multiplayer.SendMessage(delivery, JojaContractMessages.DeliverReward,
-                        new[] { context.Manifest.UniqueID }, new[] { playerId });
                     SendSyncTo(playerId);
                 }
 
@@ -655,11 +692,16 @@ namespace Pelican4Ever.Modules
                 }
 
                 ConsumeRequirementsFromLocalPlayer(step);
-                JojaContractCatalog.RecordStepCompletion(step.StepId, playerId, playerRecord.JojaContracts, CheckHostProjectComplete(step));
+                JojaContractClaimOutcome commit = JojaContractCatalog.RecordStepCompletion(step.StepId, playerId, playerRecord.JojaContracts, CheckHostProjectComplete(step));
+                if (!commit.Success)
+                {
+                    SendClaimResult(playerId, step.StepId, success: false, "joja_contract.error.already_completed");
+                    return;
+                }
 
                 var delivery = new PendingJojaContractDelivery
                 {
-                    ReceiptId = validation.ReceiptId,
+                    ReceiptId = commit.ReceiptId,
                     PlayerId = playerId,
                     StepId = step.StepId,
                     Items = step.Rewards.ToList(),
@@ -672,11 +714,12 @@ namespace Pelican4Ever.Modules
             else
             {
                 var claimKey = (playerId, step.StepId);
-                if (inFlightRemoteClaims.ContainsKey(claimKey))
+                DateTimeOffset now = DateTimeOffset.UtcNow;
+                if (inFlightRemoteClaims.TryGetValue(claimKey, out var active) && active.ExpiresUtc > now)
                     return;
 
                 string nonce = Guid.NewGuid().ToString("N");
-                inFlightRemoteClaims[claimKey] = nonce;
+                inFlightRemoteClaims[claimKey] = (nonce, now + ClaimNonceTtl);
 
                 var delivery = new PendingJojaContractDelivery
                 {
@@ -701,9 +744,17 @@ namespace Pelican4Ever.Modules
                 return;
 
             var claimKey = (playerId, step.StepId);
-            if (!inFlightRemoteClaims.TryGetValue(claimKey, out string? expectedNonce)
-                || string.IsNullOrEmpty(expectedNonce)
-                || !string.Equals(ack.ReceiptId, expectedNonce, StringComparison.Ordinal))
+            if (!inFlightRemoteClaims.TryGetValue(claimKey, out var expected))
+                return;
+
+            if (expected.ExpiresUtc <= DateTimeOffset.UtcNow)
+            {
+                inFlightRemoteClaims.Remove(claimKey);
+                return;
+            }
+
+            if (string.IsNullOrEmpty(expected.Nonce)
+                || !string.Equals(ack.ReceiptId, expected.Nonce, StringComparison.Ordinal))
                 return;
 
             inFlightRemoteClaims.Remove(claimKey);
@@ -719,8 +770,14 @@ namespace Pelican4Ever.Modules
             var rec = context.WorldState.GetOrCreatePlayer(playerId, player?.Name ?? string.Empty);
             rec.JojaContracts.EnsureInitialized();
 
-            JojaContractCatalog.RecordStepCompletion(step.StepId, playerId, rec.JojaContracts, CheckHostProjectComplete(step));
+            JojaContractClaimOutcome commit = JojaContractCatalog.RecordStepCompletion(step.StepId, playerId, rec.JojaContracts, CheckHostProjectComplete(step));
             SendSyncTo(playerId);
+            if (!commit.Success)
+            {
+                SendClaimResult(playerId, step.StepId, success: false, "joja_contract.error.already_completed");
+                return;
+            }
+
             SendClaimResult(playerId, step.StepId, success: true, "joja_contract.step.completed");
         }
 
@@ -745,14 +802,15 @@ namespace Pelican4Ever.Modules
             }
 
             ConsumeRequirementsFromLocalPlayer(step);
+            // Derivar recompensas desde el catálogo autoritativo local (defensa en profundidad frente a paquetes alterados).
             DeliverRewardsToLocalPlayer(new PendingJojaContractDelivery
             {
                 ReceiptId = logicalReceiptId,
                 PlayerId = delivery.PlayerId,
-                StepId = delivery.StepId,
-                Items = delivery.Items,
-                Gold = delivery.Gold,
-                IsGrandReward = delivery.IsGrandReward
+                StepId = step.StepId,
+                Items = step.Rewards.ToList(),
+                Gold = step.RewardGold,
+                IsGrandReward = false
             });
             SendAckToHost(delivery.ReceiptId, delivery.StepId, success: true, "joja_contract.step.completed");
             NotifyMenuRefresh();
@@ -813,17 +871,43 @@ namespace Pelican4Ever.Modules
             if (player.modData.ContainsKey(receiptKey))
                 return;
 
+            // Resolver recompensas desde el catálogo local cuando el paso es conocido.
+            IReadOnlyList<JojaContractReward> rewardItems;
+            int rewardGold;
+            if (delivery.IsGrandReward || string.Equals(delivery.StepId, JojaContractCatalog.GrandRewardStepId, StringComparison.OrdinalIgnoreCase))
+            {
+                rewardItems = JojaContractCatalog.GrandRewardItems;
+                rewardGold = JojaContractCatalog.GrandRewardGold;
+            }
+            else if (JojaContractCatalog.FindStep(delivery.StepId) is { } localStep)
+            {
+                rewardItems = localStep.Rewards;
+                rewardGold = localStep.RewardGold;
+            }
+            else
+            {
+                return;
+            }
+
+            // Construir los ítems y asegurar ubicación de caída antes de quemar el recibo en modData.
+            var createdItems = new List<Item>(rewardItems.Count);
+            foreach (JojaContractReward reward in rewardItems)
+                createdItems.Add(ItemRegistry.Create(reward.ItemId, reward.Amount));
+
+            GameLocation? dropLocation = player.currentLocation ?? Game1.getFarm();
+            if (dropLocation == null)
+                return;
+
             player.modData[receiptKey] = "1";
 
-            if (delivery.Gold > 0)
-                DailyRolloverModule.SetFarmerMoney(player, player.Money + delivery.Gold);
+            if (rewardGold > 0)
+                DailyRolloverModule.SetFarmerMoney(player, player.Money + rewardGold);
 
-            foreach (JojaContractReward reward in delivery.Items)
+            foreach (Item item in createdItems)
             {
-                Item item = ItemRegistry.Create(reward.ItemId, reward.Amount);
                 Item? leftover = player.addItemToInventory(item);
                 if (leftover != null)
-                    Game1.createItemDebris(leftover, player.getStandingPosition(), player.FacingDirection, player.currentLocation);
+                    Game1.createItemDebris(leftover, player.getStandingPosition(), player.FacingDirection, dropLocation);
             }
 
             Game1.playSound(delivery.IsGrandReward ? "reward" : "purchase");

@@ -185,7 +185,9 @@ namespace Pelican4Ever.Core.Quests
         {
             if (string.Equals(locationName, "CommunityCenter", StringComparison.OrdinalIgnoreCase))
                 return WarehouseCandidateTiles;
-            return JojaMartCandidateTiles;
+            if (string.Equals(locationName, "JojaMart", StringComparison.OrdinalIgnoreCase))
+                return JojaMartCandidateTiles;
+            return Array.Empty<(int X, int Y)>();
         }
 
         public static JojaContractStep? FindStep(string? stepId)
@@ -214,7 +216,9 @@ namespace Pelican4Ever.Core.Quests
         /// <summary>
         /// Determina si un proyecto Joja está completado globalmente en el servidor (case-insensitive
         /// para tolerar variantes heredadas como <c>JojaVault</c>). Mantiene exclusividad frente a la ruta CC:
-        /// los correos <c>cc*</c> solo desbloquean contratos si además existe <c>JojaMember</c>.
+        /// los 5 proyectos CD exigen siempre <c>JojaMember</c> (evita que reparar el invernadero privado del host
+        /// por vía Joja abra el contrato <c>Pantry</c> en un servidor CC); <c>MovieTheater</c> acepta
+        /// <c>ccMovieTheaterJoja</c> o <c>JojaMember</c> + <c>ccMovieTheater</c>.
         /// </summary>
         public static bool IsProjectUnlockedByMails(JojaContractStep step, IEnumerable<string>? masterMails)
         {
@@ -222,6 +226,7 @@ namespace Pelican4Ever.Core.Quests
                 return false;
 
             bool isJojaMember = false;
+            bool hasPrimary = false;
             bool hasFallbackCc = false;
 
             foreach (string raw in masterMails)
@@ -229,14 +234,17 @@ namespace Pelican4Ever.Core.Quests
                 if (string.IsNullOrWhiteSpace(raw))
                     continue;
                 if (string.Equals(raw, step.PrimaryMailId, StringComparison.OrdinalIgnoreCase))
-                    return true;
+                    hasPrimary = true;
                 if (string.Equals(raw, JojaMemberMailId, StringComparison.OrdinalIgnoreCase))
                     isJojaMember = true;
                 if (string.Equals(raw, step.FallbackCcMailId, StringComparison.OrdinalIgnoreCase))
                     hasFallbackCc = true;
             }
 
-            return isJojaMember && hasFallbackCc;
+            if (string.Equals(step.StepId, "MovieTheater", StringComparison.OrdinalIgnoreCase))
+                return hasPrimary || (isJojaMember && hasFallbackCc);
+
+            return isJojaMember && (hasPrimary || hasFallbackCc);
         }
 
         public static JojaContractStepStatus GetStepStatus(

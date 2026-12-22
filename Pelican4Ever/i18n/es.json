@@ -285,6 +285,7 @@
   "junimo_echo.error.missing_offering": "No tienes la ofrenda requerida.",
   "junimo_echo.error.grand_locked": "Completa los 6 ecos para reclamar la recompensa final.",
   "joja_contract.kiosk.name": "Terminal de Desarrollo Joja",
+  "joja_contract.cmd.help": "Abre la Terminal Joja (/joja o /contratos)",
   "joja_contract.dialogue.none_unlocked": "Terminal en espera. Activa la membresía Joja y completa un proyecto de desarrollo para desbloquear contratos.",
   "joja_contract.dialogue.greeting": "JojaCorp autoriza contratos extra individuales por cada proyecto completado. ¡Entrega suministros y obtén recompensas ×2!",
   "joja_contract.dialogue.all_done": "¡Los seis contratos corporativos están cumplidos! Gracias por mantener próspero el valle.",

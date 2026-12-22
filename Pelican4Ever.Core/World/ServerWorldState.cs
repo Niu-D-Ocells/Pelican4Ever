@@ -631,18 +631,26 @@ namespace Pelican4Ever.Core.World
                         player.JunimoEcho = new Pelican4Ever.Core.Quests.JunimoEchoRecord();
                         changed = true;
                     }
-                    else
+                    else if (player?.JunimoEcho != null)
                     {
-                        player?.JunimoEcho?.EnsureInitialized();
+                        if (player.JunimoEcho.CompletedSteps == null
+                            || player.JunimoEcho.StepCompletionCounters == null
+                            || player.JunimoEcho.ClaimedRewardReceipts == null)
+                            changed = true;
+                        player.JunimoEcho.EnsureInitialized();
                     }
                     if (player != null && player.JojaContracts == null)
                     {
                         player.JojaContracts = new Pelican4Ever.Core.Quests.JojaContractRecord();
                         changed = true;
                     }
-                    else
+                    else if (player?.JojaContracts != null)
                     {
-                        player?.JojaContracts?.EnsureInitialized();
+                        if (player.JojaContracts.CompletedSteps == null
+                            || player.JojaContracts.StepCompletionCounters == null
+                            || player.JojaContracts.ClaimedRewardReceipts == null)
+                            changed = true;
+                        player.JojaContracts.EnsureInitialized();
                     }
                 }
             }

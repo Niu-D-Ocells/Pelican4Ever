@@ -57,7 +57,7 @@ namespace Pelican4Ever.Core.Quests
         public Dictionary<string, int> StepCompletionCounters { get; set; } = new(StringComparer.OrdinalIgnoreCase);
 
         /// <summary>Recibos de entrega idempotente de recompensas ya acreditadas.</summary>
-        public HashSet<string> ClaimedRewardReceipts { get; set; } = new(StringComparer.Ordinal);
+        public HashSet<string> ClaimedRewardReceipts { get; set; } = new(StringComparer.OrdinalIgnoreCase);
 
         /// <summary>Indica si el jugador ya reclamó la recompensa corporativa final al completar 6/6 contratos.</summary>
         public bool GrandRewardClaimed { get; set; }
@@ -75,7 +75,7 @@ namespace Pelican4Ever.Core.Quests
         {
             CompletedSteps ??= new HashSet<string>(StringComparer.OrdinalIgnoreCase);
             StepCompletionCounters ??= new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
-            ClaimedRewardReceipts ??= new HashSet<string>(StringComparer.Ordinal);
+            ClaimedRewardReceipts ??= new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         }
     }
 

@@ -322,7 +322,7 @@ namespace Pelican4Ever.Modules
             Farmer p = Game1.player;
             Farmer master = Game1.MasterPlayer;
             bool isDesert = (master?.mailReceived.Contains("ccVault") ?? false)
-                || (master?.mailReceived.Contains("JojaVault") ?? false)
+                || (master?.mailReceived.Contains("jojaVault") ?? false)
                 || (p?.mailReceived.Contains("ccVault") ?? false);
 
             return new MailOrderPlayerProgress(

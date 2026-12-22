@@ -15,9 +15,9 @@ Este ADR define la contraparte complementaria de `ADR-0019` para la ruta Joja, r
 1. **Cadena paralela optativa y exclusividad de ruta Joja:**
    * **No** se alteran `JojaMart.JoinJoja`, `JojaCDMenu`, `mailReceived`, `eventsSeen` (`502261`) ni `theaterBuildDate`.
    * Cada contrato se desbloquea individualmente conforme el proyecto Joja equivalente se haya completado globalmente en el servidor:
-     * Para los 5 proyectos clásicos (`CraftsRoom`, `Pantry`, `FishTank`, `BoilerRoom`, `Vault`): se exige el correo `joja<Paso>` (comparación *case-insensitive* para tolerar variantes heredadas como `JojaVault`) **o** la combinación `JojaMember` + `cc<Paso>`.
+     * Para los 5 proyectos clásicos (`CraftsRoom`, `Pantry`, `FishTank`, `BoilerRoom`, `Vault`): se exige **`JojaMember`** junto con `joja<Paso>` (*case-insensitive*, tolera variantes heredadas como `JojaVault`) **o** `cc<Paso>`. Así, reparar el invernadero privado del host por vía Joja en una partida de Centro Comunitario no filtra el contrato `Pantry`.
      * Para el 6.º paso (`MovieTheater`, equivalente de ruta Joja al `Bulletin Board` que Joja no tiene): se exige `ccMovieTheaterJoja` **o** `JojaMember` + `ccMovieTheater`.
-   * En un guardado de ruta pura Centro Comunitario (sin `JojaMember`, sin correos `joja*` y sin `ccMovieTheaterJoja`), los 6 contratos permanecen bloqueados, evitando duplicar recompensas entre `ADR-0019` y `ADR-0021`.
+   * En un guardado de ruta pura Centro Comunitario (sin `JojaMember` ni `ccMovieTheaterJoja`), los 6 contratos permanecen bloqueados; recíprocamente, en ruta Joja (`JojaMember`), `JunimoEchoModule` (`ADR-0019`) bloquea los ecos para evitar el doble cobro vía `/ecos`.
 2. **Tabla de contratos, recompensas corporativas duplicadas (`×2`) y contador por misión:**
    * Los aportes combinan oro y suministros industriales independientes de la estación (compatibles con el reloj 1:1).
    * Todas las recompensas están duplicadas (`RewardMultiplier = 2`) y se acreditan **exactamente una vez por jugador y paso** mediante recibo único (`Pelican4Ever/JojaContract/<playerId>_<stepId>` en `modData` y `ClaimedRewardReceipts` en `ServerWorldState`).
@@ -40,9 +40,10 @@ Este ADR define la contraparte complementaria de `ADR-0019` para la ruta Joja, r
    * Colocación determinística (primera casilla libre de su lista de candidatas, `Front` arriba y `Buildings` abajo **sin propiedad `Passable`** para colisión nativa, `Action = "Pelican4Ever_JojaContract"`) en `Maps/JojaMart` (`(17,23)`, `(26,24)`, `(16,23)`, `(25,24)`, `(18,22)`, `(17,22)`) y `Maps/CommunityCenter_Joja` (`(30,14)`, `(34,14)`, `(28,14)`, `(32,14)`, `(26,14)`).
    * Menú nativo `JojaContractMenu` (`IClickableMenu`) con estética corporativa azul Joja, ajuste dinámico de viewport/texto y atajo de chat `/joja` (`/contratos`). Localización completa en `i18n/{default,es,zh-CN}.json`.
 5. **Seguridad multijugador:**
-   * Transacción remota en dos pasos (`ConsumeOffering` → `ClaimAck`) validada con **nonce aleatorio** (`Guid.NewGuid().ToString("N")`) por `(PlayerId, StepId)` en memoria del host.
+   * Transacción remota en dos pasos (`ConsumeOffering` → `ClaimAck`) validada con **nonce aleatorio y TTL (`20 s`)** (`Guid.NewGuid().ToString("N")`) por `(PlayerId, StepId)` en memoria del host, evitando *soft-locks* si se pierde un paquete.
    * El host nunca escribe en `farmer.modData` ajeno y siempre usa `DailyRolloverModule.SetFarmerMoney`.
-   * Al sincronizar (`SendSyncTo`), si `GrandRewardClaimed` es cierto en un cliente remoto, se reenvía `DeliverReward` de forma idempotente para cubrir posibles pérdidas de paquete.
+   * Al entregar en cliente, los ítems se resuelven desde el catálogo autoritativo local y el recibo `modData` se escribe tras construirlos y validar la ubicación de caída.
+   * Al sincronizar (`SendSyncTo`), si `GrandRewardClaimed` es cierto en un cliente remoto, se reenvía `DeliverReward` de forma idempotente (sin doble envío inicial) para cubrir posibles pérdidas de paquete.
 
 ## Consecuencias
 

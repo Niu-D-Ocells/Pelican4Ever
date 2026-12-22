@@ -285,6 +285,7 @@
   "junimo_echo.error.missing_offering": "你还没有备齐所需供品。",
   "junimo_echo.error.grand_locked": "完成全部 6 道回响后即可领取最终奖励。",
   "joja_contract.kiosk.name": "Joja 发展终端",
+  "joja_contract.cmd.help": "打开 Joja 发展终端（/joja 或 /contratos）",
   "joja_contract.dialogue.none_unlocked": "终端待机中。开通 Joja 会员并完成任意 Joja 社区发展项目后即可解锁合同。",
   "joja_contract.dialogue.greeting": "JojaCorp 为已完成的发展项目提供个人额外合同。提交物资即可获得双倍奖励（×2）！",
   "joja_contract.dialogue.all_done": "全部六份企业合同已履行！感谢你推动鹈鹕镇的发展。",
