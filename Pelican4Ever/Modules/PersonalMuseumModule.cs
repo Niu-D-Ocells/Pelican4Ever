@@ -223,7 +223,7 @@ namespace Pelican4Ever.Modules
             {
                 WasHoldingMuseumPiece = wasHolding,
                 HeldItemId = __instance.heldItem?.QualifiedItemId,
-                PrevPieceCount = __instance.Museum?.museumPieces?.Length ?? 0
+                PrevPieceCount = Game1.netWorldState?.Value?.MuseumPieces?.Length ?? 0
             };
         }
 
@@ -235,7 +235,7 @@ namespace Pelican4Ever.Modules
             if (__state.WasHoldingMuseumPiece || string.IsNullOrEmpty(__state.HeldItemId))
                 return;
 
-            int newCount = __instance.Museum?.museumPieces?.Length ?? 0;
+            int newCount = Game1.netWorldState?.Value?.MuseumPieces?.Length ?? 0;
             if (newCount <= __state.PrevPieceCount)
                 return;
 

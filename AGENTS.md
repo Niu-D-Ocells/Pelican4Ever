@@ -30,6 +30,9 @@
 ## 2. Invariantes Críticos del Sistema y Entorno
 
 - **Plataforma y SDK:** Stardew Valley `1.6.15`, SMAPI `4.1+`, solución `.NET 6` (`AnyCPU` multiplataforma sin `<RuntimeIdentifier>`) compilada con el SDK `.NET 8.0.427` clavado en [`global.json`](global.json). Cero advertencias toleradas (`TreatWarningsAsErrors = true`, `Nullable = enable`).
+- **Compatibilidad obligatoria con cliente Android (`1.6.15.3` / SMAPI `4.3.2.1`):**
+  - El validador estático de SMAPI Android inspecciona todo el IL de `Pelican4Ever.dll` al cargar; **una sola** referencia a un campo/método exclusivo de PC (`Broken code in Pelican4Ever.dll: ... no such field`) impide cargar el mod entero (`"no longer compatible"`).
+  - Antes de referenciar campos o propiedades de `StardewValley.Menus.*` (o parchear menús), comprueba si existe en Android o accede por estado global (`Game1.netWorldState.Value.*`), reflexión defensiva (`AccessTools.Field` + `?.`) o [`AndroidMenuCompat`](Pelican4Ever/Framework/AndroidMenuCompat.cs). *Ejemplo verificado:* **`MuseumMenu.Museum` no existe en Android** (usar `Game1.netWorldState?.Value?.MuseumPieces`). Detalles de instalación cliente en [`cliente-android.md`](docs/despliegue/cliente-android.md).
 - **Higiene Git y protección del WIP / runtime del jugador:**
   - No hay rama `dev` (retirada el `2026-12-10`): `main` es la única rama permanente y cada cambio nace en una rama corta (`fix/...`, `feat/...`, `chore/...`) que se fusiona a `main` ([`ADR-0012`](docs/adr/0012-client-version-compatibility-and-branching.md)).
   - Comprueba siempre `git status -s` antes de compilar o cambiar de rama: el checkout principal puede contener trabajo en curso sin commitear (WIP). Nunca hagas `stash`, `checkout --` ni reviertas WIP ajeno.

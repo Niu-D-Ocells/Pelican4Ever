@@ -28,6 +28,9 @@ Guía operativa local de **Pelican 4Ever** alineada con `AGENTS.md` y el estánd
 3. **Paridad contractual 1:1:**
    - Cada ruta en `HostApiCatalog.Routes` (`Pelican4Ever.Core/Admin/HostApiContract.cs`) debe figurar en [`docs/host-api.md`](../../../docs/host-api.md) con cabecera `### \`METHOD /api/v1/host/...\`` (`AdminApiLogicTests` falla si diverge).
    - Todo parche Harmony nuevo se registra en `Pelican4Ever/Framework/PatchRegistry.cs` (`Security` | `Integrity` | `Experience`).
+4. **Compatibilidad con cliente Android (`1.6.15.3` / SMAPI `4.3.2.1`):**
+   - SMAPI Android rechaza todo `Pelican4Ever.dll` si contiene una sola referencia IL a un campo o método de PC ausente en Android (`Broken code in Pelican4Ever.dll: ... no such field`).
+   - En menús (`StardewValley.Menus.*`) y parches de UI, prefiere fuentes globales (`Game1.netWorldState.Value.*`), `AccessTools.Field` con null-check o `Framework/AndroidMenuCompat.cs`. Nunca asumas campos de PC como `MuseumMenu.Museum`.
 
 ---
 
