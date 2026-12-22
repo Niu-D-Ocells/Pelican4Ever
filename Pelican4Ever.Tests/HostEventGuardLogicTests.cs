@@ -806,4 +806,47 @@ public class HostEventGuardLogicTests
             StuckTicks = 1200, DelayTicks = 300, HardEventTimeoutTicks = 1200, RenderLeaseVanillaEventTimeoutTicks = 1200
         }).Action);
     }
+
+    /// <summary>
+    /// Incidencia del 22-dic-2026: el host despertó en el hospital y la lista de objetos perdidos quedó
+    /// abierta siete horas. Sin su OK no hay checkpoint ni se tramita la salida de los jugadores.
+    /// </summary>
+    [Fact]
+    public void ItemsLostList_IsConfirmedAfterTheDelay_TASK2710()
+    {
+        static HostEventGuardInput Hospital(int stuckTicks, bool skippable = false, bool lease = false, bool rollover = false) => new()
+        {
+            IsMainPlayer = true, IsWorldReady = true, IsUnattendedHost = true, AutoResolveEnabled = true,
+            AgentHostEnabled = true, HasCurrentEvent = true, IsEventUp = true, IsEventSkippable = skippable,
+            HasActiveRenderLease = lease, IsRolloverBusy = rollover,
+            ActiveMenuKind = HostBlockingMenuKind.ItemListMenu,
+            StuckTicks = stuckTicks, DelayTicks = 300, HardEventTimeoutTicks = 1200, RenderLeaseVanillaEventTimeoutTicks = 1200
+        };
+
+        Assert.Equal(HostEventGuardActionKind.None, HostEventGuardLogic.Decide(Hospital(299)).Action);
+        Assert.Equal(HostEventGuardActionKind.ConfirmItemList, HostEventGuardLogic.Decide(Hospital(300)).Action);
+        // Saltar el evento dejaría a medias el guion del hospital: gana el OK nativo.
+        Assert.Equal(HostEventGuardActionKind.ConfirmItemList, HostEventGuardLogic.Decide(Hospital(300, skippable: true)).Action);
+        // Con Voyager al mando se le da su plazo antes de intervenir.
+        Assert.Equal(HostEventGuardActionKind.None, HostEventGuardLogic.Decide(Hospital(1199, lease: true)).Action);
+        Assert.Equal(HostEventGuardActionKind.ConfirmItemList, HostEventGuardLogic.Decide(Hospital(1200, lease: true)).Action);
+        Assert.Equal(HostEventGuardActionKind.None, HostEventGuardLogic.Decide(Hospital(5000, rollover: true)).Action);
+        Assert.True(HostEventGuardLogic.IsBlockingState(false, false, HostBlockingMenuKind.ItemListMenu));
+    }
+
+    [Fact]
+    public void DefaultSheet_ConfirmsTheItemsLostList_TASK2710()
+    {
+        HostEventDisposition disposition = HostEventDispositionSheet.CreateDefault().Resolve(
+            new HostEventFingerprint { Source = HostEpisodeSource.CurrentEvent, MenuKind = HostBlockingMenuKind.ItemListMenu },
+            out HostEventDispositionRule? rule);
+
+        Assert.Equal("vanilla.items-lost", rule?.Id);
+        Assert.Equal(HostEventGuardActionKind.ConfirmItemList, HostEventGuardLogic.DecideWithDisposition(new HostEventGuardInput
+        {
+            IsMainPlayer = true, IsWorldReady = true, IsUnattendedHost = true, AutoResolveEnabled = true,
+            HasCurrentEvent = true, IsEventUp = true, ActiveMenuKind = HostBlockingMenuKind.ItemListMenu,
+            StuckTicks = 300, DelayTicks = 300
+        }, disposition).Action);
+    }
 }

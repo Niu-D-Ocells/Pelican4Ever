@@ -12,7 +12,9 @@ namespace Pelican4Ever.Core.Server
         NamingMenu = 4,
         LetterViewerMenu = 5,
         Other = 6,
-        ShippingMenu = 7
+        ShippingMenu = 7,
+        /// <summary>Lista de objetos perdidos que abre <c>showItemsLost</c> al despertar en el hospital.</summary>
+        ItemListMenu = 8
     }
 
     public enum HostEventGuardActionKind
@@ -24,7 +26,8 @@ namespace Pelican4Ever.Core.Server
         ExitActiveMenu = 4,
         SkipCurrentEvent = 5,
         ForceExitCurrentEvent = 6,
-        ConfirmShippingMenu = 7
+        ConfirmShippingMenu = 7,
+        ConfirmItemList = 8
     }
 
     public sealed record HostEventGuardDecision(HostEventGuardActionKind Action, int ResponseIndex = -1)
@@ -104,7 +107,8 @@ namespace Pelican4Ever.Core.Server
                     or HostBlockingMenuKind.ConfirmationDialog
                     or HostBlockingMenuKind.NamingMenu
                     or HostBlockingMenuKind.LetterViewerMenu
-                    or HostBlockingMenuKind.ShippingMenu;
+                    or HostBlockingMenuKind.ShippingMenu
+                    or HostBlockingMenuKind.ItemListMenu;
         }
 
         /// <summary>
@@ -195,6 +199,11 @@ namespace Pelican4Ever.Core.Server
                     ? new HostEventGuardDecision(HostEventGuardActionKind.ConfirmShippingMenu)
                     : HostEventGuardDecision.DoNothing;
             }
+
+            // TASK-2710: la lista de objetos perdidos solo informa. Va antes que saltar el evento: su OK
+            // deja que el guion del hospital termine por su vía nativa.
+            if (input.ActiveMenuKind == HostBlockingMenuKind.ItemListMenu)
+                return new HostEventGuardDecision(HostEventGuardActionKind.ConfirmItemList);
 
             if (input.ActiveMenuKind == HostBlockingMenuKind.DialogueBox)
             {
@@ -333,6 +342,10 @@ namespace Pelican4Ever.Core.Server
                 HostEventDisposition.ConfirmShipping
                     when input.ActiveMenuKind == HostBlockingMenuKind.ShippingMenu && input.CanShippingMenuReceiveInput
                     => new HostEventGuardDecision(HostEventGuardActionKind.ConfirmShippingMenu),
+
+                HostEventDisposition.ConfirmItemList
+                    when input.ActiveMenuKind == HostBlockingMenuKind.ItemListMenu
+                    => new HostEventGuardDecision(HostEventGuardActionKind.ConfirmItemList),
 
                 HostEventDisposition.CancelConfirmation
                     when input.ActiveMenuKind == HostBlockingMenuKind.ConfirmationDialog

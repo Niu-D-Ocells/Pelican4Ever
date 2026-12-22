@@ -591,6 +591,7 @@ namespace Pelican4Ever.Modules
                 HostBlockingMenuKind.ConfirmationDialog => true,
                 HostBlockingMenuKind.NamingMenu => true,
                 HostBlockingMenuKind.LetterViewerMenu => true,
+                HostBlockingMenuKind.ItemListMenu => true,
                 HostBlockingMenuKind.ShippingMenu => AndroidMenuCompat.ShippingCanReceiveInput(shippingMenu),
                 _ => false
             };
@@ -897,6 +898,17 @@ namespace Pelican4Ever.Modules
                     break;
                 }
 
+                case HostEventGuardActionKind.ConfirmItemList when Game1.activeClickableMenu is { } itemList && AndroidMenuCompat.IsItemListMenu(itemList):
+                {
+                    if (AndroidMenuCompat.GetItemListOkButton(itemList) is not { } itemListOk)
+                        return;
+
+                    detail = "ConfirmItemList(okButton)";
+                    var itemListBounds = itemListOk.bounds;
+                    itemList.receiveLeftClick(itemListBounds.Center.X, itemListBounds.Center.Y, playSound: false);
+                    break;
+                }
+
                 default:
                     return;
             }
@@ -932,6 +944,7 @@ namespace Pelican4Ever.Modules
             NamingMenu => HostBlockingMenuKind.NamingMenu,
             LetterViewerMenu => HostBlockingMenuKind.LetterViewerMenu,
             ShippingMenu => HostBlockingMenuKind.ShippingMenu,
+            _ when AndroidMenuCompat.IsItemListMenu(menu) => HostBlockingMenuKind.ItemListMenu,
             _ => HostBlockingMenuKind.Other
         };
 

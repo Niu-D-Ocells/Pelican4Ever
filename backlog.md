@@ -2847,6 +2847,18 @@ El terremoto tiene una incidencia confirmada en Pelican4Ever. Para los demás ca
   * **Verificación en vivo:** Repetir en laboratorio el rollover con algo en el cajón de envíos del host, sin peers y con el host despierto. Debe terminar en `rollover.completed` con su copia SHA-256 sin intervención externa. Repetirlo con un peer conectado (invariante 8). Añadir el caso a [LIVE-2702](live-agent-tests-backlog.md#live-2702).
   * **Recuperación manual mientras no se despliegue:** Si `/health` muestra `ActiveMenuName = "ShippingMenu"` con `BlockingEpisode.WaitKind = "Fade"` y `Capability = "Rollover"`, confirmar el menú en el host. En la VM de producción se usa `curl -s -X POST --data '' "http://127.0.0.1:25557/dismiss_menu?steps=1"` (puente de Stardew Voyager). El 18-dic, sin `--data ''`, el puente respondió `411 Length Required` y aun así el menú se cerró a los 3 s, así que conviene enviar el cuerpo vacío y verificar siempre en `/events`. No reiniciar el juego: se recargaría el guardado previo al cambio de día. Después, comprobar `rollover.completed` con el backup del día nuevo y relanzar el mantenimiento pendiente si procede.
 
+<a id="incidencia-2026-12-22-hospital"></a>
+
+> **Incidencia del 22 de diciembre de 2026 (CET).** A las 09:04:39 terminó con error la sesión de Voyager que movía a Yuki. A las 09:05:33 el host apareció en `Hospital`, y el comando `showItemsLost` del evento dejó abierto un `ItemListMenu`. `ClassifyMenu` lo trataba como `Other`: el guardián avanzó cinco diálogos y se quedó en `CurrentEvent`/`Unknown`, escalado y sin acción. El menú estuvo abierto 7 h 7 min. Mientras tanto no hubo checkpoints (`FestivalOrEvent`) y la salida de un jugador, a las 14:12, no se tramitó hasta las 16:12. Se cerró pulsando su OK por el puente de Voyager (`POST /item_list_ok`). No se perdieron objetos. No consta qué dañó a Yuki en `Forest`.
+
+- [ ] **TASK-2710: Confirmar la lista de objetos perdidos (`ItemListMenu`) en un host desatendido**
+  * **Prioridad:** Alta (P1). Depende de `TASK-2705` y [ADR-0017](docs/adr/0017-host-event-disposition-modes.md).
+  * **Arreglo:** `HostBlockingMenuKind.ItemListMenu`, acción y disposición `ConfirmItemList` y regla `vanilla.items-lost`. Pulsa el `okButton` nativo tras el plazo habitual, o tras 20 s si hay préstamo de render. El tipo se reconoce por nombre para no añadir referencias que puedan faltar en Android.
+  * **Pendiente:** verificación en vivo en laboratorio (desmayo del host → OK → checkpoint siguiente).
+- [ ] **TASK-2711: Sentar en el suelo al host desde `PelicanApi`**
+  * **Prioridad:** Media (P2). `IsGroundSitting()` y `SetGroundSitting(bool)`, con las mismas condiciones que `GroundSitKey`. Las consume el puente de Stardew Voyager (`POST /ground_sit`).
+  * **Pendiente:** verificación en vivo junto con el puente.
+
 ---
 
 ### Épica 28: Mapas TMX Paralelos para Retoque en Tiled ([`mapas-tmx-paralelos.md`](docs/mapas-tmx-paralelos.md))

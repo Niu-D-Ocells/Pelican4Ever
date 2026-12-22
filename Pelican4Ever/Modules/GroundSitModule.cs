@@ -124,6 +124,32 @@ namespace Pelican4Ever.Modules
             }
         }
 
+        /// <summary>
+        /// Sienta o levanta al jugador local sin tecla, con las mismas condiciones que <c>GroundSitKey</c>.
+        /// La usa el agente del host: en un servidor sin ventana no hay foco ni teclado fiables.
+        /// Devuelve si el estado final es el pedido.
+        /// </summary>
+        public static bool SetLocalSitting(bool sit)
+        {
+            if (!Context.IsWorldReady || context == null || Game1.player == null)
+                return false;
+
+            if (sit == (localState != null))
+                return true;
+
+            if (!sit)
+            {
+                StandUp();
+                return true;
+            }
+
+            if (!GroundSitLogic.CanSit(Context.IsPlayerFree && Game1.player.CanMove, CurrentConditions(Game1.player)))
+                return false;
+
+            SitDown();
+            return true;
+        }
+
         private static GroundSitConditions CurrentConditions(Farmer player) => new(
             Swimming: player.swimming.Value,
             RidingHorse: player.isRidingHorse(),
