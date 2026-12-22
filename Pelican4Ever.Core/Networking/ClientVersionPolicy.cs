@@ -138,8 +138,16 @@ namespace Pelican4Ever.Core.Networking
         /// de Android para <c>CarpenterMenu.readOnly</c>. Un cliente <c>0.6.1</c> caminaría sobre mapas/warps distintos
         /// a los del host. <see cref="ProtocolRevision"/> no cambia.
         /// </para>
+        /// <para>
+        /// <b>Release v0.7.0 (base 0.6.2, ADR-0018..0021):</b> elevada a <c>0.7.0</c>. Añade el puesto estacional
+        /// del Mercado Local en <c>Town</c> (<c>ADR-0018</c>), la cadena paralela «Ecos de los Junimos» con Relicario
+        /// <c>1×2</c> en el Centro Comunitario (<c>ADR-0019</c>), la colección personal de Gunther con colocación manual
+        /// (<c>ADR-0020</c>) y los «Contratos de Desarrollo Joja» con Terminal <c>1×2</c> (<c>ADR-0021</c>), junto con
+        /// nuevos assets, modelos de red (<c>JunimoEchoModels</c>, <c>MuseumModels</c>, <c>JojaContractModels</c>) y
+        /// migración <c>ServerWorldState v10 → v13</c>. <see cref="ProtocolRevision"/> no cambia.
+        /// </para>
         /// </summary>
-        public static readonly SemVer MinCompatibleClientVersion = new(0, 6, 2);
+        public static readonly SemVer MinCompatibleClientVersion = new(0, 7, 0);
 
         private static readonly HashSet<string> HostOnlyFiles = new(StringComparer.OrdinalIgnoreCase)
         {
