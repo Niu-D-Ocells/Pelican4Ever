@@ -13,7 +13,7 @@
 | Stardew Valley（Android） | **1.6.15.3**（`com.chucklefish.stardewvalley`，`arm64-v8a`） |
 | SMAPI Android 启动器（NRTnarathip） | **SMAPI Launcher v1.1.7**（`abc.smapi.gameloader`，构建号 `1782643058`） |
 | SMAPI Android 核心（NRTnarathip） | **SMAPI v4.3.2.1**（构建号 `1762834431`） |
-| Pelican 4Ever | **0.5.4+**（当前系列见 `Pelican4Ever/manifest.json`；最低兼容客户端版本见 [ADR-0012](../adr/0012-client-version-compatibility-and-branching.md)） |
+| Pelican 4Ever | **0.7.1+**（当前系列见 `Pelican4Ever/manifest.json`；最低兼容客户端版本见 [ADR-0012](../adr/0012-client-version-compatibility-and-branching.md)） |
 | 模组包 | 与服务器完全相同的精确版本 |
 
 ---

@@ -18,7 +18,7 @@ Related: [despliegue/cliente.en.md](despliegue/cliente.en.md) (full client guide
 | --- | --- |
 | Stardew Valley | 1.6.15 (PC) · **1.6.15.3** (Android, client only) |
 | SMAPI | PC: 4.1 or newer · Android (NRTnarathip, client only): **SMAPI v4.3.2.1** with **SMAPI Launcher v1.1.7** |
-| Pelican 4Ever | **0.5.4+** (current series `0.5.6`, minimum compatible version in [ADR-0012](adr/0012-client-version-compatibility-and-branching.md)) |
+| Pelican 4Ever | **0.7.0+** on PC · **0.7.1+** on Android (current version `0.7.1`, minimum compatible version in [ADR-0012](adr/0012-client-version-compatibility-and-branching.md)) |
 | Modpack | **Exact** versions (table below; on Android see the `SpaceCore` note in [despliegue/cliente-android.en.md](despliegue/cliente-android.en.md)) |
 | Device approval | Yes, you must pair first |
 
@@ -50,7 +50,7 @@ Test windows, modpack version changes and bug reports are posted there.
 
 ### Step 2 · Install the mod and the modpack
 
-Unzip `Pelican4Ever 0.2.0.zip` into your `Mods/` folder and install the rest of the modpack at
+Unzip [`Pelican4Ever.0.7.1.zip`](https://github.com/Niu-D-Ocells/Pelican4Ever/releases/tag/0.7.1) into your `Mods/` folder and install the rest of the modpack at
 the **exact versions** in the table above. Paths and permissions in
 [despliegue/cliente.en.md](despliegue/cliente.en.md).
 

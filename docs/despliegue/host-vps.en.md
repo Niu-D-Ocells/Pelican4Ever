@@ -106,7 +106,7 @@ dotnet build Pelican4Ever.sln -c Release
 The build leaves:
 
 - the mod deployed at `<GamePath>/Mods/Pelican4Ever/` (`EnableModDeploy` property),
-- the package `Pelican4Ever/bin/Release/net6.0/Pelican4Ever 0.2.0.zip` (`EnableModZip`
+- the package `Pelican4Ever/bin/Release/net6.0/Pelican4Ever 0.7.1.zip` (`EnableModZip`
   property).
 
 > `global.json` pins the SDK to **8.0.427** with `rollForward: disable`: use exactly that
@@ -115,7 +115,7 @@ The build leaves:
 ### 4.2 Upload to the server
 
 ```bash
-scp "Pelican4Ever/bin/Release/net6.0/Pelican4Ever 0.2.0.zip" usuario@tu-vps:/tmp/
+scp "Pelican4Ever/bin/Release/net6.0/Pelican4Ever 0.7.1.zip" usuario@tu-vps:/tmp/
 scp deploy/modpack/Pelican4Ever.NITVCompat usuario@tu-vps:/tmp/
 ```
 
@@ -123,7 +123,7 @@ On the VPS:
 
 ```bash
 sudo -u pelican4ever mkdir -p /opt/pelican4ever/game/Mods
-sudo -u pelican4ever unzip -o -q /tmp/'Pelican4Ever 0.2.0.zip' -d /opt/pelican4ever/game/Mods/
+sudo -u pelican4ever unzip -o -q /tmp/'Pelican4Ever 0.7.1.zip' -d /opt/pelican4ever/game/Mods/
 sudo -u pelican4ever cp -r /tmp/Pelican4Ever.NITVCompat /opt/pelican4ever/game/Mods/
 ```
 

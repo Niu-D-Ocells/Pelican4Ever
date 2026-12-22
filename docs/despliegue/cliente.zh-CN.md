@@ -14,7 +14,7 @@
 | --- | --- |
 | Stardew Valley | PC：1.6.15（Steam 或 GOG）· Android（仅限客户端）：**1.6.15.3** |
 | SMAPI | PC：4.1 或更高（推荐 `4.1.10+`）· Android（NRTnarathip，仅限客户端）：**SMAPI v4.3.2.1**（搭配 **SMAPI Launcher v1.1.7**） |
-| Pelican 4Ever | **0.5.4+**（当前系列 `0.5.6`，需与服务器同 *major.minor* 且 `>= MinCompatibleClientVersion`；见 [ADR-0012](../adr/0012-client-version-compatibility-and-branching.md)） |
+| Pelican 4Ever | PC 端 **0.7.0+** · Android 端 **0.7.1+**（当前系列 `0.7.x`，需与服务器同 *major.minor* 且 `>= MinCompatibleClientVersion`；见 [ADR-0012](../adr/0012-client-version-compatibility-and-branching.md)） |
 | 模组包 | 与服务器相同的模组包，且**版本完全相同** |
 
 游戏**始终通过 SMAPI** 启动，绝不要用普通可执行文件。

@@ -29,7 +29,7 @@ Stardew Valley **没有专用服务器模式**：始终有一位本地玩家站�
 
 - Stardew Valley **1.6.15**（Steam 或 GOG）。
 - **SMAPI 4.1 或更高**（安装在游戏内；模组声明 `MinimumApiVersion: 4.1.0`）。
-- 模组 **Pelican 4Ever 0.2.0** 以及完整的模组包，版本与服务器所使用的
+- 模组 **Pelican 4Ever 0.7.1** 以及完整的模组包，版本与服务器所使用的
   完全一致（见 [../servidor-preview.md](../servidor-preview.zh-CN.md)）。
 
 常用的 `Mods/` 路径：
@@ -44,7 +44,7 @@ Stardew Valley **没有专用服务器模式**：始终有一位本地玩家站�
 ## 3. 安装模组
 
 1. 在你的开发机上编译（`dotnet build Pelican4Ever.sln -c Release`），或使用团队交给你的
-   ZIP `Pelican4Ever 0.2.0.zip`。
+   ZIP `Pelican4Ever.0.7.1.zip`。
 2. 把 ZIP 解压到 `Mods/` 文件夹**内部**，使最终存在
    `Mods/Pelican4Ever/manifest.json`。
 3. 同时安装模组包（Content Patcher、SpaceCore、Fashion Sense、Dr4co Dragon Body、

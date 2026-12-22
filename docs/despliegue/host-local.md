@@ -29,7 +29,7 @@ Stardew Valley **no tiene modo servidor dedicado**: siempre hay un jugador local
 
 - Stardew Valley **1.6.15** (Steam o GOG).
 - **SMAPI 4.1 o superior** (instalado en el juego; el mod declara `MinimumApiVersion: 4.1.0`).
-- El mod **Pelican 4Ever 0.2.0** y el modpack completo, en las mismas versiones que use el
+- El mod **Pelican 4Ever 0.7.1** y el modpack completo, en las mismas versiones que use el
   servidor (ver [../servidor-preview.md](../servidor-preview.md)).
 
 Rutas habituales de `Mods/`:
@@ -44,7 +44,7 @@ Rutas habituales de `Mods/`:
 ## 3. Instalar el mod
 
 1. Compílalo en tu equipo de desarrollo (`dotnet build Pelican4Ever.sln -c Release`) o usa el ZIP
-   `Pelican4Ever 0.2.0.zip` que te pase el equipo.
+   `Pelican4Ever.0.7.1.zip` que te pase el equipo.
 2. Descomprime el ZIP **dentro de** la carpeta `Mods/`, de forma que quede
    `Mods/Pelican4Ever/manifest.json`.
 3. Instala también el modpack (Content Patcher, SpaceCore, Fashion Sense, Dr4co Dragon Body,
