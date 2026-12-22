@@ -21,16 +21,16 @@ namespace Pelican4Ever.Core.Quests
 
         /// <summary>
         /// Posiciones candidatas (base en capa <c>Buildings</c>) en el vestíbulo central del Centro Comunitario,
-        /// lejos de la puerta (32,23), la pecera (38,9) y el cofre de recompensas perdidas (22,10).
+        /// lejos de la puerta (32,23), su marco en (30,18)/(34,18), la pecera (38,9) y el cofre de recompensas perdidas (22,10).
         /// </summary>
         public static IReadOnlyList<(int X, int Y)> ShrineCandidateTiles { get; } = new (int X, int Y)[]
         {
-            (30, 18),
-            (34, 18),
-            (30, 16),
-            (34, 16),
-            (31, 19),
-            (33, 19)
+            (28, 18),
+            (36, 18),
+            (28, 16),
+            (36, 16),
+            (27, 19),
+            (37, 19)
         };
 
         /// <summary>

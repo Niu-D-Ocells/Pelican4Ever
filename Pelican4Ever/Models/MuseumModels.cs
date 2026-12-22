@@ -10,6 +10,7 @@ namespace Pelican4Ever.Models
         public const string ConsumeItem = "MuseumConsumeItem";
         public const string DonateAck = "MuseumDonateAck";
         public const string DonateResult = "MuseumDonateResult";
+        public const string RecordPlaced = "MuseumRecordPlaced";
     }
 
     public sealed class MuseumSyncPayload

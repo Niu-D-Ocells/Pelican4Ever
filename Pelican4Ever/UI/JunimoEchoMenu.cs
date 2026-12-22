@@ -20,9 +20,10 @@ namespace Pelican4Ever.UI
     public sealed class JunimoEchoMenu : IClickableMenu
     {
         private const int PreferredWidth = 920;
-        private const int PreferredHeight = 680;
+        private const int PreferredHeight = 760;
         private const int InnerMargin = 28;
-        private const int RowHeight = 58;
+        private const int MaxRowHeight = 72;
+        private const int MinRowHeight = 46;
         private const float PillScale = 2.5f;
 
         private readonly ModContext context;
@@ -35,6 +36,12 @@ namespace Pelican4Ever.UI
         private int bannerTicks;
         private string hoverText = string.Empty;
         private int rowsStartY;
+        private int rowHeight = MaxRowHeight;
+        private int grandY;
+        private int grandHeight = 74;
+        private float rowTextScale = 0.85f;
+        private string cachedGreeting = string.Empty;
+        private int greetingY;
 
         public JunimoEchoMenu(ModContext ctx)
             : base(0, 0, PreferredWidth, PreferredHeight, showUpperRightCloseButton: true)
@@ -55,7 +62,7 @@ namespace Pelican4Ever.UI
         private void RecalculateLayout()
         {
             width = Math.Min(PreferredWidth, Math.Max(480, Game1.uiViewport.Width - 24));
-            height = Math.Min(PreferredHeight, Math.Max(420, Game1.uiViewport.Height - 24));
+            height = Math.Min(PreferredHeight, Math.Max(440, Game1.uiViewport.Height - 24));
             Vector2 topLeft = Utility.getTopLeftPositionForCenteringOnScreen(width, height);
             xPositionOnScreen = Math.Max(0, (int)topLeft.X);
             yPositionOnScreen = Math.Max(0, (int)topLeft.Y);
@@ -69,26 +76,44 @@ namespace Pelican4Ever.UI
                     48);
             }
 
-            string greeting = Game1.parseText(GetGreetingText(), Game1.smallFont, width - InnerMargin * 2 - 16);
-            int greetH = (int)Math.Ceiling(Game1.smallFont.MeasureString(greeting).Y);
-            rowsStartY = yPositionOnScreen + 74 + greetH + 14;
+            float greetScale = height < 620 ? 0.8f : 0.9f;
+            float greetWrapWidth = Math.Max(160f, (width - InnerMargin * 2 - 12f) / greetScale);
+            cachedGreeting = Game1.parseText(GetGreetingText(), Game1.smallFont, (int)greetWrapWidth);
+            int greetH = (int)Math.Ceiling(Game1.smallFont.MeasureString(cachedGreeting).Y * greetScale);
+            greetingY = yPositionOnScreen + 60;
+            rowsStartY = greetingY + greetH + 10;
+
+            int bottomPadding = 20;
+            int grandGap = 8;
+            int stepCount = JunimoEchoCatalog.Steps.Count;
+            int availHeight = Math.Max(260, yPositionOnScreen + height - bottomPadding - rowsStartY);
+            grandHeight = Math.Min(74, Math.Max(54, availHeight / 7 + 8));
+            rowHeight = Math.Min(MaxRowHeight, Math.Max(MinRowHeight, (availHeight - grandGap - grandHeight) / Math.Max(1, stepCount)));
+            int innerBoxH = rowHeight - 4;
+            rowTextScale = innerBoxH >= 64 ? 0.9f : (innerBoxH >= 54 ? 0.8f : 0.72f);
 
             stepRows.Clear();
-            int btnW = 148;
-            for (int i = 0; i < JunimoEchoCatalog.Steps.Count; i++)
+            int btnW = Math.Min(148, Math.Max(108, width / 5));
+            int btnH = Math.Min(42, Math.Max(30, innerBoxH - 16));
+            for (int i = 0; i < stepCount; i++)
             {
                 var step = JunimoEchoCatalog.Steps[i];
                 var btnRect = new Rectangle(
                     xPositionOnScreen + width - InnerMargin - btnW - 10,
-                    rowsStartY + i * RowHeight + 10,
+                    rowsStartY + i * rowHeight + Math.Max(4, (innerBoxH - btnH) / 2),
                     btnW,
-                    44);
+                    btnH);
                 stepRows.Add((new ClickableComponent(btnRect, step.StepId), step));
             }
 
-            int grandY = rowsStartY + JunimoEchoCatalog.Steps.Count * RowHeight + 12;
+            grandY = rowsStartY + stepCount * rowHeight + grandGap;
+            int grandBtnH = Math.Min(44, Math.Max(30, grandHeight - 18));
             grandButton = new ClickableComponent(
-                new Rectangle(xPositionOnScreen + width - InnerMargin - btnW - 10, grandY + 12, btnW, 44),
+                new Rectangle(
+                    xPositionOnScreen + width - InnerMargin - btnW - 10,
+                    grandY + Math.Max(4, (grandHeight - grandBtnH) / 2),
+                    btnW,
+                    grandBtnH),
                 JunimoEchoCatalog.GrandRewardStepId);
         }
 
@@ -147,7 +172,7 @@ namespace Pelican4Ever.UI
             for (int i = 0; i < stepRows.Count; i++)
             {
                 var (btn, step) = stepRows[i];
-                var rowRect = new Rectangle(xPositionOnScreen + InnerMargin, rowsStartY + i * RowHeight, width - InnerMargin * 2, RowHeight - 4);
+                var rowRect = new Rectangle(xPositionOnScreen + InnerMargin, rowsStartY + i * rowHeight, width - InnerMargin * 2, rowHeight - 4);
                 if (!rowRect.Contains(x, y))
                     continue;
 
@@ -170,20 +195,24 @@ namespace Pelican4Ever.UI
                 return;
             }
 
-            if (grandButton != null && grandButton.containsPoint(x, y))
+            if (grandButton != null)
             {
-                hoverText = record.GrandRewardClaimed
-                    ? I18n.Get("junimo_echo.ui.completed_badge")
-                    : (record.TotalStepsCompleted >= JunimoEchoCatalog.Steps.Count
-                        ? I18n.Get("junimo_echo.grand.reward_hint")
-                        : I18n.Get("junimo_echo.error.grand_locked"));
+                var grandRowRect = new Rectangle(xPositionOnScreen + InnerMargin, grandY, width - InnerMargin * 2, grandHeight);
+                if (grandRowRect.Contains(x, y))
+                {
+                    hoverText = record.GrandRewardClaimed
+                        ? I18n.Get("junimo_echo.ui.completed_badge")
+                        : (record.TotalStepsCompleted >= JunimoEchoCatalog.Steps.Count
+                            ? I18n.Get("junimo_echo.grand.reward_hint")
+                            : I18n.Get("junimo_echo.error.grand_locked"));
+                }
             }
         }
 
         public override void receiveLeftClick(int x, int y, bool playSound = true)
         {
             base.receiveLeftClick(x, y, playSound);
-            if (upperRightCloseButton != null && upperRightCloseButton.containsPoint(x, y))
+            if (Game1.player == null || (upperRightCloseButton != null && upperRightCloseButton.containsPoint(x, y)))
                 return;
 
             JunimoEchoRecord record = JunimoEchoModule.GetLocalPlayerRecord();
@@ -222,6 +251,9 @@ namespace Pelican4Ever.UI
 
         public override void draw(SpriteBatch b)
         {
+            if (Game1.player == null)
+                return;
+
             b.Draw(Game1.fadeToBlackRect, Game1.graphics.GraphicsDevice.Viewport.Bounds, Color.Black * 0.6f);
 
             drawTextureBox(b, Game1.menuTexture, new Rectangle(0, 256, 60, 60), xPositionOnScreen, yPositionOnScreen, width, height, Color.White);
@@ -230,19 +262,19 @@ namespace Pelican4Ever.UI
             string counterText = $"{record.TotalStepsCompleted} / {JunimoEchoCatalog.Steps.Count}";
             Vector2 csz = Game1.dialogueFont.MeasureString(counterText);
             float counterX = xPositionOnScreen + width - csz.X - 58;
-            Utility.drawTextWithShadow(b, counterText, Game1.dialogueFont, new Vector2(counterX, yPositionOnScreen + 22), new Color(46, 130, 68));
+            Utility.drawTextWithShadow(b, counterText, Game1.dialogueFont, new Vector2(counterX, yPositionOnScreen + 16), new Color(46, 130, 68));
 
             string title = I18n.Get("junimo_echo.shrine.name");
-            DrawFittedText(b, title, Game1.dialogueFont, new Vector2(xPositionOnScreen + InnerMargin, yPositionOnScreen + 22), counterX - (xPositionOnScreen + InnerMargin) - 24f, Game1.textColor);
+            DrawFittedText(b, title, Game1.dialogueFont, new Vector2(xPositionOnScreen + InnerMargin, yPositionOnScreen + 16), Math.Max(40f, counterX - (xPositionOnScreen + InnerMargin) - 24f), Game1.textColor, 1f);
 
-            string greeting = Game1.parseText(GetGreetingText(), Game1.smallFont, width - InnerMargin * 2 - 16);
-            Utility.drawTextWithShadow(b, greeting, Game1.smallFont, new Vector2(xPositionOnScreen + InnerMargin + 4, yPositionOnScreen + 68), Game1.textColor * 0.82f);
+            float greetScale = height < 620 ? 0.8f : 0.9f;
+            Utility.drawTextWithShadow(b, cachedGreeting, Game1.smallFont, new Vector2(xPositionOnScreen + InnerMargin + 2, greetingY), Game1.textColor * 0.85f, greetScale);
 
             for (int i = 0; i < stepRows.Count; i++)
             {
                 var (btn, step) = stepRows[i];
-                int rowY = rowsStartY + i * RowHeight;
-                int rowH = RowHeight - 4;
+                int rowY = rowsStartY + i * rowHeight;
+                int rowH = rowHeight - 4;
 
                 bool roomOpen = JunimoEchoModule.IsRoomGloballyComplete(step);
                 var status = JunimoEchoCatalog.GetStepStatus(step, record, roomOpen);
@@ -255,26 +287,31 @@ namespace Pelican4Ever.UI
                     _ => Color.White
                 };
 
-                drawTextureBox(b, Game1.mouseCursors, new Rectangle(384, 396, 15, 15), xPositionOnScreen + InnerMargin, rowY, width - InnerMargin * 2, rowH, rowBg, 3f, drawShadow: false);
+                drawTextureBox(b, Game1.mouseCursors, new Rectangle(384, 396, 15, 15), xPositionOnScreen + InnerMargin, rowY, width - InnerMargin * 2, rowH, rowBg, 2f, drawShadow: false);
 
-                // Vista compacta de recompensa duplicada (×2)
+                float lineH = Game1.smallFont.LineSpacing * rowTextScale;
+                float innerPad = Math.Max(6f, (rowH - lineH * 2f - 2f) / 2f);
+                float line1Y = rowY + innerPad;
+                float line2Y = rowY + innerPad + lineH + 2f;
+
                 string rewText = BuildRewardTag(step);
-                Vector2 rwSize = Game1.smallFont.MeasureString(rewText);
-                Utility.drawTextWithShadow(b, rewText, Game1.smallFont, new Vector2(btn.bounds.X - rwSize.X - 14, rowY + 6), new Color(175, 108, 18));
+                float rwWidth = Game1.smallFont.MeasureString(rewText).X * rowTextScale;
+                Utility.drawTextWithShadow(b, rewText, Game1.smallFont, new Vector2(btn.bounds.X - rwWidth - 14f, line1Y), new Color(175, 108, 18), rowTextScale);
 
                 float textX = xPositionOnScreen + InnerMargin + 14;
-                float maxTitleW = Math.Max(80f, btn.bounds.X - rwSize.X - textX - 24f);
+                float maxTitleW = Math.Max(20f, btn.bounds.X - rwWidth - textX - 24f);
                 string stepTitle = $"{I18n.Get(step.NameKey)}  [{record.GetStepCounter(step.StepId)}]";
-                DrawFittedText(b, stepTitle, Game1.smallFont, new Vector2(textX, rowY + 6), maxTitleW, Game1.textColor);
+                DrawFittedText(b, stepTitle, Game1.smallFont, new Vector2(textX, line1Y), maxTitleW, Game1.textColor, rowTextScale);
 
                 string reqSummary = BuildRequirementSummary(step);
                 DrawFittedText(
                     b,
                     reqSummary,
                     Game1.smallFont,
-                    new Vector2(textX, rowY + 28),
-                    Math.Max(120f, btn.bounds.X - textX - 18f),
-                    canMeet || status == JunimoEchoStepStatus.Completed ? new Color(46, 118, 52) : Game1.textColor * 0.72f);
+                    new Vector2(textX, line2Y),
+                    Math.Max(20f, btn.bounds.X - textX - 16f),
+                    canMeet || status == JunimoEchoStepStatus.Completed ? new Color(46, 118, 52) : Game1.textColor * 0.78f,
+                    rowTextScale);
 
                 Color btnTint = status switch
                 {
@@ -290,38 +327,40 @@ namespace Pelican4Ever.UI
                 };
 
                 drawTextureBox(b, Game1.mouseCursors, new Rectangle(432, 439, 9, 9), btn.bounds.X, btn.bounds.Y, btn.bounds.Width, btn.bounds.Height, btnTint, PillScale, drawShadow: false);
-                Vector2 bls = Game1.smallFont.MeasureString(btnLabel);
-                Utility.drawTextWithShadow(b, btnLabel, Game1.smallFont, new Vector2(btn.bounds.X + (btn.bounds.Width - bls.X) / 2f, btn.bounds.Y + (btn.bounds.Height - bls.Y) / 2f), Game1.textColor);
+                DrawCenteredFittedText(b, btnLabel, Game1.smallFont, btn.bounds, Game1.textColor, rowTextScale);
             }
 
-            // Fila del Hito Final 6/6
             if (grandButton != null)
             {
-                int grandY = rowsStartY + JunimoEchoCatalog.Steps.Count * RowHeight + 12;
                 bool canGrand = JunimoEchoCatalog.ValidateGrandRewardClaim(Game1.player.UniqueMultiplayerID, record).Success;
-                drawTextureBox(b, Game1.mouseCursors, new Rectangle(384, 396, 15, 15), xPositionOnScreen + InnerMargin, grandY, width - InnerMargin * 2, 68, record.GrandRewardClaimed ? new Color(224, 245, 224) : new Color(255, 246, 210), 3f, drawShadow: false);
-                DrawFittedText(b, I18n.Get("junimo_echo.grand.title"), Game1.smallFont, new Vector2(xPositionOnScreen + InnerMargin + 14, grandY + 8), grandButton.bounds.X - (xPositionOnScreen + InnerMargin) - 40, Game1.textColor);
-                DrawFittedText(b, I18n.Get("junimo_echo.grand.reward_hint"), Game1.smallFont, new Vector2(xPositionOnScreen + InnerMargin + 14, grandY + 34), grandButton.bounds.X - (xPositionOnScreen + InnerMargin) - 40, new Color(175, 108, 18));
+                drawTextureBox(b, Game1.mouseCursors, new Rectangle(384, 396, 15, 15), xPositionOnScreen + InnerMargin, grandY, width - InnerMargin * 2, grandHeight, record.GrandRewardClaimed ? new Color(224, 245, 224) : new Color(255, 246, 210), 2f, drawShadow: false);
+
+                float gScale = grandHeight >= 66 ? 0.9f : 0.8f;
+                float gLineH = Game1.smallFont.LineSpacing * gScale;
+                float gPad = Math.Max(7f, (grandHeight - gLineH * 2f - 2f) / 2f);
+                float maxGrandTextW = Math.Max(20f, grandButton.bounds.X - (xPositionOnScreen + InnerMargin) - 28f);
+
+                DrawFittedText(b, I18n.Get("junimo_echo.grand.title"), Game1.smallFont, new Vector2(xPositionOnScreen + InnerMargin + 14, grandY + gPad), maxGrandTextW, Game1.textColor, gScale);
+                DrawFittedText(b, I18n.Get("junimo_echo.grand.reward_hint"), Game1.smallFont, new Vector2(xPositionOnScreen + InnerMargin + 14, grandY + gPad + gLineH + 2f), maxGrandTextW, new Color(175, 108, 18), gScale);
 
                 string gLabel = record.GrandRewardClaimed
                     ? I18n.Get("junimo_echo.ui.completed_btn")
-                    : (canGrand ? I18n.Get("junimo_echo.ui.claim_btn") : $"{record.TotalStepsCompleted}/6");
+                    : (canGrand ? I18n.Get("junimo_echo.ui.claim_btn") : $"{record.TotalStepsCompleted}/{JunimoEchoCatalog.Steps.Count}");
                 Color gTint = record.GrandRewardClaimed
                     ? new Color(190, 232, 190)
                     : (canGrand ? new Color(255, 222, 130) : Color.Gray * 0.6f);
                 drawTextureBox(b, Game1.mouseCursors, new Rectangle(432, 439, 9, 9), grandButton.bounds.X, grandButton.bounds.Y, grandButton.bounds.Width, grandButton.bounds.Height, gTint, PillScale, drawShadow: false);
-                Vector2 gls = Game1.smallFont.MeasureString(gLabel);
-                Utility.drawTextWithShadow(b, gLabel, Game1.smallFont, new Vector2(grandButton.bounds.X + (grandButton.bounds.Width - gls.X) / 2f, grandButton.bounds.Y + (grandButton.bounds.Height - gls.Y) / 2f), Game1.textColor);
+                DrawCenteredFittedText(b, gLabel, Game1.smallFont, grandButton.bounds, Game1.textColor, gScale);
             }
 
             if (!string.IsNullOrEmpty(bannerText))
             {
-                string wrapped = Game1.parseText(bannerText, Game1.smallFont, width - InnerMargin * 2 - 48);
+                string wrapped = Game1.parseText(bannerText, Game1.smallFont, Math.Max(160, width - InnerMargin * 2 - 48));
                 Vector2 msz = Game1.smallFont.MeasureString(wrapped);
                 int bw = Math.Min(width - InnerMargin * 2, (int)Math.Ceiling(msz.X) + 40);
                 int bh = (int)Math.Ceiling(msz.Y) + 22;
                 int bx = xPositionOnScreen + (width - bw) / 2;
-                int by = yPositionOnScreen + height - bh - 12;
+                int by = Math.Max(8, yPositionOnScreen - bh - 8);
                 drawTextureBox(b, Game1.menuTexture, new Rectangle(0, 256, 60, 60), bx, by, bw, bh, bannerIsError ? new Color(255, 226, 200) : new Color(216, 248, 212));
                 Utility.drawTextWithShadow(b, wrapped, Game1.smallFont, new Vector2(bx + (bw - msz.X) / 2f, by + (bh - msz.Y) / 2f), bannerIsError ? Color.DarkRed : new Color(30, 100, 40));
             }
@@ -363,10 +402,10 @@ namespace Pelican4Ever.UI
             return string.Join(" · ", parts);
         }
 
-        private string BuildRewardTag(JunimoEchoStep step) =>
+        private static string BuildRewardTag(JunimoEchoStep step) =>
             step.RewardGold > 0
-                ? $"×2 · +{step.RewardGold:N0}g"
-                : "×2";
+                ? $"×{JunimoEchoCatalog.RewardMultiplier} · +{step.RewardGold:N0}g"
+                : $"×{JunimoEchoCatalog.RewardMultiplier}";
 
         private string BuildRewardTooltip(JunimoEchoStep step)
         {
@@ -386,21 +425,34 @@ namespace Pelican4Ever.UI
             return item.DisplayName;
         }
 
-        private static void DrawFittedText(SpriteBatch b, string text, SpriteFont font, Vector2 pos, float maxWidth, Color color)
+        private static void DrawCenteredFittedText(SpriteBatch b, string text, SpriteFont font, Rectangle bounds, Color color, float scale)
         {
             if (string.IsNullOrEmpty(text))
                 return;
 
-            string display = text;
-            if (font.MeasureString(display).X > maxWidth)
-            {
-                const string ellipsis = "...";
-                int len = display.Length;
-                while (len > 1 && font.MeasureString(display.Substring(0, len) + ellipsis).X > maxWidth)
-                    len--;
-                display = display.Substring(0, Math.Max(1, len)).TrimEnd() + ellipsis;
-            }
-            Utility.drawTextWithShadow(b, display, font, pos, color);
+            string display = FitText(text, font, Math.Max(16f, bounds.Width - 14f), scale);
+            Vector2 sz = font.MeasureString(display) * scale;
+            Utility.drawTextWithShadow(b, display, font, new Vector2(bounds.X + (bounds.Width - sz.X) / 2f, bounds.Y + (bounds.Height - sz.Y) / 2f), color, scale);
+        }
+
+        private static string FitText(string text, SpriteFont font, float maxWidth, float scale)
+        {
+            if (string.IsNullOrEmpty(text) || font.MeasureString(text).X * scale <= maxWidth)
+                return text;
+
+            const string ellipsis = "...";
+            int len = text.Length;
+            while (len > 1 && font.MeasureString(text.Substring(0, len) + ellipsis).X * scale > maxWidth)
+                len--;
+            return text.Substring(0, Math.Max(1, len)).TrimEnd() + ellipsis;
+        }
+
+        private static void DrawFittedText(SpriteBatch b, string text, SpriteFont font, Vector2 pos, float maxWidth, Color color, float scale)
+        {
+            if (string.IsNullOrEmpty(text))
+                return;
+
+            Utility.drawTextWithShadow(b, FitText(text, font, maxWidth, scale), font, pos, color, scale);
         }
     }
 }

@@ -326,6 +326,7 @@
   "museum.tab.minerals": "Minerales",
   "museum.state.donated_by_you": "Donado por ti (1/1).",
   "museum.state.donable_now": "Clic para donar 1 unidad.",
+  "museum.state.place_in_museum": "¡Nuevo en el museo! Clic para elegir pedestal y colocarlo.",
   "museum.state.in_museum_only": "Expuesto en el museo. Falta en tu colección.",
   "museum.state.missing": "Aún sin donar.",
   "museum.confirm_rare": "{{item}} es muy raro. ¿Donar 1 unidad a tu colección?",

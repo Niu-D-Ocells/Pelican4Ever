@@ -14,6 +14,7 @@ using StardewModdingAPI.Events;
 using StardewValley;
 using StardewValley.GameData.Museum;
 using StardewValley.Locations;
+using StardewValley.Menus;
 
 namespace Pelican4Ever.Modules
 {
@@ -27,6 +28,14 @@ namespace Pelican4Ever.Modules
         private static ModContext? context;
         private static Farmer? activeRewardQueryPlayer;
         private static readonly Dictionary<(long PlayerId, string ItemId), string> inFlightDonations = new();
+        private static readonly HashSet<string> knownGlobalMuseumItems = new(StringComparer.OrdinalIgnoreCase);
+
+        private sealed class MuseumClickState
+        {
+            public bool WasHoldingMuseumPiece;
+            public string? HeldItemId;
+            public int PrevPieceCount;
+        }
 
         public string Name => "PersonalMuseum";
 
@@ -37,7 +46,11 @@ namespace Pelican4Ever.Modules
             context = ctx;
 
             ctx.Helper.Events.GameLoop.SaveLoaded += OnSaveLoaded;
-            ctx.Helper.Events.GameLoop.ReturnedToTitle += (_, _) => inFlightDonations.Clear();
+            ctx.Helper.Events.GameLoop.ReturnedToTitle += (_, _) =>
+            {
+                inFlightDonations.Clear();
+                knownGlobalMuseumItems.Clear();
+            };
             ctx.Helper.Events.Multiplayer.PeerConnected += OnPeerConnected;
             ctx.Helper.Events.Multiplayer.PeerDisconnected += (_, e) =>
             {
@@ -69,16 +82,29 @@ namespace Pelican4Ever.Modules
                 AccessTools.Method(typeof(LibraryMuseum), nameof(LibraryMuseum.GetDonatedByContextTag),
                     new[] { typeof(Dictionary<string, MuseumRewards>) }),
                 prefix: new HarmonyMethod(typeof(PersonalMuseumModule), nameof(Prefix_GetDonatedByContextTag)));
+
+            ctx.Patch(
+                "MuseumMenu.receiveLeftClick.RecordPlaced",
+                Name,
+                PatchCriticality.Experience,
+                AccessTools.Method(typeof(MuseumMenu), nameof(MuseumMenu.receiveLeftClick),
+                    new[] { typeof(int), typeof(int), typeof(bool) }),
+                prefix: new HarmonyMethod(typeof(PersonalMuseumModule), nameof(Prefix_MuseumMenu_ReceiveLeftClick)),
+                postfix: new HarmonyMethod(typeof(PersonalMuseumModule), nameof(Postfix_MuseumMenu_ReceiveLeftClick)));
         }
 
         private static void OnSaveLoaded(object? sender, SaveLoadedEventArgs e)
         {
             inFlightDonations.Clear();
+            knownGlobalMuseumItems.Clear();
             if (context == null)
                 return;
 
             if (Context.IsMainPlayer)
             {
+                foreach (string id in GetGlobalMuseumItemIds())
+                    knownGlobalMuseumItems.Add(id);
+
                 var hostRec = context.WorldState.GetOrCreatePlayer(Game1.player.UniqueMultiplayerID, Game1.player.Name);
                 hostRec.MuseumDonations ??= new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 
@@ -125,13 +151,15 @@ namespace Pelican4Ever.Modules
 
             var donations = GetLocalDonations();
             int totalCatalog = GetDonatableCatalogIds().Count;
+            bool hasNewToMuseum = __instance.doesFarmerHaveAnythingToDonate(Game1.player);
             bool hasRewards = __instance.getRewardsForPlayer(Game1.player).Count > 0;
             bool hasDisplayPieces = Game1.netWorldState.Value.MuseumPieces.Length > 0;
 
-            var choices = new List<Response>
-            {
-                new("PersonalCollection", I18n.Get("museum.gunther.collection", new { count = donations.Count, total = totalCatalog }))
-            };
+            var choices = new List<Response>();
+            if (hasNewToMuseum)
+                choices.Add(new Response("DonateNew", Game1.content.LoadString("Strings\\Locations:ArchaeologyHouse_Gunther_Donate")));
+
+            choices.Add(new Response("PersonalCollection", I18n.Get("museum.gunther.collection", new { count = donations.Count, total = totalCatalog })));
 
             if (hasRewards)
                 choices.Add(new Response("CollectRewards", Game1.content.LoadString("Strings\\Locations:ArchaeologyHouse_Gunther_Collect")));
@@ -150,7 +178,11 @@ namespace Pelican4Ever.Modules
                     if (Game1.player != null)
                         Game1.player.CanMove = true;
 
-                    if (answer == "PersonalCollection")
+                    if (answer == "DonateNew")
+                    {
+                        OpenManualDonationMenu(__instance);
+                    }
+                    else if (answer == "PersonalCollection")
                     {
                         Game1.playSound("bigSelect");
                         Game1.activeClickableMenu = new GuntherCollectionMenu(context, __instance);
@@ -170,6 +202,56 @@ namespace Pelican4Ever.Modules
                 });
 
             return false;
+        }
+
+        internal static void OpenManualDonationMenu(LibraryMuseum museum)
+        {
+            var mtx = AccessTools.Field(typeof(LibraryMuseum), "mutex")?.GetValue(museum) as StardewValley.Network.NetMutex;
+            if (mtx?.IsLocked() == true)
+            {
+                Game1.drawObjectDialogue(Game1.content.LoadString("Strings\\UI:NPC_Busy", Game1.RequireCharacter("Gunther").displayName));
+                return;
+            }
+            museum.OpenDonationMenu();
+        }
+
+        private static void Prefix_MuseumMenu_ReceiveLeftClick(MuseumMenu __instance, out MuseumClickState __state)
+        {
+            var holdingField = AccessTools.Field(typeof(MuseumMenu), "holdingMuseumPiece");
+            bool wasHolding = holdingField?.GetValue(__instance) is bool b && b;
+            __state = new MuseumClickState
+            {
+                WasHoldingMuseumPiece = wasHolding,
+                HeldItemId = __instance.heldItem?.QualifiedItemId,
+                PrevPieceCount = __instance.Museum?.museumPieces?.Length ?? 0
+            };
+        }
+
+        private static void Postfix_MuseumMenu_ReceiveLeftClick(MuseumMenu __instance, MuseumClickState __state)
+        {
+            if (context == null || !Context.IsWorldReady || Game1.player == null || __state == null)
+                return;
+
+            if (__state.WasHoldingMuseumPiece || string.IsNullOrEmpty(__state.HeldItemId))
+                return;
+
+            int newCount = __instance.Museum?.museumPieces?.Length ?? 0;
+            if (newCount <= __state.PrevPieceCount)
+                return;
+
+            string normalized = MuseumDonationLogic.NormalizeQualifiedObjectId(__state.HeldItemId);
+            if (Context.IsMainPlayer)
+            {
+                HandleRecordPlaced(Game1.player.UniqueMultiplayerID, normalized);
+            }
+            else if (Game1.MasterPlayer != null)
+            {
+                context.Helper.Multiplayer.SendMessage(
+                    new MuseumDonateRequestPayload { ItemId = normalized },
+                    MuseumMessages.RecordPlaced,
+                    new[] { context.Manifest.UniqueID },
+                    new[] { Game1.MasterPlayer.UniqueMultiplayerID });
+            }
         }
 
         public static void Prefix_GetRewardsForPlayer(Farmer player)
@@ -306,6 +388,8 @@ namespace Pelican4Ever.Modules
                     SendSyncTo(e.FromPlayerID);
                 else if (e.Type == MuseumMessages.DonateRequest && e.ReadAs<MuseumDonateRequestPayload>() is { } req)
                     HandleDonateRequest(e.FromPlayerID, req.ItemId);
+                else if (e.Type == MuseumMessages.RecordPlaced && e.ReadAs<MuseumDonateRequestPayload>() is { } placed)
+                    HandleRecordPlaced(e.FromPlayerID, placed.ItemId);
                 else if (e.Type == MuseumMessages.DonateAck && e.ReadAs<MuseumDonateAckPayload>() is { } ack)
                     HandleClientDonateAck(e.FromPlayerID, ack);
                 return;
@@ -435,6 +519,24 @@ namespace Pelican4Ever.Modules
             FinalizeHostDonation(playerId, normalized);
         }
 
+        private static void HandleRecordPlaced(long playerId, string rawItemId)
+        {
+            if (context == null || !Context.IsMainPlayer)
+                return;
+
+            string normalized = MuseumDonationLogic.NormalizeQualifiedObjectId(rawItemId);
+            if (!LibraryMuseum.IsItemSuitableForDonation(normalized, checkDonatedItems: false))
+                return;
+
+            // Solo acreditamos colocación manual si la pieza acaba de aparecer en el museo compartido
+            // (evita que un cliente malicioso reclame piezas antiguas colocadas por otros).
+            if (!GetGlobalMuseumItemIds().Contains(normalized) || knownGlobalMuseumItems.Contains(normalized))
+                return;
+
+            knownGlobalMuseumItems.Add(normalized);
+            FinalizeHostDonation(playerId, normalized);
+        }
+
         private static void FinalizeHostDonation(long playerId, string normalized)
         {
             if (context == null)
@@ -450,9 +552,6 @@ namespace Pelican4Ever.Modules
                 SendDonateResult(playerId, normalized, false, "museum.error.already_donated", false, false);
                 return;
             }
-
-            // Si aún no está en la vitrina física global, exponerlo automáticamente en el primer hueco libre.
-            TryPlaceInGlobalMuseumIfNew(normalized);
 
             var catalog = GetDonatableCatalogIds();
             bool completedAll = catalog.Count > 0 && catalog.All(rec.MuseumDonations.Contains);
@@ -470,29 +569,6 @@ namespace Pelican4Ever.Modules
             {
                 SendSyncTo(playerId);
                 SendDonateResult(playerId, normalized, true, "museum.donated.success", outcome.UnlockedRustyKey, completedAll);
-            }
-        }
-
-        private static void TryPlaceInGlobalMuseumIfNew(string qualifiedItemId)
-        {
-            try
-            {
-                if (GetGlobalMuseumItemIds().Contains(qualifiedItemId))
-                    return;
-
-                if (Game1.getLocationFromName("ArchaeologyHouse") is not LibraryMuseum museum)
-                    return;
-
-                Vector2 spot = museum.getFreeDonationSpot();
-                if (!museum.isTileSuitableForMuseumPiece((int)spot.X, (int)spot.Y))
-                    return;
-
-                string unqualified = MuseumDonationLogic.ToUnqualifiedObjectId(qualifiedItemId);
-                museum.museumPieces[spot] = unqualified;
-            }
-            catch (Exception ex)
-            {
-                context?.Monitor.Log($"[PersonalMuseum] No se pudo exponer {qualifiedItemId} en la vitrina global: {ex.Message}", LogLevel.Warn);
             }
         }
 

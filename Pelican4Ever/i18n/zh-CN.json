@@ -326,6 +326,7 @@
   "museum.tab.minerals": "矿物",
   "museum.state.donated_by_you": "你已捐赠（1/1）。",
   "museum.state.donable_now": "点击捐赠 1 个。",
+  "museum.state.place_in_museum": "博物馆尚未展出！点击选择展台并放置。",
   "museum.state.in_museum_only": "博物馆已展出，你的收藏尚未记录。",
   "museum.state.missing": "尚未捐赠。",
   "museum.confirm_rare": "{{item}} 非常稀有。确定捐赠 1 个到你的收藏吗？",

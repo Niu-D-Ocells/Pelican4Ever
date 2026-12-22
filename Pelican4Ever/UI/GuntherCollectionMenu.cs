@@ -55,6 +55,7 @@ namespace Pelican4Ever.UI
         private int cachedGlobalCount;
         private int cachedTotalCount;
         private string cachedLegend = string.Empty;
+        private HashSet<string> cachedGlobalIds = new(StringComparer.OrdinalIgnoreCase);
 
         public GuntherCollectionMenu(ModContext ctx, LibraryMuseum museumLocation)
             : base(0, 0, PreferredWidth, PreferredHeight, showUpperRightCloseButton: true)
@@ -121,7 +122,8 @@ namespace Pelican4Ever.UI
             visibleCells.Clear();
             var allCatalog = PersonalMuseumModule.GetDonatableCatalogIds();
             var personal = PersonalMuseumModule.GetLocalDonations();
-            var global = PersonalMuseumModule.GetGlobalMuseumItemIds();
+            cachedGlobalIds = PersonalMuseumModule.GetGlobalMuseumItemIds();
+            var global = cachedGlobalIds;
             cachedTotalCount = allCatalog.Count;
             cachedPersonalCount = personal.Count;
             cachedGlobalCount = global.Count;
@@ -241,7 +243,9 @@ namespace Pelican4Ever.UI
                 string statusLine = state switch
                 {
                     MuseumItemDisplayState.DonatedByPlayer => I18n.Get("museum.state.donated_by_you"),
-                    MuseumItemDisplayState.DonableNow => I18n.Get("museum.state.donable_now"),
+                    MuseumItemDisplayState.DonableNow => cachedGlobalIds.Contains(comp.name)
+                        ? I18n.Get("museum.state.donable_now")
+                        : I18n.Get("museum.state.place_in_museum"),
                     MuseumItemDisplayState.InMuseumOnly => I18n.Get("museum.state.in_museum_only"),
                     _ => I18n.Get("museum.state.missing")
                 };
@@ -296,6 +300,14 @@ namespace Pelican4Ever.UI
 
                 if (state == MuseumItemDisplayState.DonableNow)
                 {
+                    // Si aún NO ha sido donado al museo compartido, abrir la pantalla nativa
+                    // para que el jugador elija manualmente en qué pedestal colocarlo.
+                    if (!cachedGlobalIds.Contains(itemId))
+                    {
+                        PersonalMuseumModule.OpenManualDonationMenu(museum);
+                        return;
+                    }
+
                     if (MuseumDonationLogic.RequiresRareConfirmation(itemId))
                     {
                         QuestionDialog.Ask(

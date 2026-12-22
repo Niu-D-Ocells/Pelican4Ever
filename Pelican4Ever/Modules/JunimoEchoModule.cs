@@ -260,10 +260,14 @@ namespace Pelican4Ever.Modules
             if (backTile == null
                 || backTile.TileIndexProperties.ContainsKey("Passable")
                 || backTile.Properties.ContainsKey("Passable")
-                || backTile.TileIndexProperties.ContainsKey("Water"))
+                || backTile.TileIndexProperties.ContainsKey("Water")
+                || backTile.Properties.ContainsKey("Water"))
                 return false;
 
-            return buildings.Tiles[x, y] == null && front.Tiles[x, y - 1] == null;
+            return buildings.Tiles[x, y] == null
+                && buildings.Tiles[x, y - 1] == null
+                && front.Tiles[x, y] == null
+                && front.Tiles[x, y - 1] == null;
         }
 
         public static bool Prefix_Location_PerformAction(

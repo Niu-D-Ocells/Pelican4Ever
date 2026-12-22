@@ -20,10 +20,10 @@ namespace Pelican4Ever.UI
     public sealed class JojaContractMenu : IClickableMenu
     {
         private const int PreferredWidth = 920;
-        private const int PreferredHeight = 680;
+        private const int PreferredHeight = 760;
         private const int InnerMargin = 28;
-        private const int MaxRowHeight = 58;
-        private const int MinRowHeight = 40;
+        private const int MaxRowHeight = 72;
+        private const int MinRowHeight = 46;
         private const float PillScale = 2.5f;
 
         private static readonly Color JojaBlue = new(28, 92, 168);
@@ -44,7 +44,10 @@ namespace Pelican4Ever.UI
         private int rowsStartY;
         private int rowHeight = MaxRowHeight;
         private int grandY;
-        private int grandHeight = 68;
+        private int grandHeight = 74;
+        private float rowTextScale = 0.85f;
+        private string cachedGreeting = string.Empty;
+        private int greetingY;
 
         public JojaContractMenu(ModContext ctx)
             : base(0, 0, PreferredWidth, PreferredHeight, showUpperRightCloseButton: true)
@@ -65,7 +68,7 @@ namespace Pelican4Ever.UI
         private void RecalculateLayout()
         {
             width = Math.Min(PreferredWidth, Math.Max(480, Game1.uiViewport.Width - 24));
-            height = Math.Min(PreferredHeight, Math.Max(420, Game1.uiViewport.Height - 24));
+            height = Math.Min(PreferredHeight, Math.Max(440, Game1.uiViewport.Height - 24));
             Vector2 topLeft = Utility.getTopLeftPositionForCenteringOnScreen(width, height);
             xPositionOnScreen = Math.Max(0, (int)topLeft.X);
             yPositionOnScreen = Math.Max(0, (int)topLeft.Y);
@@ -79,33 +82,38 @@ namespace Pelican4Ever.UI
                     48);
             }
 
-            string greeting = Game1.parseText(GetGreetingText(), Game1.smallFont, Math.Max(160, width - InnerMargin * 2 - 16));
-            int greetH = (int)Math.Ceiling(Game1.smallFont.MeasureString(greeting).Y);
-            rowsStartY = yPositionOnScreen + 74 + greetH + 10;
+            float greetScale = height < 620 ? 0.8f : 0.9f;
+            float greetWrapWidth = Math.Max(160f, (width - InnerMargin * 2 - 12f) / greetScale);
+            cachedGreeting = Game1.parseText(GetGreetingText(), Game1.smallFont, (int)greetWrapWidth);
+            int greetH = (int)Math.Ceiling(Game1.smallFont.MeasureString(cachedGreeting).Y * greetScale);
+            greetingY = yPositionOnScreen + 60;
+            rowsStartY = greetingY + greetH + 10;
 
-            int bottomPadding = 24;
-            int grandGap = 10;
+            int bottomPadding = 20;
+            int grandGap = 8;
             int stepCount = JojaContractCatalog.Steps.Count;
-            int availHeight = Math.Max(220, yPositionOnScreen + height - bottomPadding - rowsStartY);
-            grandHeight = Math.Min(68, Math.Max(46, availHeight / 7 + 6));
+            int availHeight = Math.Max(260, yPositionOnScreen + height - bottomPadding - rowsStartY);
+            grandHeight = Math.Min(74, Math.Max(54, availHeight / 7 + 8));
             rowHeight = Math.Min(MaxRowHeight, Math.Max(MinRowHeight, (availHeight - grandGap - grandHeight) / Math.Max(1, stepCount)));
+            int innerBoxH = rowHeight - 4;
+            rowTextScale = innerBoxH >= 64 ? 0.9f : (innerBoxH >= 54 ? 0.8f : 0.72f);
 
             stepRows.Clear();
             int btnW = Math.Min(148, Math.Max(108, width / 5));
-            int btnH = Math.Min(44, Math.Max(30, rowHeight - 12));
+            int btnH = Math.Min(42, Math.Max(30, innerBoxH - 16));
             for (int i = 0; i < stepCount; i++)
             {
                 var step = JojaContractCatalog.Steps[i];
                 var btnRect = new Rectangle(
                     xPositionOnScreen + width - InnerMargin - btnW - 10,
-                    rowsStartY + i * rowHeight + Math.Max(3, (rowHeight - 4 - btnH) / 2),
+                    rowsStartY + i * rowHeight + Math.Max(4, (innerBoxH - btnH) / 2),
                     btnW,
                     btnH);
                 stepRows.Add((new ClickableComponent(btnRect, step.StepId), step));
             }
 
             grandY = rowsStartY + stepCount * rowHeight + grandGap;
-            int grandBtnH = Math.Min(44, Math.Max(30, grandHeight - 14));
+            int grandBtnH = Math.Min(44, Math.Max(30, grandHeight - 18));
             grandButton = new ClickableComponent(
                 new Rectangle(
                     xPositionOnScreen + width - InnerMargin - btnW - 10,
@@ -260,20 +268,19 @@ namespace Pelican4Ever.UI
             string counterText = $"{record.TotalStepsCompleted} / {JojaContractCatalog.Steps.Count}";
             Vector2 csz = Game1.dialogueFont.MeasureString(counterText);
             float counterX = xPositionOnScreen + width - csz.X - 58;
-            Utility.drawTextWithShadow(b, counterText, Game1.dialogueFont, new Vector2(counterX, yPositionOnScreen + 22), JojaBlue);
+            Utility.drawTextWithShadow(b, counterText, Game1.dialogueFont, new Vector2(counterX, yPositionOnScreen + 16), JojaBlue);
 
             string title = I18n.Get("joja_contract.kiosk.name");
-            DrawFittedText(b, title, Game1.dialogueFont, new Vector2(xPositionOnScreen + InnerMargin, yPositionOnScreen + 22), counterX - (xPositionOnScreen + InnerMargin) - 24f, JojaBlue);
+            DrawFittedText(b, title, Game1.dialogueFont, new Vector2(xPositionOnScreen + InnerMargin, yPositionOnScreen + 16), Math.Max(40f, counterX - (xPositionOnScreen + InnerMargin) - 24f), JojaBlue, 1f);
 
-            string greeting = Game1.parseText(GetGreetingText(), Game1.smallFont, width - InnerMargin * 2 - 16);
-            Utility.drawTextWithShadow(b, greeting, Game1.smallFont, new Vector2(xPositionOnScreen + InnerMargin + 4, yPositionOnScreen + 68), Game1.textColor * 0.85f);
+            float greetScale = height < 620 ? 0.8f : 0.9f;
+            Utility.drawTextWithShadow(b, cachedGreeting, Game1.smallFont, new Vector2(xPositionOnScreen + InnerMargin + 2, greetingY), Game1.textColor * 0.85f, greetScale);
 
             for (int i = 0; i < stepRows.Count; i++)
             {
                 var (btn, step) = stepRows[i];
                 int rowY = rowsStartY + i * rowHeight;
                 int rowH = rowHeight - 4;
-                bool compact = rowH < 48;
 
                 bool projectOpen = JojaContractModule.IsProjectGloballyComplete(step);
                 var status = JojaContractCatalog.GetStepStatus(step, record, projectOpen);
@@ -286,27 +293,31 @@ namespace Pelican4Ever.UI
                     _ => Color.White
                 };
 
-                drawTextureBox(b, Game1.mouseCursors, new Rectangle(384, 396, 15, 15), xPositionOnScreen + InnerMargin, rowY, width - InnerMargin * 2, rowH, rowBg, 3f, drawShadow: false);
+                drawTextureBox(b, Game1.mouseCursors, new Rectangle(384, 396, 15, 15), xPositionOnScreen + InnerMargin, rowY, width - InnerMargin * 2, rowH, rowBg, 2f, drawShadow: false);
+
+                float lineH = Game1.smallFont.LineSpacing * rowTextScale;
+                float innerPad = Math.Max(6f, (rowH - lineH * 2f - 2f) / 2f);
+                float line1Y = rowY + innerPad;
+                float line2Y = rowY + innerPad + lineH + 2f;
 
                 string rewText = BuildRewardTag(step);
-                Vector2 rwSize = Game1.smallFont.MeasureString(rewText);
-                int titleOffsetY = compact ? 3 : 6;
-                int reqOffsetY = compact ? 20 : 28;
-                Utility.drawTextWithShadow(b, rewText, Game1.smallFont, new Vector2(btn.bounds.X - rwSize.X - 14, rowY + titleOffsetY), JojaBlue);
+                float rwWidth = Game1.smallFont.MeasureString(rewText).X * rowTextScale;
+                Utility.drawTextWithShadow(b, rewText, Game1.smallFont, new Vector2(btn.bounds.X - rwWidth - 14f, line1Y), JojaBlue, rowTextScale);
 
                 float textX = xPositionOnScreen + InnerMargin + 14;
-                float maxTitleW = Math.Max(20f, btn.bounds.X - rwSize.X - textX - 24f);
+                float maxTitleW = Math.Max(20f, btn.bounds.X - rwWidth - textX - 24f);
                 string stepTitle = $"{I18n.Get(step.NameKey)}  [{record.GetStepCounter(step.StepId)}]";
-                DrawFittedText(b, stepTitle, Game1.smallFont, new Vector2(textX, rowY + titleOffsetY), maxTitleW, Game1.textColor);
+                DrawFittedText(b, stepTitle, Game1.smallFont, new Vector2(textX, line1Y), maxTitleW, Game1.textColor, rowTextScale);
 
                 string reqSummary = BuildRequirementSummary(step);
                 DrawFittedText(
                     b,
                     reqSummary,
                     Game1.smallFont,
-                    new Vector2(textX, rowY + reqOffsetY),
-                    Math.Max(20f, btn.bounds.X - textX - 18f),
-                    canMeet || status == JojaContractStepStatus.Completed ? new Color(26, 98, 158) : Game1.textColor * 0.72f);
+                    new Vector2(textX, line2Y),
+                    Math.Max(20f, btn.bounds.X - textX - 16f),
+                    canMeet || status == JojaContractStepStatus.Completed ? new Color(26, 98, 158) : Game1.textColor * 0.78f,
+                    rowTextScale);
 
                 Color btnTint = status switch
                 {
@@ -322,16 +333,21 @@ namespace Pelican4Ever.UI
                 };
 
                 drawTextureBox(b, Game1.mouseCursors, new Rectangle(432, 439, 9, 9), btn.bounds.X, btn.bounds.Y, btn.bounds.Width, btn.bounds.Height, btnTint, PillScale, drawShadow: false);
-                DrawCenteredFittedText(b, btnLabel, Game1.smallFont, btn.bounds, Game1.textColor);
+                DrawCenteredFittedText(b, btnLabel, Game1.smallFont, btn.bounds, Game1.textColor, rowTextScale);
             }
 
             if (grandButton != null)
             {
                 bool canGrand = JojaContractCatalog.ValidateGrandRewardClaim(Game1.player.UniqueMultiplayerID, record).Success;
-                drawTextureBox(b, Game1.mouseCursors, new Rectangle(384, 396, 15, 15), xPositionOnScreen + InnerMargin, grandY, width - InnerMargin * 2, grandHeight, record.GrandRewardClaimed ? JojaRowDone : new Color(238, 246, 255), 3f, drawShadow: false);
+                drawTextureBox(b, Game1.mouseCursors, new Rectangle(384, 396, 15, 15), xPositionOnScreen + InnerMargin, grandY, width - InnerMargin * 2, grandHeight, record.GrandRewardClaimed ? JojaRowDone : new Color(238, 246, 255), 2f, drawShadow: false);
+
+                float gScale = grandHeight >= 66 ? 0.9f : 0.8f;
+                float gLineH = Game1.smallFont.LineSpacing * gScale;
+                float gPad = Math.Max(7f, (grandHeight - gLineH * 2f - 2f) / 2f);
                 float maxGrandTextW = Math.Max(20f, grandButton.bounds.X - (xPositionOnScreen + InnerMargin) - 28f);
-                DrawFittedText(b, I18n.Get("joja_contract.grand.title"), Game1.smallFont, new Vector2(xPositionOnScreen + InnerMargin + 14, grandY + (grandHeight < 56 ? 4 : 8)), maxGrandTextW, JojaBlue);
-                DrawFittedText(b, I18n.Get("joja_contract.grand.reward_hint"), Game1.smallFont, new Vector2(xPositionOnScreen + InnerMargin + 14, grandY + (grandHeight < 56 ? 24 : 34)), maxGrandTextW, new Color(46, 98, 160));
+
+                DrawFittedText(b, I18n.Get("joja_contract.grand.title"), Game1.smallFont, new Vector2(xPositionOnScreen + InnerMargin + 14, grandY + gPad), maxGrandTextW, JojaBlue, gScale);
+                DrawFittedText(b, I18n.Get("joja_contract.grand.reward_hint"), Game1.smallFont, new Vector2(xPositionOnScreen + InnerMargin + 14, grandY + gPad + gLineH + 2f), maxGrandTextW, new Color(46, 98, 160), gScale);
 
                 string gLabel = record.GrandRewardClaimed
                     ? I18n.Get("joja_contract.ui.completed_btn")
@@ -340,7 +356,7 @@ namespace Pelican4Ever.UI
                     ? JojaBtnDone
                     : (canGrand ? new Color(255, 222, 130) : Color.Gray * 0.6f);
                 drawTextureBox(b, Game1.mouseCursors, new Rectangle(432, 439, 9, 9), grandButton.bounds.X, grandButton.bounds.Y, grandButton.bounds.Width, grandButton.bounds.Height, gTint, PillScale, drawShadow: false);
-                DrawCenteredFittedText(b, gLabel, Game1.smallFont, grandButton.bounds, Game1.textColor);
+                DrawCenteredFittedText(b, gLabel, Game1.smallFont, grandButton.bounds, Game1.textColor, gScale);
             }
 
             if (!string.IsNullOrEmpty(bannerText))
@@ -415,34 +431,34 @@ namespace Pelican4Ever.UI
             return item.DisplayName;
         }
 
-        private static void DrawCenteredFittedText(SpriteBatch b, string text, SpriteFont font, Rectangle bounds, Color color)
+        private static void DrawCenteredFittedText(SpriteBatch b, string text, SpriteFont font, Rectangle bounds, Color color, float scale)
         {
             if (string.IsNullOrEmpty(text))
                 return;
 
-            string display = FitText(text, font, Math.Max(16f, bounds.Width - 14f));
-            Vector2 sz = font.MeasureString(display);
-            Utility.drawTextWithShadow(b, display, font, new Vector2(bounds.X + (bounds.Width - sz.X) / 2f, bounds.Y + (bounds.Height - sz.Y) / 2f), color);
+            string display = FitText(text, font, Math.Max(16f, bounds.Width - 14f), scale);
+            Vector2 sz = font.MeasureString(display) * scale;
+            Utility.drawTextWithShadow(b, display, font, new Vector2(bounds.X + (bounds.Width - sz.X) / 2f, bounds.Y + (bounds.Height - sz.Y) / 2f), color, scale);
         }
 
-        private static string FitText(string text, SpriteFont font, float maxWidth)
+        private static string FitText(string text, SpriteFont font, float maxWidth, float scale)
         {
-            if (string.IsNullOrEmpty(text) || font.MeasureString(text).X <= maxWidth)
+            if (string.IsNullOrEmpty(text) || font.MeasureString(text).X * scale <= maxWidth)
                 return text;
 
             const string ellipsis = "...";
             int len = text.Length;
-            while (len > 1 && font.MeasureString(text.Substring(0, len) + ellipsis).X > maxWidth)
+            while (len > 1 && font.MeasureString(text.Substring(0, len) + ellipsis).X * scale > maxWidth)
                 len--;
             return text.Substring(0, Math.Max(1, len)).TrimEnd() + ellipsis;
         }
 
-        private static void DrawFittedText(SpriteBatch b, string text, SpriteFont font, Vector2 pos, float maxWidth, Color color)
+        private static void DrawFittedText(SpriteBatch b, string text, SpriteFont font, Vector2 pos, float maxWidth, Color color, float scale)
         {
             if (string.IsNullOrEmpty(text))
                 return;
 
-            Utility.drawTextWithShadow(b, FitText(text, font, maxWidth), font, pos, color);
+            Utility.drawTextWithShadow(b, FitText(text, font, maxWidth, scale), font, pos, color, scale);
         }
     }
 }

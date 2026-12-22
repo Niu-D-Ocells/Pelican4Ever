@@ -13,8 +13,9 @@ En Stardew Valley 1.6.15, `LibraryMuseum` almacena las donaciones en un dicciona
 1. **Modelo dual (vitrina compartida + colección personal):**
    * La vitrina física del pueblo (`MuseumPieces`) se conserva visible para todos y **nunca** se vacía ni duplica piezas en las mesas.
    * Cada jugador dispone de `PlayerRecord.MuseumDonations` (`HashSet<string>` normalizado a `QualifiedItemId`) con un **límite estricto de `1` ítem por jugador de cada tipo** (artefactos y minerales, incluidos los de mods con tag `museum_donatable`).
-2. **Exposición automática segura de la primera copia:**
-   * Al donar una pieza que aún no figura en `MuseumPieces`, el host la coloca automáticamente en `getFreeDonationSpot()` verificando `isTileSuitableForMuseumPiece` (evita sobrescribir la casilla `(26,5)` cuando la vitrina está llena). `Rearrange` vanilla sigue intacto.
+2. **Colocación manual de la primera copia:**
+   * Si el jugador lleva una pieza que **aún no figura** en `MuseumPieces`, el diálogo de Gunther ofrece la opción vanilla «Donar» (`OpenDonationMenu()`), y pulsarla en `GuntherCollectionMenu` abre esa misma pantalla para que el jugador **elija manualmente el pedestal**.
+   * Al colocarla en `MuseumMenu.receiveLeftClick`, el mod acredita la pieza tanto en el museo compartido como en `PlayerRecord.MuseumDonations` del jugador (verificando en el host mediante `RecordPlaced` que acaba de añadirse al museo y sin consumir una segunda unidad). `Rearrange` vanilla sigue intacto.
 3. **Protocolo seguro multijugador (`ConsumeItem → DonateAck`):**
    * El cliente propietario descuenta **exactamente `1` unidad**, guarda su recibo idempotente `Pelican4Ever/Museum/Donation/<QualifiedItemId>` en `modData` y confirma al host con `MuseumDonateAck` (con `inFlightDonations` en el host para evitar carreras). El host nunca escribe en `farmer.modData` ajeno.
 4. **Recompensas 100% individuales y Llave Oxidada:**
@@ -23,7 +24,7 @@ En Stardew Valley 1.6.15, `LibraryMuseum` almacena las donaciones en un dicciona
 5. **Backfill único del anfitrión (`SchemaVersion = 12`):**
    * En guardados existentes, el anfitrión recibe un único backfill desde `MuseumPieces` (controlado por `ServerWorldState.MuseumHostBackfillDone`); el resto de jugadores arranca en `0` y puede donar `1` copia de cada pieza.
 6. **Menú visual `GuntherCollectionMenu` (`IClickableMenu`):**
-   * `LibraryMuseum.OpenGuntherDialogueMenu.Personal` ofrece siempre la colección personal (sin `mutex` global), con pestañas *Artefactos* / *Minerales*, 4 estados visuales (*donada por ti*, *en mochila lista para donar*, *solo en vitrina global*, *sin donar*) y confirmación explícita para piezas raras (`(O)74` Esquirla prismática y `(O)107` Huevo de dinosaurio).
+   * `LibraryMuseum.OpenGuntherDialogueMenu.Personal` ofrece la opción vanilla «Donar» cuando el jugador tiene piezas nuevas para el museo y siempre la colección personal (sin `mutex` global), con pestañas *Artefactos* / *Minerales*, 4 estados visuales (*donada por ti*, *en mochila lista para donar/colocar*, *solo en vitrina global*, *sin donar*) y confirmación explícita para piezas raras (`(O)74` Esquirla prismática y `(O)107` Huevo de dinosaurio).
 
 ## Consecuencias
 
