@@ -44,7 +44,7 @@ checked. The full list is in the table above.
 
 ### Step 1 · Join the Discord
 
-<https://discord.gg/2x5RuvvQB>
+<https://discord.gg/kKxqKGK7b9>
 
 Test windows, modpack version changes and bug reports are posted there.
 
@@ -68,15 +68,17 @@ The server is protected by a device whitelist. On your first attempt:
 3. Because your device is not authorized yet, the server **registers the request and disconnects
    you**, showing your **short public fingerprint**: 12 hex characters, e.g. `a1b2c3d4e5f6`.
 
-### Step 5 · Request approval
+### Step 5 · Verify your device in `#pelican-gate`
 
-Send a **direct message (DM)** to **Dextrure** on Discord with:
+Paste your 12-character **short fingerprint** in the **`#pelican-gate`** channel on Discord. No
+command is needed first, and your Discord `@username` is linked automatically as your alias:
 
-- your player name or alias,
-- your **12-character short fingerprint**.
+- If **auto-approval** is on and there is a free initial observation slot (`15 min`, max. `2` at a
+  time), Yuki admits you right away and gives you access to the farmer channels
+  (`15m → 2h watch [frees the slot] → 24h + 1 day change`).
+- If auto-approval is off, Yuki notifies the owner so they can approve your fingerprint.
 
-Approval is **permanent**: it is bound to your device key, not to your IP. You can join after a
-router reboot or with a dynamic IP without pairing again.
+Approval is bound to your device key, not to your IP: you can still join if your router's IP changes.
 
 ### Step 6 · Get in
 
@@ -124,15 +126,12 @@ handshake. The server log states the exact reason (`player.rejected`):
 - `no usa SMAPI.` → you launched the game without SMAPI.
 - `versión incompatible (…)` → your mod version does not match (compared by *major.minor*).
 
-### "Server protected by a whitelist…"
+### "`<fingerprint>`: Pairing Code, write this in the #pelican-gate channel…"
 
-No active invite exists for your IP. Ask for one on the Discord before trying again: if your IP is
-shared (home, work, university) some invites may already be reserved by another fingerprint.
-
-### "All invites for your IP are reserved…"
-
-There is already a pending request with a different fingerprint from your IP. Wait for it to be
-approved, or ask the host for a fresh invite under your alias.
+Your device is not on the whitelist yet. Copy the 12-character fingerprint at the start of the
+message and paste it in `#pelican-gate` on Discord within the next 15 minutes. If the initial slots
+are full (`2/2` in the 15-minute observation), one frees up as soon as a player moves on to the
+2-hour watch phase.
 
 ### My IP changed and I can't get in
 

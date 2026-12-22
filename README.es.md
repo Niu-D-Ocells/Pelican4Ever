@@ -20,9 +20,9 @@ El checkout de Pelican contiene el código del mod; no es el directorio de insta
 
 El acceso al servidor está protegido mediante autenticación criptográfica de dispositivos (`P4E\x02`). Para unirte a la fase de pruebas:
 
-1. **Únete al servidor de Discord:** [https://discord.gg/2x5RuvvQB](https://discord.gg/2x5RuvvQB)
+1. **Únete al servidor de Discord:** [https://discord.gg/kKxqKGK7b9](https://discord.gg/kKxqKGK7b9)
 2. **Instala el mod y conecta:** Sigue los pasos de instalación en tu cliente e introduce la IP directa del servidor.
-3. **Solicita aprobación:** Envía tu huella digital pública corta por mensaje directo (DM) a **Dextrure** en Discord para autorizar tu dispositivo permanentemente.
+3. **Verifica tu dispositivo:** En tu primer intento, el servidor te muestra tu huella corta de 12 caracteres. Pégala en el canal **`#pelican-gate`** de Discord y vuelve a conectarte cuando estés aprobado.
 
 Para ver las instrucciones detalladas paso a paso, consulta la [Guía del servidor preview](docs/servidor-preview.md) ([EN](docs/servidor-preview.en.md) · [中文](docs/servidor-preview.zh-CN.md)).
 

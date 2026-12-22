@@ -48,7 +48,7 @@ comprueban. El listado completo está en la tabla de esta misma guía.
 
 ### Paso 1 · Entra en el Discord
 
-Únete al servidor oficial: <https://discord.gg/2x5RuvvQB>
+Únete al servidor oficial: <https://discord.gg/kKxqKGK7b9>
 
 Ahí se avisa de las ventanas de prueba, de los cambios de versión del modpack y se recogen los
 reportes de errores.

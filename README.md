@@ -14,9 +14,9 @@ The **Pelican 4Ever Preview Server** is now live for playtesters and collaborato
 
 Server access is protected via cryptographic device authentication (`P4E\x02`). To join the playtesting phase:
 
-1. **Join the Discord server:** [https://discord.gg/2x5RuvvQB](https://discord.gg/2x5RuvvQB)
+1. **Join the Discord server:** [https://discord.gg/kKxqKGK7b9](https://discord.gg/kKxqKGK7b9)
 2. **Install the mod and connect:** Follow the client installation steps and enter the server's direct IP.
-3. **Request approval:** Send your short public fingerprint via direct message (DM) to **Dextrure** on Discord to permanently authorize your device.
+3. **Verify your device:** On your first attempt the server shows your 12-character short fingerprint. Paste it in the **`#pelican-gate`** channel on Discord and reconnect once you are approved.
 
 For complete step-by-step instructions, see the [Preview Server Guide](docs/servidor-preview.en.md) ([ES](docs/servidor-preview.md) · [中文](docs/servidor-preview.zh-CN.md)).
 
