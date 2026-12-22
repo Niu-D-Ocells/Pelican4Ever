@@ -570,6 +570,8 @@ namespace Pelican4Ever.Core.Admin
             new("GET",  "/api/v1/host/players",           MutatesGameState: false, "Jugadores conectados y registrados, ubicación, residencia, presencia en festival y PlayerRecord."),
             new("GET",  "/api/v1/host/festival",          MutatesGameState: false, "Festival de hoy, ventana, ubicación, evento principal, apuntados, tandas y quién ha jugado."),
             new("GET",  "/api/v1/host/map",               MutatesGameState: false, "Snapshot tile-by-tile de una localización (?location=Town) para el visor de mapa del panel web."),
+            new("GET",  "/api/v1/host/farmer",            MutatesGameState: false, "Ficha de un granjero (?playerId=N): oro, habilidades, inventario, amistades, misiones, estadísticas y aspecto (TASK-3018)."),
+            new("GET",  "/api/v1/host/farmer/chests",     MutatesGameState: false, "Cofres de la residencia de un granjero (?playerId=N) con su contenido (TASK-3018)."),
             new("POST", "/api/v1/host/festival/start",    MutatesGameState: true,  "Inicia la siguiente tanda del evento principal con los jugadores apuntados (/evento empezar)."),
             new("POST", "/api/v1/host/festival/ceremony", MutatesGameState: true,  "Inicia la ceremonia comunitaria en vivo (TASK-702) con los vecinos presentes en el recinto."),
             new("POST", "/api/v1/host/announce",          MutatesGameState: true,  "Envía un aviso global por chat y/o en pantalla (HUD) a los jugadores."),
