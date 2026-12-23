@@ -245,7 +245,7 @@ namespace Pelican4Ever.Tests
 
             var mining = AnnexTemplateCatalog.GetTemplate("Mining");
             Assert.NotNull(mining.Behavior.MountainOreArea);
-            Assert.Equal(new TileArea(5, 4, 21, 7), mining.Behavior.MountainOreArea!.Value);
+            Assert.Equal(new TileArea(5, 5, 21, 6), mining.Behavior.MountainOreArea!.Value);
 
             var foraging = AnnexTemplateCatalog.GetTemplate("Foraging");
             Assert.True(foraging.Behavior.ForestForage);
@@ -508,7 +508,7 @@ namespace Pelican4Ever.Tests
             // Un anexo minero ("Mining") tiene área de mineral recalculada en 40×32
             var miningAnnex = AnnexTemplateCatalog.GetTemplate("Mining");
             Assert.NotNull(miningAnnex.Behavior.MountainOreArea);
-            Assert.Equal(new TileArea(5, 4, 21, 7), miningAnnex.Behavior.MountainOreArea!.Value);
+            Assert.Equal(new TileArea(5, 5, 21, 6), miningAnnex.Behavior.MountainOreArea!.Value);
             Assert.Equal(14, miningAnnex.Behavior.InitialMountainOreDays);
         }
 
@@ -627,7 +627,7 @@ namespace Pelican4Ever.Tests
             Assert.Equal(30, northLayout.EntranceTile.Y);
             Assert.NotNull(northLayout.MountainOreArea);
             Assert.Equal(5, northLayout.MountainOreArea.Value.X);
-            Assert.Equal(4, northLayout.MountainOreArea.Value.Y);
+            Assert.Equal(5, northLayout.MountainOreArea.Value.Y);
 
             var eastLayout = mining.GetWindowLayoutForSide(AnnexSide.East);
             Assert.Equal(1, eastLayout.EntranceTile.X);

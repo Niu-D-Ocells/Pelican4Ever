@@ -68,7 +68,13 @@ def standard(side):
 def fishing(side):
     F = "Farm_Fishing"
     ps = [
-        P(F, (26, 38), (4, 13), (30, 14)),                 # isla grande
+        P(F, (26, 43), (4, 18), (30, 9)),                  # isla grande: la mitad sur, en su sitio del recorte
+        P(F, (32, 35), (13, 2), (12, 6)),                  # y su orilla norte, subida ocho filas para ganar tierra al río
+        P(F, (48, 35), (26, 2), (10, 6)),
+        P(F, (19, 11), (12, 7), (3, 3)),                   # orilla oeste sobre el canal que la separa del islote
+        P(F, (55, 42), (33, 9), (4, 6)),                   # orilla este, de una pieza
+        P(F, (55, 43), (33, 18), (4, 8)),
+        soil((24, 11), (45, 42), F),
         P(F, (24, 37), (2, 12), (5, 5)),                   # puente entre islas, en su sitio del recorte
         P(F, (25, 29), (3, 4), (5, 8)),                    # isla noroeste
         P(F, (25, 1), (14, 0), (4, 2), pull=0.01),         # agua abierta para cada borde
@@ -76,14 +82,16 @@ def fishing(side):
         P(F, (36, 57), (6, 30), (2, 2), pull=0.01),
         P(F, (71, 60), (33, 29), (7, 3), pull=0.01),
         P(F, (0, 26), (0, 16), (2, 8), pull=0.01),
-        P(F, (70, 30), (24, 0), (6, 5), pull=0.01),
+        P(F, (70, 30), (24, 0), (6, 2), pull=0.01),
     ]
     if side == "North":
         ps.append(P(F, (45, 50), (23, 28), (6, 4), grow=4, lock=True))                 # puente al sur
     if side == "South":
         ps.append(P(F, (39, 0), (3, 0), (4, 6), grow=2, lock=True))                    # el puente norte de la granja
-    if side != "East":
-        ps.append(P(F, (70, 30), (0, 6), (1, 5), pull=0.01))
+    if side != "South":
+        ps.append(P(F, (17, 24), (0, 0), (2, 2), pull=0.01))
+    if side != "East":                                     # el islote conserva su orilla oeste
+        ps += [P(F, (16, 30), (0, 5), (3, 4)) if side == "North" else P(F, (16, 32), (0, 8), (3, 2)), P(F, (16, 35), (0, 10), (3, 3))]
     if side == "East":
         ps += [P(F, (8, 44), (0, 7), (4, 4), grow=5)]
     return ps
@@ -123,15 +131,15 @@ def mining(side):
         soil((30, 20), (30, 52), F),
         P(F, (77, 0), (37, 0), (3, 8)),
         P(F, (77, 30), (37, 12), (3, 8)),
-        P("Farm", (14, 4), (8, 0), (6, 4)),
-        P("Farm", (0, 4), (0, 0), (3, 9)),
+        P("Farm", (14, 3), (8, 0), (6, 5)),                # acantilado del norte, con la hierba de la meseta asomando encima
+        P("Farm", (0, 3), (0, 0), (3, 10)),
     ]
     if side == "North":
         ps += [P(F, (37, 61), (21, 28), (7, 4)), corner_se()]
     else:
         ps += [P(F, (17, 61), (17, 28), (8, 4)), corner_se()]
     if side == "South":
-        ps.append(P("Farm", (38, 4), (13, 0), (6, 4), grow=8))
+        ps.append(P("Farm", (38, 3), (13, 0), (6, 5), grow=8))
     if side == "East":
         ps += west_gap(19) + [P("Farm", (4, 24), (0, 8), (3, 2), lock=True), P("Farm", (0, 59), (0, 26), (12, 6))]      # la copa del cerezo, entera
     else:
@@ -228,6 +236,7 @@ def beach(side):
 RECIPES = {"Standard": standard, "Fishing": fishing, "Foraging": foraging, "Mining": mining,
            "Combat": combat, "FourCorners": fourcorners, "Ranching": ranching, "Beach": beach}
 OUT = "spring_outdoorsTileSheet"
+OUT2 = "spring_outdoorsTileSheet2"
 ISLAND = "spring_island_tilesheet_1"
 # Propiedades de mapa con coordenadas propias del plano: el rumor de la cascada del rancho.
 PROPS = {"Ranching": {"BrookSounds": "9 11 4"}}
@@ -238,27 +247,53 @@ def _put(layer, tile, *cells):
     return {(layer, x, y): None if tile is None else (OUT, tile) for x, y in cells}
 
 
+def _bush(x, y, top="Buildings"):
+    """Arbusto entero de 2x2 con la esquina en (x, y): un cierre que se ve. Con `top="Front"` se pasa por detrás."""
+    return {**_put(top, 88, (x, y)), **_put(top, 89, (x + 1, y)), **_put("Buildings", 113, (x, y + 1)), **_put("Buildings", 114, (x + 1, y + 1))}
+
+
 # Lindero de tierra y césped junto al seto del sureste (Rancho este y sur).
 _HEDGE = {**_put("Back", 178, (27, 20)), **_put("Back", 251, (28, 20), (29, 20), (30, 20)),
-          **_put("Back", 228, (27, 21), (27, 22), (27, 23), (27, 24)), **_put("Back", 175, (28, 24)), **_put("Buildings", None, (27, 22))}
-# Donde la arboleda del sur toca el césped de la escalera, la sombra se aclara en dos pasos (Cuadrante este y sur).
-_SHADE = {**_put("Back", 327, (16, 29)), **_put("Buildings", 327, (16, 29)),
-          **{(l, x, y): (OUT, t) for l in ("Back", "Buildings") for x, t in ((15, 356), (16, 352)) for y in (30, 31)}}
+          **_put("Back", 228, (27, 21), (27, 22), (27, 23), (27, 24)), **_put("Back", 175, (28, 24)), **_put("Buildings", None, (27, 22), (28, 23)),
+          # El seto sigue hasta la valla: el césped de al lado cortaba el paso sin que se viera.
+          **_bush(30, 21)}
+# Donde la arboleda del sur toca el césped de la escalera, la sombra se aclara en dos pasos y un arbusto cierra el paso (Cuadrante este y sur).
+_SHADE = {**_put("Back", 327, (16, 29)), **_put("Front", None, (15, 29)),
+          **{(l, x, y): (OUT, t) for l in ("Back", "Buildings") for x, t in ((15, 356), (16, 352)) for y in (30, 31)}, **_bush(15, 29)}
 # Copa entera del cerezo del suroeste (Estándar y Cantera este).
 _CANOPY = {("AlwaysFront", x, 25): (OUT, 18 + x) for x in range(4)}
 # Tronco sin copa junto a la valla del este (Estándar este y sur).
 _STUMP = {**_put("Front", None, (38, 22)), **_put("Buildings", 16, (38, 23))}
 # La valla del oeste llega hasta el agua y cierra la ribera (Rancho norte y sur).
 _BANK = {**_put("Buildings", 361, (0, 19)), **_put("Buildings", 386, (0, 20))}
+# Los árboles sueltos tras la valla de la cantera pierden el tronco que se quedaba sin copa.
+_ORPHANS = {**_put("Front", None, (38, 11), (39, 10)), **_put("Buildings", 16, (38, 12), (39, 11))}
+# Bajo la copa del suroeste vanilla esconde un atajo; aquí no lleva a ninguna parte y se cierra.
+_BLIND = _put("Buildings", 946, *((7, y) for y in range(25, 31)))
+# Lo mismo tras los troncos del noreste: el hueco entre ellos se cierra una casilla más atrás.
+_BEHIND = _put("Buildings", 946, (32, 2), *((x, 3) for x in range(30, 34)))
+# El canto suelto de un acantilado que no sigue por ningún lado.
+_LEDGE = {**_put("Buildings", 16, (34, 0), (34, 1)), **_put("Back", 380, (34, 0)), **_put("Back", 405, (34, 1))}
 TILES = {
-    ("Ranching", "East"): {**_HEDGE, **_put("Back", 1246, (2, 18)),
+    # heal() repite la misma mata de hierba a lo largo de la orilla noreste: se dejan sueltas, no en fila.
+    ("Fishing", None): _put("Back", 587, (30, 3), (33, 5), (34, 7), (36, 9)),
+    ("Fishing", "East"): {**_put("Back", 1246, (6, 26)), ("Back", 7, 26): (OUT2, 834)},      # el ribazo no repite escalón
+    # La repisa sobre el talud del este se puede pisar: nada visible la cerraba.
+    ("Mining", None): {**_ORPHANS, **_put("Buildings", None, (33, 4), *((x, 5) for x in range(31, 38))), **_put("Back", 351, (39, 10), (39, 11)),
+                       # y el césped junto a la escalera baja hasta la tierra sin cortes.
+                       **_put("Back", 658, (19, 11)), **_put("Back", 175, (19, 12)), **_put("Back", 704, (20, 12)), **_put("Back", 683, (21, 12))},
+    ("Ranching", "East"): {**_HEDGE, **_put("Buildings", None, (13, 10), (26, 6), (34, 5)), **_put("Back", 1246, (2, 18)),
                            **_put("Back", 175, (17, 10), (18, 10), (19, 10)), **_put("Back", 201, (17, 11), (18, 11), (19, 11)), **_put("Back", 202, (20, 11)), **_put("Back", 251, (31, 20), (33, 19)), **_put("Back", 178, (32, 19)),
                            **_put("Back", 253, (32, 20)), **_put("Back", 175, (32, 21))},
-    ("Ranching", "South"): {**_HEDGE, **_BANK, **_put("Back", 1246, (9, 14)),
+    ("Ranching", "South"): {**_HEDGE, **_BANK, **_bush(29, 5), **_put("Buildings", None, (13, 10), (31, 7)), **_put("Back", 1246, (9, 14)),
                             **_put("Back", 175, (30, 8), (29, 10), (30, 10), (29, 11), (30, 11), (29, 12), (30, 12)),
                             **_put("Back", 225, *((31, y) for y in range(8, 13))), **_put("Back", 202, (31, 13)), **_put("Back", 253, (31, 20)), **_put("Back", 228, (31, 19))},
-    # El ribazo pequeño termina detrás del arbusto, no cortado a media roca.
-    ("Ranching", "North"): {**_BANK, **_put("Back", 175, (34, 7), (35, 7)), **_put("Buildings", 16, (34, 7), (35, 7))},
+    # El ribazo pequeño termina detrás del arbusto, no cortado a media roca, y dos arbustos siguen el cierre hasta los pinos.
+    ("Ranching", "North"): {**_BANK, **_put("Back", 175, (34, 7), (35, 7)), **_bush(35, 6), **_bush(37, 6), **_put("Front", None, (38, 7), (34, 9), (35, 8)),
+                            **_put("Buildings", None, (13, 10), (31, 8), (34, 7), (34, 8), (35, 8), (34, 9), (38, 8), (37, 11)),
+                            # Junto a la entrada, dos arbustos en lugar de un tronco sin copa; otro asoma tras el cerezo.
+                            **_put("Front", None, (27, 29), (28, 29), (27, 30), (28, 30)),
+                            **_bush(26, 29), **_bush(28, 29), **_bush(34, 14)},
     ("Combat", "East"): {**_put("Buildings", 394, (2, 22)), **_put("Front", 394, (2, 22)),
                          **_put("Buildings", 419, (2, 23)), **_put("Front", 419, (2, 23))},
     # Franja de arena mojada entre la orilla y la arena seca; la transición la elige heal().
@@ -266,17 +301,20 @@ TILES = {
     # La esquina pierde el árbol que chocaría con el cerezo, y el cerezo recupera la copa entera.
     ("Standard", "South"): _STUMP,
     # Bajo el cerezo del este va su propio tronco, no el de otro árbol.
-    ("Standard", "North"): {**_put("Front", None, (37, 20), (38, 20), (39, 20), (37, 21), (38, 21)), **_put("AlwaysFront", 143, (39, 20)), **_put("Front", 168, (39, 21))},
-    ("Standard", "East"): {**_CANOPY, **_STUMP, **_put("Front", None, *((x, y) for x in (0, 1) for y in range(2, 8))),
+    ("Standard", "North"): {**_LEDGE, **_put("Front", None, (37, 20), (38, 20), (39, 20), (37, 21), (38, 21)), **_put("AlwaysFront", 143, (39, 20)), **_put("Front", 168, (39, 21))},
+    ("Standard", "East"): {**_LEDGE, **_CANOPY, **_STUMP, **_put("Front", None, *((x, y) for x in (0, 1) for y in range(2, 8))),
                            **{("AlwaysFront", x, y): (OUT, t + x) for y, t in ((6, 19), (7, 44)) for x in range(3)}},
     # El sendero que sube a la cantera junto al talud nace del césped, no de un corte recto.
-    ("Mining", "East"): {**_CANOPY, **_put("Back", 376, (3, 10)), **_put("Back", 175, (3, 11)), **_put("Back", 201, (3, 12)),
+    ("Mining", "East"): {**_CANOPY, ("Back", 3, 16): (OUT2, 768), **_put("Back", 562, (3, 17)), **_put("Back", 376, (3, 10)), **_put("Back", 175, (3, 11)), **_put("Back", 201, (3, 12)),
                          **_put("Front", None, (0, 7), (1, 7))},
     # La boca sur de la cantera pisa la misma tierra oscura que la cantera, no la clara de la granja.
-    ("Mining", "South"): {("Back", x, y): (OUT, 556) for x in range(14, 18) for y in range(5)},
+    ("Mining", "South"): {**{("Back", x, y): (OUT, 556) for x in range(14, 18) for y in range(5)},
+                          **_put("Back", 350, (39, 22)), **_put("Back", 326, (39, 23))},
     # El acantilado del norte acaba en su canto redondeado antes de la valla.
     ("Combat", None): {("Buildings", 33, 4 + i): (OUT, t) for i, t in enumerate((469, 494, 519, 544))}
-                        | _put("Back", 351, (33, 2), (33, 3), (33, 4)) | _put("Back", 175, (34, 5)) | _put("Buildings", 16, (33, 2), (33, 3)),
+                        | _put("Back", 351, (33, 2), (33, 3), (33, 4)) | _put("Back", 175, (34, 5)) | _put("Buildings", 16, (33, 2), (33, 3), (37, 13))
+                        # Arbusto entero junto al talud del este: antes quedaba medio y un hueco que no se podía pisar.
+                        | _bush(35, 12, "Front"),
     # El bancal este muere contra la meseta, sin escalón hueco,
     # y el bosque del sureste se asoma al ribazo con su orla de hojas, no cortado a escuadra.
     ("FourCorners", None): {**{k: v for x, y, leaf in ((27, 27, 1044), (28, 27, 1069), (26, 28, 1044), (27, 28, 1069), (26, 29, 1069), (27, 29, 1070),
@@ -291,20 +329,25 @@ TILES = {
                             **_put("Buildings", 16, (35, 10), (36, 10)), **_put("Front", None, (35, 10), (36, 10)),
                             **{("Back", x, y): (OUT, 351) for x, y in ((35, 11), (36, 11), (36, 12), (36, 13), (36, 14))},
                             **{("Buildings", x, y): (OUT, 16) for x, y in ((35, 11), (36, 11), (36, 12), (36, 13), (36, 14))},
+                            **_bush(35, 10),
                             **{("Buildings", 36, 17 + i): (OUT, t) for i, t in enumerate((493, 518, 543))},
                             **{("Back", 36, 17 + i): (OUT, t) for i, t in enumerate((587, 587, 537))}},
     ("FourCorners", "East"): _SHADE,
     ("FourCorners", "South"): _SHADE,
     ("FourCorners", "North"): {(l, 14, y): None for l in ("Front", "AlwaysFront") for y in range(27, 32)},
-    ("Foraging", "North"): {("Buildings", 30, 5): None, ("Back", 30, 5): (OUT, 380)},
-    ("Foraging", "East"): {("Buildings", 30, 5): None, ("Back", 30, 5): (OUT, 380),
+    ("Foraging", None): _BLIND,
+    ("Foraging", "North"): {**_BEHIND, ("Buildings", 30, 5): None, ("Back", 30, 5): (OUT, 405)},
+    # La hoja que cuelga sobre el acantilado acaba en flecos, la sombra acaba al pie de la roca y el lindero hace una sola muesca.
+    ("Foraging", "South"): {**_put("AlwaysFront", 968, (23, 4)), **_put("Back", 376, (22, 7), (23, 7)), **_put("Back", 377, (24, 7)), **_put("Back", 175, (23, 8), (24, 8)),
+                            **_put("Back", 587, (33, 23), (33, 24), (33, 25), (32, 24)), **_put("Back", 228, (34, 23), (34, 24)), ("Back", 34, 25): (OUT2, 740)},
+    ("Foraging", "East"): {**_BEHIND, **_put("Back", 350, (31, 7)), ("Buildings", 30, 5): None, ("Back", 30, 5): (OUT, 403),
                            ("AlwaysFront", 0, 13): (OUT, 966), ("Back", 0, 13): (OUT, 1120)},
 }
 # Lo que un tipo no quiere heredar aunque encaje.
 CHERRIES = (("Farm_Fishing", 13, 0, 8, 16), ("Farm_Fishing", 0, 14, 8, 9), ("Farm_Fishing", 7, 20, 9, 11))
 MEADOW = (("Farm_Island", 14, 60, 46, 40), ("Farm_Island", 19, 42, 41, 18))
 PLATEAU = (("Farm_Island", 25, 0, 27, 18),)
-AVOID = {("Fishing", None): CHERRIES, ("Fishing", "East"): (("Farm_Fishing", 0, 30, 8, 20),), ("Beach", None): MEADOW, ("Beach", "North"): PLATEAU, ("Beach", "East"): PLATEAU}
+AVOID = {("Fishing", None): CHERRIES + (("Farm_Fishing", 0, 30, 8, 20),), ("Beach", None): MEADOW, ("Beach", "North"): PLATEAU, ("Beach", "East"): PLATEAU}
 # Mapas donde buscar parches para las costuras malas de cada tipo.
 SOURCES = {
     "Standard": ["Farm", "Farm_Mining", "Farm_Combat", "Farm_FourCorners"],

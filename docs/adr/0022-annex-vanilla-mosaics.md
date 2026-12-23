@@ -18,11 +18,11 @@ La revisión visual de los 24 anexos (Issue #39) encontró tres problemas de ra�
 2. **El plano es un dato, no código.** `AnnexMosaics.txt` dice, para cada variante, de qué mapa y desplazamiento sale cada casilla, más los remates a mano. Lo escribe `tools/TileAdvisor`; no se edita directamente. `AnnexMapComposer` solo lo monta.
 3. **Las costuras las decide el corpus vanilla.** `TileAdvisor` aprende qué tiles se tocan en 21 mapas exteriores del juego, coloca las piezas de la receta y busca por cortes mínimos la unión con menos vecindades inéditas. Lo que quede se remata en `recipes.py`.
 4. **Prohibido el muro invisible.** Toda casilla que corta el paso junto a suelo alcanzable tiene un tile en `Buildings` o es agua. `AnnexValidationLogic` lo comprueba (`INVISIBLE_WALL`), igual que las dos casillas de la entrada (`OPENING_WIDTH`), dentro del juego (`AnnexReviewModule`) y al exportar (`exporttmx` falla). `Back.Passable = "F"` solo se añade en agua sin puente y en claros inalcanzables detrás del decorado.
-5. **Lo que no cambia:** tamaño 40×32, entradas, llegadas, áreas de mineral y tocones renovables de `AnnexTemplateCatalog`.
+5. **Lo que no cambia:** tamaño 40×32, entradas, llegadas y tocones renovables de `AnnexTemplateCatalog`. El área de mineral de `Mining` es `(5, 5, 21, 6)`: la fila `y=4` la ocupa el pie del acantilado norte.
 
 ## Consecuencias
 
-* **Menos suelo útil.** El decorado del borde ocupa sitio de verdad. Las casillas alcanzables pasan de 16207 a 13855 en el conjunto; las que más pierden son Rancho, Playa y Salvaje (tabla en [`anexos-ventanas-recorte.md`](../anexos-ventanas-recorte.md)).
+* **Menos suelo útil.** El decorado del borde ocupa sitio de verdad. Las casillas alcanzables pasan de 16207 a 14382 en el conjunto; las que más pierden son Rancho, Playa y Salvaje (tabla en [`anexos-ventanas-recorte.md`](../anexos-ventanas-recorte.md)).
 * **Migración.** `AnnexAssignment.CurrentMapVersion` sube a `5`: los anexos ya comprados migran una vez y lo que quede fuera del suelo va al cofre de resguardo (ADR-0009 §5).
 * **Compatibilidad.** Host y cliente generan el mapa por separado, así que ambos necesitan la misma versión. La próxima release debe subir `MinCompatibleClientVersion` ([ADR-0012](0012-client-version-compatibility-and-branching.md)).
 * **Dependencia de los mapas vanilla.** Un mod que redibuje `Maps/Farm*`, `Maps/Woods`, `Maps/Forest` o `Maps/BusStop` altera los anexos. Recolorear las hojas no afecta.

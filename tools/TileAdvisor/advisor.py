@@ -20,6 +20,7 @@ DIRS = {"E": (1, 0), "W": (-1, 0), "S": (0, 1), "N": (0, -1)}
 OPP = {"E": "W", "W": "E", "S": "N", "N": "S"}
 OBJECT_LAYERS = [l for l in DRAW_ORDER if not l.startswith("Back")]
 MIN_SUPPORT = 3        # veces que hay que ver un tile para fiarse de su vecino habitual
+SEE_THROUGH = 0.12     # por debajo de esta fracción de casilla dibujada, lo que corta el paso no se ve
 MANDATORY = 0.9        # proporción a partir de la cual el vecino se considera parte del mismo objeto
 
 
@@ -81,6 +82,12 @@ class Advisor:
         """Tabla de vecindades que toca: suelo desnudo, suelo con algo encima (la orilla la pone Buildings) o nada."""
         oa, ob = self.overlay(a), self.overlay(b)
         return None if max(oa, ob) > 0.8 else "Back" if max(oa, ob) < 0.05 else "Back*"
+
+    def see_through(self, m, reach):
+        """Casillas junto a suelo alcanzable que cierra un tile de Buildings transparente (el 16) sin nada visible encima."""
+        near = {(x + dx, y + dy) for x, y in reach for dx, dy in DIRS.values()} - set(reach)
+        return {(x, y) for x, y in near if m.blocker(x, y) == "buildings" and self.overlay(self.stack(m, x, y)) < SEE_THROUGH
+                and "Water" not in m.tprops(m.at("Back", x, y))}
 
     def _learn(self, m):
         layers = [l for l in DRAW_ORDER if l in m.layers]
@@ -219,7 +226,8 @@ class Advisor:
                         for l, ta, tb in self.unseen(a, b, d):
                             out.append(("vecindad", x, y, f"{l} {ta} -{d}-> {tb}"))
         if start:
-            for x, y in sorted(invisible_walls(m, m.reachable(start))):
+            reach = m.reachable(start)
+            for x, y in sorted(invisible_walls(m, reach) | self.see_through(m, reach)):
                 out.append(("muro", x, y, "corta el paso sin nada visible"))
         return out
 

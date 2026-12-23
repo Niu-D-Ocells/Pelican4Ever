@@ -124,12 +124,12 @@ namespace Pelican4Ever.Core.World
                 35000,
                 "Farm_Hilltop",
                 "Maps/Farm_Mining",
-                FarmTypeBehavior.None with { MountainOreArea = new TileArea(5, 4, 21, 7), InitialMountainOreDays = 14 },
+                FarmTypeBehavior.None with { MountainOreArea = new TileArea(5, 5, 21, 6), InitialMountainOreDays = 14 },
                 Windows: new Dictionary<AnnexSide, AnnexWindowLayout>
                 {
-                    [AnnexSide.North] = new(new TilePoint(24, 30), MountainOreArea: new TileArea(5, 4, 21, 7)),
-                    [AnnexSide.East] = new(new TilePoint(1, 19), MountainOreArea: new TileArea(5, 4, 21, 7)),
-                    [AnnexSide.South] = new(new TilePoint(15, 1), MountainOreArea: new TileArea(5, 4, 21, 7))
+                    [AnnexSide.North] = new(new TilePoint(24, 30), MountainOreArea: new TileArea(5, 5, 21, 6)),
+                    [AnnexSide.East] = new(new TilePoint(1, 19), MountainOreArea: new TileArea(5, 5, 21, 6)),
+                    [AnnexSide.South] = new(new TilePoint(15, 1), MountainOreArea: new TileArea(5, 5, 21, 6))
                 }
             ),
             ["Combat"] = new AnnexTemplate(
