@@ -34,6 +34,7 @@ simplificado** (`*.zh-CN.md`).
 | Planos de anexos | [ES](anexos-ventanas-recorte.md) | Entradas, casillas alcanzables y borde de los 8 tipos × 3 orientaciones (`North`/`East`/`South`), y cómo cambiarlos (**solo en español**) |
 | Mapas TMX paralelos | [ES](mapas-tmx-paralelos.md) | Exportación a `.tmx` (Tiled) de la Granja Host, `Town`, puentes y anexos que el mod genera en memoria (**solo en español**) |
 | Fichas de los mapas puente | [ES](puentes.md) | Vecinos, warps, portales, vagoneta y aforo de cada `Pelican4Ever_Bridge_1..15` (**solo en español**) |
+| Guía de estilo de los textos | [ES](estilo-textos.md) | Tono, terminología, formato e inventario de los textos que ve el jugador en los tres idiomas (**solo en español**) |
 | Minas, Caverna y Volcán | [ES](minas-progreso-y-validacion.md) | Reglas multijugador del ascensor, cofres personales y reinicio cada 12 h (**solo en español**) |
 | Pruebas de residencias y anexos | [ES](pruebas-residencias.md) | Comandos `p4e_farm_*` y guía de validación en vivo (**solo en español**) |
 | Paridad de desbloqueo de recetas | [ES](backlog/recipe-unlock-parity.md) | Matriz de eventos, correo y fallbacks de recetas en multijugador (**solo en español**) |
