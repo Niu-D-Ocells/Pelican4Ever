@@ -54,7 +54,7 @@ namespace Pelican4Ever.Core.World
     /// <summary>Asignación de un anexo temático adquirido para una residencia privada (TASK-901).</summary>
     public class AnnexAssignment
     {
-        public const int CurrentMapVersion = 4;
+        public const int CurrentMapVersion = 5;
 
         public string AnnexId { get; set; } = string.Empty;
 
@@ -68,7 +68,7 @@ namespace Pelican4Ever.Core.World
 
         public DateTimeOffset AcquiredAtUtc { get; set; } = DateTimeOffset.UtcNow;
 
-        /// <summary>Versión de generación del mapa del anexo (v2 = recorte canónico + saneado de bordes).</summary>
+        /// <summary>Versión de generación del mapa del anexo (v5 = mosaico vanilla de <see cref="AnnexMosaic"/>).</summary>
         public int MapVersion { get; set; } = 1;
     }
 

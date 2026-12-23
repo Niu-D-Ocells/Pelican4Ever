@@ -36,6 +36,12 @@ public static class Program
             return;
         }
 
+        if (args.Length >= 1 && args[0] == "exportvanilla")
+        {
+            Environment.Exit(VanillaExporter.Run(args.Skip(1).ToArray()));
+            return;
+        }
+
         if (args.Length >= 1 && args[0] == "dumpbridge")
         {
             DumpBridge();
@@ -50,8 +56,7 @@ public static class Program
     private static void DumpTiles(string templateId, string side)
     {
         AnnexTemplate template = AnnexTemplateCatalog.GetTemplate(templateId);
-        Map source = LoadTmxMap(template.SourceVanillaMap);
-        Map gen = MapCloneHelper.CreateAnnexMap(source, template, Enum.Parse<AnnexSide>(side, true));
+        Map gen = AnnexMapComposer.Compose(template, Enum.Parse<AnnexSide>(side, true), LoadTmxMap);
 
         Console.WriteLine($"== dump {templateId} {side} ==");
         foreach (Layer layer in gen.Layers)
@@ -185,29 +190,11 @@ public static class Program
         foreach (var kvp in AnnexTemplateCatalog.Templates)
         {
             var template = kvp.Value;
-            Map? source = null;
-            try { source = LoadTmxMap(template.SourceVanillaMap); }
-            catch (Exception ex) { Console.WriteLine($"Source load FAILED {template.SourceVanillaMap}: {ex.Message}"); }
-
-            if (source != null)
-            {
-                try
-                {
-                    var cropImg = RenderMapRegion(source, template.SourceCropX, template.SourceCropY, template.Width, template.Height, null);
-                    string cropFile = $"Vanilla_{template.Id}_crop.png";
-                    SaveImage(cropImg, Path.Combine(AuditRoot, cropFile));
-                    generatedFiles.Add(cropFile);
-                    Console.WriteLine($"Rendered {cropFile}");
-                }
-                catch (Exception ex) { Console.WriteLine($"Crop FAILED {template.Id}: {ex.Message}"); }
-            }
-
             foreach (AnnexSide side in new[] { AnnexSide.North, AnnexSide.South, AnnexSide.East })
             {
                 try
                 {
-                    if (source == null) throw new InvalidOperationException("source map not loaded");
-                    var gen = MapCloneHelper.CreateAnnexMap(source, template, side);
+                    var gen = AnnexMapComposer.Compose(template, side, LoadTmxMap);
 
                     MapCloneHelper.GetEntranceOpeningAndCorridor(side, template.Width, template.Height, out var opening, out var corridor);
 

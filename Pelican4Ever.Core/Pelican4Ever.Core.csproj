@@ -15,6 +15,11 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <!-- Planos de los 24 anexos (ADR-0009), escritos por tools/TileAdvisor. -->
+    <EmbeddedResource Include="World/AnnexMosaics.txt" LogicalName="AnnexMosaics.txt" />
+  </ItemGroup>
+
+  <ItemGroup>
     <InternalsVisibleTo Include="Pelican4Ever.Tests" />
   </ItemGroup>
 

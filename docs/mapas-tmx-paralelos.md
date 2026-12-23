@@ -18,7 +18,7 @@ Esta especificación define una **versión TMX paralela**: una copia exacta, en 
 | Modificación vanilla — Granja Host (Plaza Central) | `Maps/Pelican4Ever_HostFarm` | `Maps/Farm` | `FarmSlotModule.ComposeHostFarmMap` | `Pelican4Ever_HostFarm.tmx` |
 | Modificación vanilla — Pelican Town (gates al este) | `Maps/Town` (edición) | `Maps/Town` | `MapCloneHelper.CarveTownEastGates` | `Town_Pelican4Ever.tmx` |
 | Mapas puente (3 dibujos) | `Maps/Pelican4Ever_Bridge_1..15` | `Maps/BusStop` | `FarmSlotModule.ComposeBridgeMap` | `Pelican4Ever_Bridge_Abierto.tmx` (1, 2, 4–13), `Pelican4Ever_Bridge_OesteSellado.tmx` (3, fin de la cadena oeste) y `Pelican4Ever_Bridge_EsteSellado.tmx` (14 y 15, fin de las cadenas de `Town`) |
-| Anexos 40×32 (8 tipos × 3 lados) | `Maps/Pelican4Ever_Annex_<Tipo>_<Lado>` | `Maps/Farm_*` | `MapCloneHelper.CreateAnnexMap` | `Pelican4Ever_Annex_<Tipo>_<Lado>.tmx` |
+| Anexos 40×32 (8 tipos × 3 lados) | `Maps/Pelican4Ever_Annex_<Tipo>_<Lado>` | `Maps/Farm_*` | `AnnexMapComposer.Compose` | `Pelican4Ever_Annex_<Tipo>_<Lado>.tmx` |
 
 **Fuera de alcance:** las residencias `Pelican4Ever_Farm_XX` (usan los mapas vanilla `Maps/Farm_*` sin modificar), sus cuevas (`Maps/FarmCave`) y los mapas de otros mods (NITV, etc.).
 
@@ -60,8 +60,13 @@ Opciones:
 
 * `--out <dir>`: carpeta de salida (por defecto `maps/tmx`).
 * `--slots <n>`: perfil `FarmSlotCount` (por defecto `64`).
+* `--json <dir>`: vuelca además cada mapa en el JSON que lee `tools/TileAdvisor` (auditoría y render).
 * `--force`: sobrescribe también los TMX retocados a mano.
 * `STARDEW_CONTENT_DIR`: carpeta `Content` del juego si no se usa `GamePath` de `local.props`.
+
+La exportación falla si un anexo tiene muros invisibles, islas, borde abierto o zonas de bonificación inalcanzables ([ADR-0022](adr/0022-annex-vanilla-mosaics.md)).
+
+El subcomando `exportvanilla --out <dir>` vuelca a JSON y PNG los mapas exteriores del juego de los que aprende `TileAdvisor`. Son activos del juego: no se versionan.
 
 Abre cualquier `maps/tmx/*.tmx` en Tiled (≥ 1.10). Los tilesets están en la misma carpeta.
 
@@ -70,7 +75,7 @@ Abre cualquier `maps/tmx/*.tmx` en Tiled (≥ 1.10). Los tilesets están en la m
 * No renombres tilesets ni capas (`Back`, `Buildings`, `Paths`, `Front`, `AlwaysFront`, `Front2`…): el juego los busca por nombre.
 * Las propiedades de casilla se editan en el objeto `TileData` de la capa correspondiente; recuerda que en `Back` **cualquier** `Passable` hace la casilla intransitable ([ADR-0009](adr/0009-annex-vanilla-composition.md) §4).
 * No cambies el tamaño de los mapas: los warps, portales (`doors.json`), pasos de puente y áreas de despeje 3×4 dependen de coordenadas fijas ([ADR-0005](adr/0005-host-plaza-and-bridge-maps.md)).
-* **Un retoque en el TMX no llega al juego por sí solo**: el mod sigue generando el mapa y no lee los TMX. Cuando el retoque es definitivo, se traslada a código como una lista de casillas en el generador y se re-exporta para comprobar que el TMX generado coincide casilla a casilla con el retocado (§6). Precedentes: [`anexo-forestal-north.tmx`](../Pelican4Ever/assets/anexo-forestal-north.tmx) (`ForagingAnnexLayout`) y la Granja Host (`HostFarmRetouches`).
+* **Un retoque en el TMX no llega al juego por sí solo**: el mod sigue generando el mapa y no lee los TMX. Cuando el retoque es definitivo, se traslada a código como una lista de casillas en el generador y se re-exporta para comprobar que el TMX generado coincide casilla a casilla con el retocado (§6). Precedente: la Granja Host (`HostFarmRetouches`). En los anexos el retoque va a `TILES` de `tools/TileAdvisor/recipes.py` ([guía](anexos-ventanas-recorte.md#cómo-cambiar-un-anexo)).
 
 ### 5.1 Limitaciones conocidas del formato TMX
 

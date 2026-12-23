@@ -219,7 +219,7 @@ namespace Pelican4Ever.Tests
         }
 
         [Fact]
-        public void AnnexTemplateCatalog_Task902_HasValid40x32CropsAndRecalculatedBonusZones()
+        public void AnnexTemplateCatalog_Task902_HasValid40x32SizeAndRecalculatedBonusZones()
         {
             foreach (var kvp in AnnexTemplateCatalog.Templates)
             {
@@ -227,9 +227,6 @@ namespace Pelican4Ever.Tests
                 Assert.Equal(40, t.Width);
                 Assert.Equal(32, t.Height);
                 Assert.StartsWith("Maps/", t.SourceVanillaMap);
-                var mapDims = VanillaFarmExitTable.Table[t.Id];
-                Assert.InRange(t.SourceCropX, 0, mapDims.MapWidth - t.Width);
-                Assert.InRange(t.SourceCropY, 0, mapDims.MapHeight - t.Height);
 
                 if (t.Behavior.MountainOreArea is { } area)
                 {
@@ -529,9 +526,6 @@ namespace Pelican4Ever.Tests
                 Assert.False(string.IsNullOrWhiteSpace(t.DisplayName));
                 Assert.False(string.IsNullOrWhiteSpace(t.MapAsset));
                 Assert.StartsWith("Maps/", t.SourceVanillaMap);
-                var mapDims = VanillaFarmExitTable.Table[t.Id];
-                Assert.InRange(t.SourceCropX, 0, mapDims.MapWidth - t.Width);
-                Assert.InRange(t.SourceCropY, 0, mapDims.MapHeight - t.Height);
 
                 // Cada lado cardinal genera una ruta de asset válida
                 Assert.Equal($"{t.MapAsset}_North", t.GetMapAssetForSide(AnnexSide.North));
@@ -542,8 +536,6 @@ namespace Pelican4Ever.Tests
             // Validación específica de la plantilla Fluvial (Fishing)
             var fishing = templates["Fishing"];
             Assert.Equal("Maps/Farm_Fishing", fishing.SourceVanillaMap);
-            Assert.Equal(22, fishing.SourceCropX);
-            Assert.Equal(25, fishing.SourceCropY);
             Assert.True(fishing.Behavior.RiverFishSplashes);
             Assert.Equal("Farm_Riverland", fishing.LocationDataKey);
         }
@@ -587,8 +579,6 @@ namespace Pelican4Ever.Tests
         public void AnnexTemplates_Fishing_ConfiguresAuthenticCentralIslandBridgeEntrances()
         {
             var fishing = AnnexTemplateCatalog.GetTemplate("Fishing");
-            Assert.Equal(22, fishing.SourceCropX);
-            Assert.Equal(25, fishing.SourceCropY);
 
             var northLayout = fishing.GetWindowLayoutForSide(AnnexSide.North);
             Assert.Equal(25, northLayout.EntranceTile.X);
@@ -676,27 +666,19 @@ namespace Pelican4Ever.Tests
             var fourCorners = AnnexTemplateCatalog.GetTemplate("FourCorners");
             Assert.Equal("Maps/Farm_FourCorners", fourCorners.SourceVanillaMap);
             Assert.True(fourCorners.Behavior.FourCornersExtras);
-            Assert.Equal(20, fourCorners.SourceCropX);
-            Assert.Equal(24, fourCorners.SourceCropY);
             Assert.NotNull(fourCorners.Behavior.MountainOreArea);
 
             var northLayout = fourCorners.GetWindowLayoutForSide(AnnexSide.North);
             Assert.Equal(13, northLayout.EntranceTile.X);
             Assert.Equal(30, northLayout.EntranceTile.Y);
-            Assert.Equal(20, northLayout.CropX);
-            Assert.Equal(24, northLayout.CropY);
 
             var eastLayout = fourCorners.GetWindowLayoutForSide(AnnexSide.East);
             Assert.Equal(1, eastLayout.EntranceTile.X);
             Assert.Equal(5, eastLayout.EntranceTile.Y);
-            Assert.Equal(20, eastLayout.CropX);
-            Assert.Equal(24, eastLayout.CropY);
 
             var southLayout = fourCorners.GetWindowLayoutForSide(AnnexSide.South);
             Assert.Equal(13, southLayout.EntranceTile.X);
             Assert.Equal(1, southLayout.EntranceTile.Y);
-            Assert.Equal(20, southLayout.CropX);
-            Assert.Equal(24, southLayout.CropY);
         }
 
         [Fact]
@@ -704,26 +686,18 @@ namespace Pelican4Ever.Tests
         {
             var ranching = AnnexTemplateCatalog.GetTemplate("Ranching");
             Assert.Equal("Maps/Farm_Ranching", ranching.SourceVanillaMap);
-            Assert.Equal(40, ranching.SourceCropX);
-            Assert.Equal(0, ranching.SourceCropY);
 
             var northLayout = ranching.GetWindowLayoutForSide(AnnexSide.North);
             Assert.Equal(23, northLayout.EntranceTile.X);
             Assert.Equal(30, northLayout.EntranceTile.Y);
-            Assert.Equal(40, northLayout.CropX);
-            Assert.Equal(0, northLayout.CropY);
 
             var eastLayout = ranching.GetWindowLayoutForSide(AnnexSide.East);
             Assert.Equal(1, eastLayout.EntranceTile.X);
             Assert.Equal(20, eastLayout.EntranceTile.Y);
-            Assert.Equal(40, eastLayout.CropX);
-            Assert.Equal(0, eastLayout.CropY);
 
             var southLayout = ranching.GetWindowLayoutForSide(AnnexSide.South);
             Assert.Equal(23, southLayout.EntranceTile.X);
             Assert.Equal(1, southLayout.EntranceTile.Y);
-            Assert.Equal(40, southLayout.CropX);
-            Assert.Equal(0, southLayout.CropY);
         }
 
         [Fact]
@@ -731,26 +705,18 @@ namespace Pelican4Ever.Tests
         {
             var beach = AnnexTemplateCatalog.GetTemplate("Beach");
             Assert.Equal("Maps/Farm_Island", beach.SourceVanillaMap);
-            Assert.Equal(29, beach.SourceCropX);
-            Assert.Equal(0, beach.SourceCropY);
 
             var northLayout = beach.GetWindowLayoutForSide(AnnexSide.North);
             Assert.Equal(11, northLayout.EntranceTile.X);
             Assert.Equal(30, northLayout.EntranceTile.Y);
-            Assert.Equal(29, northLayout.CropX);
-            Assert.Equal(0, northLayout.CropY);
 
             var eastLayout = beach.GetWindowLayoutForSide(AnnexSide.East);
             Assert.Equal(1, eastLayout.EntranceTile.X);
             Assert.Equal(20, eastLayout.EntranceTile.Y);
-            Assert.Equal(29, eastLayout.CropX);
-            Assert.Equal(0, eastLayout.CropY);
 
             var southLayout = beach.GetWindowLayoutForSide(AnnexSide.South);
             Assert.Equal(11, southLayout.EntranceTile.X);
             Assert.Equal(1, southLayout.EntranceTile.Y);
-            Assert.Equal(29, southLayout.CropX);
-            Assert.Equal(0, southLayout.CropY);
         }
 
         [Fact]
