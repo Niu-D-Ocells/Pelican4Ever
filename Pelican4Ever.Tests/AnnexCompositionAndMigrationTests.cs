@@ -9,7 +9,7 @@ namespace Pelican4Ever.Tests
     public class AnnexCompositionAndMigrationTests
     {
         [Fact]
-        public void All24AnnexWindowLayouts_UseSingleCanonicalCropAndValidEntrances()
+        public void All24AnnexWindowLayouts_HaveValidEntrances()
         {
             var templates = AnnexTemplateCatalog.Templates.Values;
             Assert.Equal(8, templates.Count());
@@ -20,15 +20,6 @@ namespace Pelican4Ever.Tests
                 {
                     AnnexWindowLayout layout = template.GetWindowLayoutForSide(side);
                     Assert.NotNull(layout);
-
-                    // Recorte canónico 40×32 unificado para cada tipo de granja (ADR-0009 / TASK-910)
-                    Assert.Equal(template.SourceCropX, layout.CropX);
-                    Assert.Equal(template.SourceCropY, layout.CropY);
-
-                    // Coordenadas de ventana dentro de los límites del mapa vanilla
-                    var exitPassage = VanillaFarmExitTable.Table[template.Id];
-                    Assert.InRange(layout.CropX, 0, exitPassage.MapWidth - template.Width);
-                    Assert.InRange(layout.CropY, 0, exitPassage.MapHeight - template.Height);
 
                     // Casilla de llegada interior dentro de 40×32 y alejada de esquinas
                     Assert.InRange(layout.EntranceTile.X, 1, template.Width - 2);
@@ -152,11 +143,11 @@ namespace Pelican4Ever.Tests
         }
 
         [Fact]
-        public void AnnexAssignment_DefaultMapVersionIsOne_AndCurrentVersionIsThree()
+        public void AnnexAssignment_DefaultMapVersionIsOne_AndPurchasesUseTheCurrentOne()
         {
             var assignment = new AnnexAssignment();
             Assert.Equal(1, assignment.MapVersion);
-            Assert.Equal(4, AnnexAssignment.CurrentMapVersion);
+            Assert.Equal(5, AnnexAssignment.CurrentMapVersion);
 
             var door = new DoorAssignment { DoorId = "door_01", FarmSlotId = "Farm_01", OwnerId = 12345 };
             var worldState = new ServerWorldState();

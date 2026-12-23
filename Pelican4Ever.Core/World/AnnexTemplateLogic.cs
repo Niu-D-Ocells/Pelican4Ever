@@ -4,11 +4,9 @@ using System.Collections.Generic;
 namespace Pelican4Ever.Core.World
 {
     /// <summary>
-    /// Configuración de ventana de recorte y punto de entrada para un lado cardinal (TASK-910 / TASK-911).
+    /// Entrada y zonas de bonificación de un anexo para un lado cardinal (TASK-910 / TASK-911). El dibujo está en <see cref="AnnexMosaic"/>.
     /// </summary>
     public sealed record AnnexWindowLayout(
-        int CropX,
-        int CropY,
         TilePoint EntranceTile,
         TileArea? MountainOreArea = null,
         IReadOnlyList<TilePoint>? RenewableStumpTiles = null
@@ -16,7 +14,7 @@ namespace Pelican4Ever.Core.World
 
     /// <summary>
     /// Plantilla de minimapa temático (40×32) para anexos de residencia adquiribles (TASK-901 / TASK-902 / TASK-910).
-    /// Incluye el cuadrante de origen en el mapa vanilla, las bonificaciones recalculadas para 40×32 y la sobrecarga de pesca.
+    /// Incluye el mapa vanilla de base, las bonificaciones recalculadas para 40×32 y la sobrecarga de pesca.
     /// </summary>
     public sealed record AnnexTemplate(
         string Id,
@@ -28,8 +26,6 @@ namespace Pelican4Ever.Core.World
         int BasePriceGold,
         string LocationDataKey,
         string SourceVanillaMap,
-        int SourceCropX,
-        int SourceCropY,
         FarmTypeBehavior Behavior,
         string? FishLocationOverride = null,
         IReadOnlyDictionary<AnnexSide, AnnexWindowLayout>? Windows = null)
@@ -54,7 +50,7 @@ namespace Pelican4Ever.Core.World
                 AnnexSide.South => 1,
                 _ => Height / 2
             };
-            return new AnnexWindowLayout(SourceCropX, SourceCropY, new TilePoint(defEntX, defEntY), Behavior.MountainOreArea);
+            return new AnnexWindowLayout(new TilePoint(defEntX, defEntY), Behavior.MountainOreArea);
         }
     }
 
@@ -76,13 +72,12 @@ namespace Pelican4Ever.Core.World
                 25000,
                 "Farm_Standard",
                 "Maps/Farm",
-                15, 33,
                 FarmTypeBehavior.None,
                 Windows: new Dictionary<AnnexSide, AnnexWindowLayout>
                 {
-                    [AnnexSide.North] = new(15, 33, new TilePoint(25, 30)),
-                    [AnnexSide.East] = new(15, 33, new TilePoint(1, 18)),
-                    [AnnexSide.South] = new(15, 33, new TilePoint(22, 1))
+                    [AnnexSide.North] = new(new TilePoint(25, 30)),
+                    [AnnexSide.East] = new(new TilePoint(1, 18)),
+                    [AnnexSide.South] = new(new TilePoint(22, 1))
                 }
             ),
             ["Fishing"] = new AnnexTemplate(
@@ -94,14 +89,13 @@ namespace Pelican4Ever.Core.World
                 30000,
                 "Farm_Riverland",
                 "Maps/Farm_Fishing",
-                22, 25,
                 FarmTypeBehavior.None with { RiverFishSplashes = true },
                 "Town 0.7",
                 Windows: new Dictionary<AnnexSide, AnnexWindowLayout>
                 {
-                    [AnnexSide.North] = new(22, 25, new TilePoint(25, 30)),
-                    [AnnexSide.East] = new(22, 25, new TilePoint(1, 8)),
-                    [AnnexSide.South] = new(22, 25, new TilePoint(4, 1))
+                    [AnnexSide.North] = new(new TilePoint(25, 30)),
+                    [AnnexSide.East] = new(new TilePoint(1, 8)),
+                    [AnnexSide.South] = new(new TilePoint(4, 1))
                 }
             ),
             ["Foraging"] = new AnnexTemplate(
@@ -113,13 +107,12 @@ namespace Pelican4Ever.Core.World
                 30000,
                 "Farm_Forest",
                 "Maps/Farm_Foraging",
-                0, 14,
                 FarmTypeBehavior.None with { ForestForage = true, ForestStumps = true },
                 Windows: new Dictionary<AnnexSide, AnnexWindowLayout>
                 {
-                    [AnnexSide.North] = new(0, 14, new TilePoint(26, 30), RenewableStumpTiles: new[] { new TilePoint(8, 18), new TilePoint(9, 13), new TilePoint(14, 11), new TilePoint(14, 15) }),
-                    [AnnexSide.East] = new(0, 14, new TilePoint(1, 14), RenewableStumpTiles: new[] { new TilePoint(8, 18), new TilePoint(9, 13), new TilePoint(14, 11), new TilePoint(14, 15) }),
-                    [AnnexSide.South] = new(0, 14, new TilePoint(26, 1), RenewableStumpTiles: new[] { new TilePoint(8, 18), new TilePoint(9, 13), new TilePoint(14, 11), new TilePoint(14, 15) })
+                    [AnnexSide.North] = new(new TilePoint(26, 30), RenewableStumpTiles: new[] { new TilePoint(8, 18), new TilePoint(9, 13), new TilePoint(14, 11), new TilePoint(14, 15) }),
+                    [AnnexSide.East] = new(new TilePoint(1, 14), RenewableStumpTiles: new[] { new TilePoint(8, 18), new TilePoint(9, 13), new TilePoint(14, 11), new TilePoint(14, 15) }),
+                    [AnnexSide.South] = new(new TilePoint(26, 1), RenewableStumpTiles: new[] { new TilePoint(8, 18), new TilePoint(9, 13), new TilePoint(14, 11), new TilePoint(14, 15) })
                 }
             ),
             ["Mining"] = new AnnexTemplate(
@@ -131,13 +124,12 @@ namespace Pelican4Ever.Core.World
                 35000,
                 "Farm_Hilltop",
                 "Maps/Farm_Mining",
-                0, 33,
-                FarmTypeBehavior.None with { MountainOreArea = new TileArea(5, 4, 21, 7), InitialMountainOreDays = 14 },
+                FarmTypeBehavior.None with { MountainOreArea = new TileArea(5, 5, 21, 6), InitialMountainOreDays = 14 },
                 Windows: new Dictionary<AnnexSide, AnnexWindowLayout>
                 {
-                    [AnnexSide.North] = new(0, 33, new TilePoint(24, 30), MountainOreArea: new TileArea(5, 4, 21, 7)),
-                    [AnnexSide.East] = new(0, 33, new TilePoint(1, 19), MountainOreArea: new TileArea(5, 4, 21, 7)),
-                    [AnnexSide.South] = new(0, 33, new TilePoint(15, 1), MountainOreArea: new TileArea(5, 4, 21, 7))
+                    [AnnexSide.North] = new(new TilePoint(24, 30), MountainOreArea: new TileArea(5, 5, 21, 6)),
+                    [AnnexSide.East] = new(new TilePoint(1, 19), MountainOreArea: new TileArea(5, 5, 21, 6)),
+                    [AnnexSide.South] = new(new TilePoint(15, 1), MountainOreArea: new TileArea(5, 5, 21, 6))
                 }
             ),
             ["Combat"] = new AnnexTemplate(
@@ -149,13 +141,12 @@ namespace Pelican4Ever.Core.World
                 35000,
                 "Farm_Wilderness",
                 "Maps/Farm_Combat",
-                24, 10,
                 FarmTypeBehavior.None with { NightMonsters = true },
                 Windows: new Dictionary<AnnexSide, AnnexWindowLayout>
                 {
-                    [AnnexSide.North] = new(24, 10, new TilePoint(16, 30)),
-                    [AnnexSide.East] = new(24, 10, new TilePoint(1, 14)),
-                    [AnnexSide.South] = new(24, 10, new TilePoint(16, 1))
+                    [AnnexSide.North] = new(new TilePoint(16, 30)),
+                    [AnnexSide.East] = new(new TilePoint(1, 14)),
+                    [AnnexSide.South] = new(new TilePoint(16, 1))
                 }
             ),
             ["FourCorners"] = new AnnexTemplate(
@@ -167,13 +158,12 @@ namespace Pelican4Ever.Core.World
                 30000,
                 "Farm_FourCorners",
                 "Maps/Farm_FourCorners",
-                20, 24,
                 FarmTypeBehavior.None with { MountainOreArea = new TileArea(28, 20, 9, 7), InitialMountainOreDays = 10, FourCornersExtras = true },
                 Windows: new Dictionary<AnnexSide, AnnexWindowLayout>
                 {
-                    [AnnexSide.North] = new(20, 24, new TilePoint(13, 30), MountainOreArea: new TileArea(28, 20, 9, 7)),
-                    [AnnexSide.East] = new(20, 24, new TilePoint(1, 5), MountainOreArea: new TileArea(28, 20, 9, 7)),
-                    [AnnexSide.South] = new(20, 24, new TilePoint(13, 1), MountainOreArea: new TileArea(28, 20, 9, 7))
+                    [AnnexSide.North] = new(new TilePoint(13, 30), MountainOreArea: new TileArea(28, 20, 9, 7)),
+                    [AnnexSide.East] = new(new TilePoint(1, 5), MountainOreArea: new TileArea(28, 20, 9, 7)),
+                    [AnnexSide.South] = new(new TilePoint(13, 1), MountainOreArea: new TileArea(28, 20, 9, 7))
                 }
             ),
             ["Ranching"] = new AnnexTemplate(
@@ -185,13 +175,12 @@ namespace Pelican4Ever.Core.World
                 30000,
                 "Farm_MeadowlandsFarm",
                 "Maps/Farm_Ranching",
-                40, 0,
                 FarmTypeBehavior.None,
                 Windows: new Dictionary<AnnexSide, AnnexWindowLayout>
                 {
-                    [AnnexSide.North] = new(40, 0, new TilePoint(23, 30)),
-                    [AnnexSide.East] = new(40, 0, new TilePoint(1, 20)),
-                    [AnnexSide.South] = new(40, 0, new TilePoint(23, 1))
+                    [AnnexSide.North] = new(new TilePoint(23, 30)),
+                    [AnnexSide.East] = new(new TilePoint(1, 20)),
+                    [AnnexSide.South] = new(new TilePoint(23, 1))
                 }
             ),
             ["Beach"] = new AnnexTemplate(
@@ -203,13 +192,12 @@ namespace Pelican4Ever.Core.World
                 30000,
                 "Farm_Beach",
                 "Maps/Farm_Island",
-                29, 0,
                 FarmTypeBehavior.None with { BeachForage = true },
                 Windows: new Dictionary<AnnexSide, AnnexWindowLayout>
                 {
-                    [AnnexSide.North] = new(29, 0, new TilePoint(11, 30)),
-                    [AnnexSide.East] = new(29, 0, new TilePoint(1, 20)),
-                    [AnnexSide.South] = new(29, 0, new TilePoint(11, 1))
+                    [AnnexSide.North] = new(new TilePoint(11, 30)),
+                    [AnnexSide.East] = new(new TilePoint(1, 20)),
+                    [AnnexSide.South] = new(new TilePoint(11, 1))
                 }
             )
         };

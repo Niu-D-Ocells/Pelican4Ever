@@ -1,0 +1,3935 @@
+@ # Generado por tools/TileAdvisor (bake). No editar a mano: ver docs/anexos-ventanas-recorte.md
+@ Standard_North
+s Farm_Combat 0 26
+s Farm 5 0
+s Farm_Mining 5 0
+s Farm_Mining 40 0
+s Farm_FourCorners 5 0
+s Farm -9 0
+s Farm 13 0
+s Farm -13 0
+s Farm_FourCorners -2 0
+s Farm_Combat -23 0
+s Farm_Combat -22 26
+s Farm_Mining 13 17
+s Farm_Combat -22 0
+s Farm 4 24
+s Farm 20 10
+s Farm 0 0
+s Farm_FourCorners 21 -1
+s Farm_FourCorners -2 -2
+s Farm 0 33
+s Farm 40 27
+s Farm_Mining 40 17
+s Farm_Combat 17 0
+s Farm 40 22
+s Farm 40 32
+s Farm 45 12
+s Farm 40 33
+s Farm_Mining -20 38
+s Farm 17 36
+s Farm 40 30
+s Farm_Combat 35 20
+s Farm 15 33
+s Farm_Combat 37 16
+r 0*9 1*23 2*3 3*5
+r 0*9 1*23 2*3 3*5
+r 0*7 4*1 1*24 2*2 5*1 3*5
+r 0*7 6*1 1*19 7*2 5*1 7*1 8*1 2*2 9*1 3*5
+r 0*7 1*17 7*7 8*1 2*2 3*6
+r 0*7 1*17 7*8 2*2 3*6
+r 0*7 1*17 7*8 2*2 3*6
+r 0*7 1*17 7*8 10*1 11*2 3*5
+r 0*7 1*18 7*1 1*1 7*2 8*3 11*3 12*1 3*4
+r 0*7 13*4 1*10 14*4 15*1 14*2 16*1 14*1 8*2 11*3 12*2 3*1 17*1 3*1
+r 18*2 15*5 13*9 1*1 13*3 1*1 14*11 11*2 12*3 19*3
+r 18*2 15*4 13*14 1*1 14*12 8*1 20*2 19*4
+r 18*2 15*3 13*16 14*13 20*2 19*4
+r 18*4 21*1 13*16 14*13 20*2 19*4
+r 18*4 13*17 14*14 22*5
+r 18*4 13*17 14*6 23*2 22*1 14*5 22*5
+r 18*4 13*17 14*4 24*6 14*3 22*6
+r 18*4 13*16 14*4 24*7 14*3 22*6
+r 18*4 13*16 14*4 24*7 25*2 22*7
+r 18*4 13*16 14*4 24*7 26*1 25*1 14*1 27*1 22*5
+r 18*4 13*16 14*4 24*7 26*1 14*3 22*2 28*3
+r 18*4 13*16 14*4 24*7 26*1 14*3 22*2 28*3
+r 18*4 13*16 14*5 24*1 29*1 26*1 24*2 29*1 14*3 28*6
+r 18*5 13*14 14*9 29*3 28*9
+r 18*7 13*12 14*8 29*3 28*10
+r 18*7 13*12 14*8 28*13
+r 18*7 13*7 18*1 14*2 13*1 30*2 14*1 13*1 30*1 14*3 30*3 31*1 28*10
+r 18*13 13*1 18*1 14*2 13*1 30*12 28*10
+r 18*18 30*13 28*9
+r 18*18 30*13 28*9
+r 18*18 30*14 28*8
+r 18*18 30*14 28*8
+t AlwaysFront 39 20 spring_outdoorsTileSheet 143
+t Back 34 0 spring_outdoorsTileSheet 380
+t Back 36 0 spring_outdoorsTileSheet 329
+t Back 33 1 spring_outdoorsTileSheet 404
+t Back 34 1 spring_outdoorsTileSheet 405
+t Back 35 1 spring_outdoorsTileSheet 406
+t Back 36 1 spring_outdoorsTileSheet 351
+t Back 27 2 spring_outdoorsTileSheet 376
+t Back 28 2 spring_outdoorsTileSheet 376
+t Back 30 2 spring_outdoorsTileSheet 403
+t Back 33 2 spring_outdoorsTileSheet 376
+t Back 35 2 spring_outdoorsTileSheet 351
+t Back 36 2 spring_outdoorsTileSheet 329
+t Back 39 2 spring_outdoorsTileSheet 380
+t Back 30 3 spring_outdoorsTileSheet 375
+t Back 31 3 spring_outdoorsTileSheet 377
+t Back 33 3 spring_outdoorsTileSheet 175
+t Back 38 3 spring_outdoorsTileSheet 404
+t Back 39 3 spring_outdoorsTileSheet 407
+t Back 35 4 spring_outdoorsTileSheet 350
+t Back 36 4 spring_outdoorsTileSheet 351
+t Back 17 8 spring_outdoorsTileSheet 565
+t Back 18 8 spring_outdoorsTileSheet 587
+t Back 19 8 spring_outdoorsTileSheet 645
+t Back 31 8 spring_outdoorsTileSheet 565
+t Back 32 8 spring_outdoorsTileSheet 227
+t Back 33 8 spring_outdoorsTileSheet 588
+t Back 34 10 spring_outdoorsTileSheet 587
+t Back 36 10 spring_outdoorsTileSheet 563
+t Back 17 11 spring_outdoorsTileSheet 226
+t Back 35 12 spring_outdoorsTileSheet 587
+t Back 1 13 spring_outdoorsTileSheet 175
+t Back 9 13 spring_outdoorsTileSheet 513
+t Back 30 14 spring_outdoorsTileSheet 513
+t Back 35 16 spring_outdoorsTileSheet 587
+t Back 6 18 spring_outdoorsTileSheet 226
+t Back 24 18 spring_outdoorsTileSheet 181
+t Back 24 19 spring_outdoorsTileSheet 227
+t Back 0 20 spring_outdoorsTileSheet 406
+t Back 26 20 spring_outdoorsTileSheet 1246
+t Back 27 20 spring_outdoorsTileSheet 1249
+t Back 31 20 spring_outdoorsTileSheet 226
+t Back 0 21 spring_outdoorsTileSheet 351
+t Back 26 21 spring_outdoorsTileSheet 1246
+t Back 27 21 spring_outdoorsTileSheet 1229
+t Back 28 21 spring_outdoorsTileSheet 1271
+t Back 26 22 spring_outdoorsTileSheet 587
+t Back 27 22 spring_outdoorsTileSheet 610
+t Back 28 22 spring_outdoorsTileSheet 226
+t Back 29 22 spring_outdoorsTileSheet 226
+t Back 39 25 spring_outdoorsTileSheet 380
+t Back 39 26 spring_outdoorsTileSheet 405
+t Back 12 27 spring_outdoorsTileSheet 564
+t Back 38 27 spring_outdoorsTileSheet 351
+t Back 17 28 spring_outdoorsTileSheet 587
+t Back 36 28 spring_outdoorsTileSheet 351
+t Back 37 28 spring_outdoorsTileSheet 351
+t Back 38 28 spring_outdoorsTileSheet 354
+t Back 39 28 spring_outdoorsTileSheet 355
+t Back 1 30 spring_outdoorsTileSheet 381
+t Back 2 30 spring_outdoorsTileSheet 351
+t Back 1 31 spring_outdoorsTileSheet 382
+t Back 2 31 spring_outdoorsTileSheet 356
+t Buildings 34 0 spring_outdoorsTileSheet 16
+t Buildings 34 1 spring_outdoorsTileSheet 16
+t Front 37 20
+t Front 38 20
+t Front 39 20
+t Front 37 21
+t Front 38 21
+t Front 39 21 spring_outdoorsTileSheet 168
+@ Standard_East
+s Farm_Combat 0 26
+s Farm 5 0
+s Farm_FourCorners 5 0
+s Farm_Mining 5 0
+s Farm_Mining 40 0
+s Farm -9 0
+s Farm_FourCorners -2 0
+s Farm -13 0
+s Farm_Combat 2 26
+s Farm_Combat -22 26
+s Farm 4 17
+s Farm 4 24
+s Farm 20 10
+s Farm_FourCorners -2 -2
+s Farm_Combat -22 0
+s Farm 40 27
+s Farm_FourCorners -3 0
+s Farm_Mining 40 17
+s Farm 40 22
+s Farm 45 12
+s Farm 40 34
+s Farm 40 33
+s Farm 4 3
+s Farm_Mining -20 38
+s Farm 40 3
+s Farm 0 33
+s Farm 39 33
+s Farm 2 33
+s Farm 0 -6
+s Farm 14 33
+r 0*9 1*19 2*3 3*4 4*5
+r 0*9 1*19 2*3 3*4 4*5
+r 0*7 2*1 1*20 2*3 3*3 5*1 4*5
+r 0*8 1*20 2*2 6*1 3*3 5*1 4*5
+r 0*8 1*16 7*8 3*2 4*6
+r 0*8 8*1 1*15 7*8 3*2 4*6
+r 0*8 1*16 7*8 3*2 4*6
+r 0*8 1*16 7*8 9*3 4*5
+r 10*3 0*6 1*15 7*8 9*4 4*4
+r 10*3 0*3 10*1 11*2 0*1 1*11 12*3 7*8 9*5 4*1 13*1 4*1
+r 10*3 0*3 11*10 1*1 11*3 1*1 12*3 7*8 9*3 14*1 9*1 15*3
+r 10*3 11*17 1*1 12*4 7*6 16*1 9*3 17*1 15*4
+r 10*3 11*18 12*5 7*6 9*3 17*1 15*4
+r 10*3 11*18 12*5 7*4 12*5 15*5
+r 10*4 11*17 12*5 7*2 12*2 11*1 12*4 18*5
+r 10*4 11*17 12*4 19*4 18*1 19*1 20*1 12*3 18*5
+r 10*4 11*17 12*4 19*6 12*3 18*6
+r 10*4 11*16 12*4 19*7 12*3 18*6
+r 10*4 11*16 12*4 19*7 21*2 18*7
+r 22*6 11*14 12*4 19*7 23*1 21*2 18*6
+r 22*6 11*14 12*4 19*7 23*1 21*5 18*3
+r 22*6 11*14 12*4 19*7 23*1 21*5 24*3
+r 22*6 11*14 12*5 19*2 23*3 21*10
+r 22*5 11*2 25*3 11*12 12*6 21*12
+r 22*5 25*9 11*8 12*3 26*1 21*14
+r 22*4 25*11 11*3 27*1 11*2 27*2 12*2 27*1 21*14
+r 28*2 25*14 12*1 27*9 21*14
+r 25*15 27*11 21*14
+r 25*13 29*1 27*12 21*14
+r 25*11 27*1 29*3 27*11 21*14
+r 25*11 29*5 27*9 25*1 21*14
+r 25*11 29*5 27*9 25*1 21*14
+t AlwaysFront 0 6 spring_outdoorsTileSheet 19
+t AlwaysFront 1 6 spring_outdoorsTileSheet 20
+t AlwaysFront 2 6 spring_outdoorsTileSheet 21
+t AlwaysFront 0 7 spring_outdoorsTileSheet 44
+t AlwaysFront 1 7 spring_outdoorsTileSheet 45
+t AlwaysFront 2 7 spring_outdoorsTileSheet 46
+t AlwaysFront 0 25 spring_outdoorsTileSheet 18
+t AlwaysFront 1 25 spring_outdoorsTileSheet 19
+t AlwaysFront 2 25 spring_outdoorsTileSheet 20
+t AlwaysFront 3 25 spring_outdoorsTileSheet 21
+t Back 34 0 spring_outdoorsTileSheet 380
+t Back 33 1 spring_outdoorsTileSheet 404
+t Back 34 1 spring_outdoorsTileSheet 405
+t Back 35 1 spring_outdoorsTileSheet 405
+t Back 36 1 spring_outdoorsTileSheet 405
+t Back 30 2 spring_outdoorsTileSheet 376
+t Back 32 2 spring_outdoorsTileSheet 351
+t Back 33 2 spring_outdoorsTileSheet 351
+t Back 34 2 spring_outdoorsTileSheet 351
+t Back 35 2 spring_outdoorsTileSheet 329
+t Back 36 2 spring_outdoorsTileSheet 351
+t Back 37 2 spring_outdoorsTileSheet 329
+t Back 33 3 spring_outdoorsTileSheet 351
+t Back 34 3 spring_outdoorsTileSheet 351
+t Back 36 3 spring_outdoorsTileSheet 403
+t Back 38 3 spring_outdoorsTileSheet 351
+t Back 17 8 spring_outdoorsTileSheet 565
+t Back 18 8 spring_outdoorsTileSheet 227
+t Back 19 8 spring_outdoorsTileSheet 645
+t Back 32 8 spring_outdoorsTileSheet 565
+t Back 33 8 spring_outdoorsTileSheet 227
+t Back 34 8 spring_outdoorsTileSheet 227
+t Back 33 9 spring_outdoorsTileSheet 587
+t Back 34 9 spring_outdoorsTileSheet 227
+t Back 35 9 spring_outdoorsTileSheet 587
+t Back 36 9 spring_outdoorsTileSheet 612
+t Back 35 10 spring_outdoorsTileSheet 587
+t Back 36 10 spring_outdoorsTileSheet 612
+t Back 18 11 spring_outdoorsTileSheet 488
+t Back 35 12 spring_outdoorsTileSheet 587
+t Back 9 14 spring_outdoorsTileSheet 587
+t Back 35 16 spring_outdoorsTileSheet 587
+t Back 24 17 spring_outdoorsTileSheet 227
+t Back 25 17 spring_outdoorsTileSheet2 836
+t Back 26 17 spring_outdoorsTileSheet2 836
+t Back 24 18 spring_outdoorsTileSheet 226
+t Back 25 18 spring_outdoorsTileSheet 1271
+t Back 26 18 spring_outdoorsTileSheet 1271
+t Back 29 18 spring_outdoorsTileSheet 1246
+t Back 30 18 spring_outdoorsTileSheet2 882
+t Back 6 19 spring_outdoorsTileSheet 488
+t Back 26 20 spring_outdoorsTileSheet 1246
+t Back 31 20 spring_outdoorsTileSheet 226
+t Back 26 21 spring_outdoorsTileSheet 1246
+t Back 37 21 spring_outdoorsTileSheet 594
+t Back 26 22 spring_outdoorsTileSheet 587
+t Back 27 22 spring_outdoorsTileSheet 176
+t Back 29 22 spring_outdoorsTileSheet 226
+t Back 39 22 spring_outdoorsTileSheet 403
+t Back 39 23 spring_outdoorsTileSheet 328
+t Back 38 24 spring_outdoorsTileSheet 351
+t Back 36 25 spring_outdoorsTileSheet 351
+t Back 38 25 spring_outdoorsTileSheet 403
+t Back 39 25 spring_outdoorsTileSheet 304
+t Back 12 27 spring_outdoorsTileSheet 153
+t Back 19 27 spring_outdoorsTileSheet 587
+t Back 13 28 spring_outdoorsTileSheet 587
+t Back 15 28 spring_outdoorsTileSheet 587
+t Back 25 28 spring_outdoorsTileSheet 587
+t Back 29 29 spring_outdoorsTileSheet 351
+t Back 3 30 spring_outdoorsTileSheet 351
+t Buildings 34 0 spring_outdoorsTileSheet 16
+t Buildings 34 1 spring_outdoorsTileSheet 16
+t Buildings 38 23 spring_outdoorsTileSheet 16
+t Front 0 2
+t Front 1 2
+t Front 0 3
+t Front 1 3
+t Front 0 4
+t Front 1 4
+t Front 0 5
+t Front 1 5
+t Front 0 6
+t Front 1 6
+t Front 0 7
+t Front 1 7
+t Front 38 22
+@ Standard_South
+s Farm_Combat 0 26
+s Farm 5 0
+s Farm_FourCorners 18 0
+s Farm 18 0
+s Farm_Mining 0 0
+s Farm_Mining 40 0
+s Farm_FourCorners 5 0
+s Farm_FourCorners 0 0
+s Farm 13 0
+s Farm 0 0
+s Farm_FourCorners 48 35
+s Farm_FourCorners 27 35
+s Farm_Mining 13 17
+s Farm_Combat -21 26
+s Farm_Combat -22 0
+s Farm 4 24
+s Farm_FourCorners -2 -2
+s Farm 0 33
+s Farm 20 10
+s Farm 40 27
+s Farm_Mining -8 -1
+s Farm_Mining 40 17
+s Farm -16 0
+s Farm 40 22
+s Farm 40 32
+s Farm 45 12
+s Farm 40 33
+s Farm_Mining -20 38
+s Farm 40 3
+s Farm 7 33
+s Farm 39 33
+s Farm 2 33
+s Farm 14 33
+r 0*9 1*6 2*3 3*7 4*8 5*7
+r 0*9 1*6 2*3 3*7 4*8 5*7
+r 0*7 6*1 1*7 2*3 3*7 4*1 7*1 4*5 5*8
+r 0*7 8*1 1*7 2*3 3*9 7*5 5*8
+r 0*7 1*10 2*1 9*1 3*9 7*4 5*8
+r 0*7 1*11 10*1 3*9 11*1 7*3 12*2 5*6
+r 0*7 1*11 9*1 3*8 9*1 7*4 12*3 5*5
+r 0*7 1*11 9*1 3*8 9*1 7*4 12*3 5*5
+r 0*7 1*12 3*8 1*1 13*1 7*3 12*3 14*1 5*4
+r 0*7 15*4 1*8 3*9 13*1 7*3 12*3 14*2 5*1 16*1 5*1
+r 17*2 9*5 15*9 1*3 3*7 18*6 12*2 14*3 19*3
+r 17*2 9*4 15*14 3*4 18*9 20*1 14*1 21*1 19*4
+r 17*2 9*3 15*15 3*4 18*10 22*2 19*4
+r 17*2 9*3 15*15 18*14 22*2 19*4
+r 17*3 15*18 18*14 23*5
+r 17*3 15*18 18*6 24*2 23*1 18*5 23*5
+r 17*3 15*18 18*4 25*6 18*3 23*6
+r 17*4 15*16 18*4 25*7 18*3 23*6
+r 17*4 15*16 18*4 25*7 26*2 23*7
+r 17*4 15*16 18*4 25*7 27*1 26*2 23*6
+r 17*4 15*16 18*4 25*7 27*1 26*5 23*3
+r 17*4 15*16 18*4 25*7 27*1 26*5 28*3
+r 17*4 15*16 18*5 25*2 27*3 26*10
+r 17*5 15*17 18*6 26*12
+r 17*6 15*6 29*1 15*9 18*3 30*1 26*14
+r 17*6 15*6 31*4 1*1 15*1 31*1 15*2 31*2 18*2 31*1 26*14
+r 17*7 15*2 17*2 31*15 26*14
+r 17*11 31*15 26*14
+r 17*11 31*2 32*1 31*12 26*14
+r 17*11 31*2 32*2 31*11 26*14
+r 17*11 32*5 31*9 17*1 26*14
+r 17*11 32*5 31*9 17*1 26*14
+t Back 23 2 spring_outdoorsTileSheet 645
+t Back 36 2 spring_outdoorsTileSheet 407
+t Back 37 2 spring_outdoorsTileSheet 381
+t Back 23 3 spring_outdoorsTileSheet 227
+t Back 36 3 spring_outdoorsTileSheet 404
+t Back 37 3 spring_outdoorsTileSheet 406
+t Back 38 3 spring_outdoorsTileSheet 351
+t Back 21 4 spring_outdoorsTileSheet 587
+t Back 22 4 spring_outdoorsTileSheet 587
+t Back 23 4 spring_outdoorsTileSheet 181
+t Back 24 4 spring_outdoorsTileSheet 587
+t Back 35 4 spring_outdoorsTileSheet 375
+t Back 36 4 spring_outdoorsTileSheet 376
+t Back 21 5 spring_outdoorsTileSheet 587
+t Back 23 5 spring_outdoorsTileSheet 227
+t Back 24 5 spring_outdoorsTileSheet 226
+t Back 22 6 spring_outdoorsTileSheet 227
+t Back 23 6 spring_outdoorsTileSheet 615
+t Back 17 8 spring_outdoorsTileSheet 565
+t Back 18 8 spring_outdoorsTileSheet 227
+t Back 19 8 spring_outdoorsTileSheet 613
+t Back 32 9 spring_outdoorsTileSheet 226
+t Back 35 9 spring_outdoorsTileSheet 562
+t Back 36 9 spring_outdoorsTileSheet 563
+t Back 34 10 spring_outdoorsTileSheet 226
+t Back 35 10 spring_outdoorsTileSheet 587
+t Back 36 10 spring_outdoorsTileSheet 612
+t Back 18 11 spring_outdoorsTileSheet 488
+t Back 1 13 spring_outdoorsTileSheet 175
+t Back 9 13 spring_outdoorsTileSheet 488
+t Back 30 14 spring_outdoorsTileSheet 513
+t Back 35 16 spring_outdoorsTileSheet 587
+t Back 6 18 spring_outdoorsTileSheet 226
+t Back 24 18 spring_outdoorsTileSheet 181
+t Back 29 18 spring_outdoorsTileSheet 1246
+t Back 30 18 spring_outdoorsTileSheet2 882
+t Back 1 19 spring_outdoorsTileSheet 351
+t Back 24 19 spring_outdoorsTileSheet 227
+t Back 0 20 spring_outdoorsTileSheet 256
+t Back 1 20 spring_outdoorsTileSheet 256
+t Back 26 20 spring_outdoorsTileSheet 1246
+t Back 31 20 spring_outdoorsTileSheet 226
+t Back 0 21 spring_outdoorsTileSheet 401
+t Back 1 21 spring_outdoorsTileSheet 175
+t Back 37 21 spring_outdoorsTileSheet 594
+t Back 0 22 spring_outdoorsTileSheet 326
+t Back 26 22 spring_outdoorsTileSheet 226
+t Back 27 22 spring_outdoorsTileSheet 176
+t Back 29 22 spring_outdoorsTileSheet 226
+t Back 39 22 spring_outdoorsTileSheet 403
+t Back 39 23 spring_outdoorsTileSheet 328
+t Back 38 24 spring_outdoorsTileSheet 351
+t Back 36 25 spring_outdoorsTileSheet 351
+t Back 38 25 spring_outdoorsTileSheet 403
+t Back 39 25 spring_outdoorsTileSheet 351
+t Back 19 27 spring_outdoorsTileSheet 587
+t Back 13 28 spring_outdoorsTileSheet 587
+t Back 15 28 spring_outdoorsTileSheet 587
+t Back 25 28 spring_outdoorsTileSheet 587
+t Back 1 30 spring_outdoorsTileSheet 381
+t Back 2 30 spring_outdoorsTileSheet 351
+t Back 3 30 spring_outdoorsTileSheet 378
+t Back 4 30 spring_outdoorsTileSheet 328
+t Back 29 30 spring_outdoorsTileSheet 351
+t Back 1 31 spring_outdoorsTileSheet 381
+t Back 2 31 spring_outdoorsTileSheet 351
+t Buildings 38 23 spring_outdoorsTileSheet 16
+t Front 38 22
+@ Fishing_North
+s Farm_Fishing 17 24
+s Farm_Fishing 16 25
+s Farm_Fishing 37 32
+s Farm_Fishing 48 35
+s Farm_Fishing 48 33
+s Farm_Fishing 21 32
+s Farm_Fishing 11 1
+s Farm_Fishing 21 31
+s Farm_Fishing 19 33
+s Farm_Fishing 46 30
+s Farm_Fishing 21 33
+s Farm_Fishing 22 33
+s Farm_Fishing 22 25
+s Farm_Fishing 10 38
+s Farm_Fishing 31 53
+s Farm_Fishing 48 34
+s Farm_Fishing 47 32
+s Farm_Fishing 30 27
+s Farm_Fishing 47 31
+s Farm_Fishing 49 30
+s Farm_Fishing 48 31
+s Farm_Fishing 8 9
+s Farm_Fishing 7 4
+s Farm_Fishing 37 33
+s Farm_Fishing 60 34
+s Farm_Fishing 8 8
+s Farm_Fishing -6 19
+s Farm_Fishing 43 40
+s Farm_Fishing 22 24
+s Farm_Fishing -6 18
+s Farm_Fishing 37 43
+s Farm_Fishing 22 26
+s Farm_Fishing 18 2
+s Farm_Fishing 54 6
+s Farm_Fishing 23 25
+s Farm_Fishing 36 -2
+s Farm_Fishing 35 -2
+s Farm_Fishing 19 -1
+s Farm_Fishing 14 4
+s Farm_Fishing -1 -7
+s Farm_Fishing 22 22
+s Farm_Fishing 7 21
+s Farm_Fishing 38 31
+s Farm_Fishing 49 0
+s Farm_Fishing -10 18
+s Farm_Fishing 51 2
+r 0*3 1*4 2*2 3*1 4*2 5*1 2*1 6*4 7*2 8*4 9*6 10*2 11*7 2*1
+r 0*2 1*4 12*3 13*1 4*2 5*2 6*4 7*1 8*6 14*1 11*2 9*2 10*1 11*9
+r 0*1 1*3 12*5 4*3 2*1 8*1 5*1 6*1 8*9 11*14 6*1
+r 1*4 12*6 4*1 15*1 9*1 8*12 11*13 2*2
+r 1*3 12*7 16*3 8*12 11*13 2*2
+r 1*3 12*8 17*1 16*1 8*12 11*12 7*1 2*2
+r 1*3 12*8 18*1 19*1 8*12 11*12 2*3
+r 1*3 12*8 18*1 20*1 21*1 22*1 8*10 11*10 23*2 2*3
+r 1*3 12*8 20*2 21*1 22*1 8*9 7*2 11*9 23*2 2*3
+r 24*1 1*2 12*8 20*2 25*1 22*1 8*5 7*8 11*7 23*3 2*2
+r 1*3 12*8 25*5 8*3 7*9 11*7 23*3 2*2
+r 1*3 12*9 25*4 8*2 7*9 11*8 23*3 2*2
+r 1*3 12*9 25*4 8*2 7*9 12*1 11*7 23*3 2*2
+r 1*3 12*14 7*10 12*2 11*7 26*1 23*1 2*2
+r 27*1 12*16 7*10 12*3 11*6 26*1 2*3
+r 27*1 28*1 12*15 7*5 9*1 7*4 12*6 11*1 29*1 26*3 2*2
+r 30*2 12*16 7*1 12*5 7*2 12*9 26*3 2*2
+r 30*4 12*14 0*1 12*16 26*3 2*2
+r 30*4 12*33 2*3
+r 31*1 32*3 12*33 2*3
+r 31*1 32*3 12*33 2*3
+r 33*1 32*2 12*34 2*3
+r 12*37 2*3
+r 12*37 2*3
+r 12*19 34*2 35*1 12*15 2*3
+r 12*19 34*2 36*1 12*7 37*2 12*6 38*1 2*2
+r 12*18 34*3 36*2 39*2 12*3 37*3 12*5 38*2 2*2
+r 17*1 12*17 34*3 36*2 39*2 40*1 41*1 40*1 37*3 12*4 42*2 38*1 2*2
+r 17*5 43*2 12*11 34*3 36*2 40*6 37*2 42*9
+r 17*5 43*3 12*10 34*3 36*2 40*6 44*1 42*10
+r 17*8 12*11 34*3 36*1 40*6 44*1 42*10
+r 17*8 45*1 12*10 34*3 40*8 42*10
+t Back 3 2 spring_outdoorsTileSheet 1271
+t Back 4 2 spring_outdoorsTileSheet 1271
+t Back 6 2 spring_outdoorsTileSheet 1229
+t Back 20 2 spring_outdoorsTileSheet 1229
+t Back 21 2 spring_outdoorsTileSheet 1271
+t Back 27 2 spring_outdoorsTileSheet 1229
+t Back 28 2 spring_outdoorsTileSheet 1229
+t Back 2 3 spring_outdoorsTileSheet 1271
+t Back 3 3 spring_outdoorsTileSheet 226
+t Back 4 3 spring_outdoorsTileSheet 226
+t Back 5 3 spring_outdoorsTileSheet 587
+t Back 6 3 spring_outdoorsTileSheet 610
+t Back 7 3 spring_outdoorsTileSheet 1271
+t Back 15 3 spring_outdoorsTileSheet 1274
+t Back 19 3 spring_outdoorsTileSheet 587
+t Back 20 3 spring_outdoorsTileSheet 610
+t Back 21 3 spring_outdoorsTileSheet 226
+t Back 24 3 spring_outdoorsTileSheet 587
+t Back 25 3 spring_outdoorsTileSheet 587
+t Back 26 3 spring_outdoorsTileSheet 587
+t Back 27 3 spring_outdoorsTileSheet 610
+t Back 28 3 spring_outdoorsTileSheet 610
+t Back 29 3 spring_outdoorsTileSheet 587
+t Back 30 3 spring_outdoorsTileSheet 587
+t Back 1 4 spring_outdoorsTileSheet 1271
+t Back 2 4 spring_outdoorsTileSheet 226
+t Back 7 4 spring_outdoorsTileSheet 226
+t Back 15 4 spring_outdoorsTileSheet 1271
+t Back 16 4 spring_outdoorsTileSheet 226
+t Back 17 4 spring_outdoorsTileSheet 587
+t Back 32 4 spring_outdoorsTileSheet 181
+t Back 0 5 spring_outdoorsTileSheet 1271
+t Back 1 5 spring_outdoorsTileSheet 226
+t Back 7 5 spring_outdoorsTileSheet 587
+t Back 8 5 spring_outdoorsTileSheet 181
+t Back 14 5 spring_outdoorsTileSheet 1271
+t Back 15 5 spring_outdoorsTileSheet 226
+t Back 23 5 spring_outdoorsTileSheet 587
+t Back 33 5 spring_outdoorsTileSheet 587
+t Back 7 6 spring_outdoorsTileSheet 587
+t Back 8 6 spring_outdoorsTileSheet 181
+t Back 13 6 spring_outdoorsTileSheet 1271
+t Back 14 6 spring_outdoorsTileSheet 226
+t Back 33 6 spring_outdoorsTileSheet 181
+t Back 12 7 spring_outdoorsTileSheet 1271
+t Back 13 7 spring_outdoorsTileSheet 226
+t Back 34 7 spring_outdoorsTileSheet 587
+t Back 35 8 spring_outdoorsTileSheet 181
+t Back 36 9 spring_outdoorsTileSheet 587
+t Back 39 9 spring_outdoorsTileSheet 1274
+t Back 34 10 spring_outdoorsTileSheet 587
+t Back 36 10 spring_outdoorsTileSheet 181
+t Back 12 11 spring_outdoorsTileSheet 1271
+t Back 13 11 spring_outdoorsTileSheet 226
+t Back 11 13 spring_outdoorsTileSheet 1271
+t Back 12 13 spring_outdoorsTileSheet 226
+t Back 10 14 spring_outdoorsTileSheet 1271
+t Back 11 14 spring_outdoorsTileSheet 226
+t Back 9 15 spring_outdoorsTileSheet 1271
+t Back 10 15 spring_outdoorsTileSheet 226
+t Back 3 16 spring_outdoorsTileSheet 1271
+t Back 4 16 spring_outdoorsTileSheet 226
+t Back 9 16 spring_outdoorsTileSheet 226
+t Back 2 17 spring_outdoorsTileSheet 1271
+t Back 3 17 spring_outdoorsTileSheet 226
+t Back 34 17 spring_outdoorsTileSheet 513
+t Back 34 18 spring_outdoorsTileSheet 181
+t Back 35 21 spring_outdoorsTileSheet 587
+t Back 38 24 spring_outdoorsTileSheet 1255
+t Back 8 25 spring_outdoorsTileSheet 587
+t Back 22 25 spring_outdoorsTileSheet 587
+t Back 36 26 spring_outdoorsTileSheet 1228
+t Back 18 27 spring_outdoorsTileSheet 1274
+t Back 35 27 spring_outdoorsTileSheet 1279
+t Back 36 27 spring_outdoorsTileSheet 1280
+@ Fishing_East
+s Farm_Fishing 17 24
+s Farm_Fishing 37 32
+s Farm_Fishing 46 30
+s Farm_Fishing 48 35
+s Farm_Fishing 48 33
+s Farm_Fishing 21 32
+s Farm_Fishing 11 1
+s Farm_Fishing 21 31
+s Farm_Fishing 19 33
+s Farm_Fishing 21 33
+s Farm_Fishing 22 33
+s Farm_Fishing 30 27
+s Farm_Fishing 16 25
+s Farm_Fishing 22 25
+s Farm_Fishing 10 38
+s Farm_Fishing 31 53
+s Farm_Fishing 48 34
+s Farm_Fishing 60 33
+s Farm_Fishing 47 32
+s Farm_Fishing 47 31
+s Farm_Fishing 49 30
+s Farm_Fishing 8 37
+s Farm_Fishing 48 31
+s Farm_Fishing 8 9
+s Farm_Fishing 7 4
+s Farm_Fishing 37 33
+s Farm_Fishing 8 8
+s Farm_Fishing 17 25
+s Farm_Fishing 43 40
+s Farm_Fishing -6 19
+s Farm_Fishing 22 24
+s Farm_Fishing -6 18
+s Farm_Fishing 37 43
+s Farm_Fishing 22 26
+s Farm_Fishing 18 2
+s Farm_Fishing 54 6
+s Farm_Fishing 14 4
+s Farm_Fishing 38 31
+s Farm_Fishing 49 0
+s Farm_Fishing 51 2
+r 0*3 1*1 2*1 1*4 3*1 4*2 5*1 1*1 6*4 7*2 8*4 2*6 9*2 10*7 1*1
+r 0*2 11*1 12*3 13*3 14*1 4*2 5*2 6*4 7*1 8*6 15*1 10*2 2*2 9*1 10*9
+r 0*1 12*3 13*5 4*3 1*1 8*1 5*1 6*1 8*9 10*14 6*1
+r 0*1 12*3 13*6 4*1 16*1 2*1 8*12 10*13 1*2
+r 17*2 12*1 13*7 18*3 8*12 10*13 1*2
+r 17*2 12*1 13*8 11*1 18*1 8*12 10*12 7*1 1*2
+r 17*2 0*1 13*8 19*1 20*1 8*12 10*11 1*4
+r 17*2 21*2 13*7 19*1 22*1 23*1 24*1 8*10 10*10 25*1 1*4
+r 21*4 13*7 22*2 23*1 24*1 8*9 7*2 10*9 25*2 1*3
+r 21*4 13*7 22*2 26*1 24*1 8*5 7*8 10*7 25*3 1*2
+r 27*1 21*3 13*7 26*5 8*3 7*9 10*7 25*3 1*2
+r 27*2 13*10 26*4 8*2 7*9 10*8 25*3 1*2
+r 27*2 13*10 26*4 8*2 7*9 13*1 10*7 25*3 1*2
+r 28*1 27*1 13*15 7*11 13*1 10*7 29*1 25*1 1*2
+r 28*1 13*16 7*10 13*3 10*6 29*1 1*3
+r 30*2 13*15 7*5 2*1 7*4 13*6 10*1 31*1 29*3 1*2
+r 32*2 13*16 7*1 13*4 7*3 13*9 29*3 1*2
+r 32*4 13*31 29*3 1*2
+r 32*4 13*33 1*3
+r 33*1 34*3 13*33 1*3
+r 33*1 34*3 13*33 1*3
+r 35*1 34*2 13*34 1*3
+r 13*37 1*3
+r 13*37 1*3
+r 13*37 1*3
+r 13*37 36*1 1*2
+r 13*36 36*2 1*2
+r 11*2 13*23 6*2 13*8 37*2 36*1 1*2
+r 11*5 38*2 13*18 6*2 13*3 37*10
+r 11*5 38*3 13*16 6*3 13*1 1*1 13*1 37*10
+r 11*8 13*14 6*6 37*1 1*1 37*10
+r 11*8 39*1 13*13 6*6 37*12
+t Back 20 1 spring_outdoorsTileSheet 1271
+t Back 27 1 spring_outdoorsTileSheet 1271
+t Back 3 2 spring_outdoorsTileSheet 1271
+t Back 5 2 spring_outdoorsTileSheet 1271
+t Back 6 2 spring_outdoorsTileSheet 1229
+t Back 18 2 spring_outdoorsTileSheet 1271
+t Back 20 2 spring_outdoorsTileSheet 1248
+t Back 27 2 spring_outdoorsTileSheet 1248
+t Back 28 2 spring_outdoorsTileSheet 1229
+t Back 29 2 spring_outdoorsTileSheet 1271
+t Back 2 3 spring_outdoorsTileSheet 1271
+t Back 3 3 spring_outdoorsTileSheet 226
+t Back 4 3 spring_outdoorsTileSheet 587
+t Back 5 3 spring_outdoorsTileSheet 226
+t Back 6 3 spring_outdoorsTileSheet 610
+t Back 15 3 spring_outdoorsTileSheet 1274
+t Back 17 3 spring_outdoorsTileSheet 1271
+t Back 18 3 spring_outdoorsTileSheet 226
+t Back 19 3 spring_outdoorsTileSheet 587
+t Back 20 3 spring_outdoorsTileSheet 176
+t Back 24 3 spring_outdoorsTileSheet 587
+t Back 25 3 spring_outdoorsTileSheet 587
+t Back 26 3 spring_outdoorsTileSheet 587
+t Back 27 3 spring_outdoorsTileSheet 176
+t Back 28 3 spring_outdoorsTileSheet 610
+t Back 29 3 spring_outdoorsTileSheet 226
+t Back 30 3 spring_outdoorsTileSheet 587
+t Back 1 4 spring_outdoorsTileSheet 1271
+t Back 2 4 spring_outdoorsTileSheet 226
+t Back 8 4 spring_outdoorsTileSheet 1271
+t Back 15 4 spring_outdoorsTileSheet 1271
+t Back 16 4 spring_outdoorsTileSheet 226
+t Back 17 4 spring_outdoorsTileSheet 226
+t Back 32 4 spring_outdoorsTileSheet 181
+t Back 0 5 spring_outdoorsTileSheet 1271
+t Back 1 5 spring_outdoorsTileSheet 226
+t Back 8 5 spring_outdoorsTileSheet 226
+t Back 14 5 spring_outdoorsTileSheet 1271
+t Back 15 5 spring_outdoorsTileSheet 226
+t Back 22 5 spring_outdoorsTileSheet 513
+t Back 33 5 spring_outdoorsTileSheet 587
+t Back 7 6 spring_outdoorsTileSheet 587
+t Back 8 6 spring_outdoorsTileSheet 181
+t Back 13 6 spring_outdoorsTileSheet 1271
+t Back 14 6 spring_outdoorsTileSheet 226
+t Back 33 6 spring_outdoorsTileSheet 181
+t Back 12 7 spring_outdoorsTileSheet 1271
+t Back 13 7 spring_outdoorsTileSheet 226
+t Back 34 7 spring_outdoorsTileSheet 587
+t Back 35 8 spring_outdoorsTileSheet 181
+t Back 34 9 spring_outdoorsTileSheet 513
+t Back 36 9 spring_outdoorsTileSheet 587
+t Back 36 10 spring_outdoorsTileSheet 181
+t Back 39 10 spring_outdoorsTileSheet 1274
+t Back 12 11 spring_outdoorsTileSheet 1271
+t Back 13 11 spring_outdoorsTileSheet 226
+t Back 11 13 spring_outdoorsTileSheet 1271
+t Back 12 13 spring_outdoorsTileSheet 226
+t Back 10 14 spring_outdoorsTileSheet 1271
+t Back 11 14 spring_outdoorsTileSheet 226
+t Back 9 15 spring_outdoorsTileSheet 1271
+t Back 10 15 spring_outdoorsTileSheet 226
+t Back 3 16 spring_outdoorsTileSheet 1271
+t Back 4 16 spring_outdoorsTileSheet 226
+t Back 9 16 spring_outdoorsTileSheet 226
+t Back 2 17 spring_outdoorsTileSheet 1271
+t Back 3 17 spring_outdoorsTileSheet 226
+t Back 34 18 spring_outdoorsTileSheet 587
+t Back 35 21 spring_outdoorsTileSheet 587
+t Back 38 23 spring_outdoorsTileSheet 1228
+t Back 39 23 spring_outdoorsTileSheet 1255
+t Back 8 25 spring_outdoorsTileSheet 587
+t Back 6 26 spring_outdoorsTileSheet 1246
+t Back 7 26 spring_outdoorsTileSheet2 834
+t Back 36 26 spring_outdoorsTileSheet 1228
+t Back 19 27 spring_outdoorsTileSheet 1274
+t Back 23 30 spring_outdoorsTileSheet 1229
+t Back 22 31 spring_outdoorsTileSheet 1274
+t Back 23 31 spring_outdoorsTileSheet 1279
+@ Fishing_South
+s Farm_Fishing 60 32
+s Farm_Fishing 22 25
+s Farm_Fishing 36 0
+s Farm_Fishing 48 34
+s Farm_Fishing 37 32
+s Farm_Fishing 11 1
+s Farm_Fishing 21 31
+s Farm_Fishing 19 33
+s Farm_Fishing 46 30
+s Farm_Fishing 21 33
+s Farm_Fishing 22 33
+s Farm_Fishing 16 24
+s Farm_Fishing 65 37
+s Farm_Fishing 47 33
+s Farm_Fishing 21 32
+s Farm_Fishing 31 53
+s Farm_Fishing 60 31
+s Farm_Fishing 36 1
+s Farm_Fishing 45 33
+s Farm_Fishing 49 30
+s Farm_Fishing 47 30
+s Farm_Fishing 48 31
+s Farm_Fishing 20 22
+s Farm_Fishing 47 31
+s Farm_Fishing 8 9
+s Farm_Fishing 7 4
+s Farm_Fishing 37 33
+s Farm_Fishing 20 11
+s Farm_Fishing 16 25
+s Farm_Fishing 8 8
+s Farm_Fishing 8 7
+s Farm_Fishing -6 19
+s Farm_Fishing 43 40
+s Farm_Fishing 22 24
+s Farm_Fishing -6 18
+s Farm_Fishing 37 43
+s Farm_Fishing 22 26
+s Farm_Fishing 18 2
+s Farm_Fishing 54 6
+s Farm_Fishing 14 4
+s Farm_Fishing 30 27
+s Farm_Fishing 38 31
+s Farm_Fishing 49 0
+s Farm_Fishing 51 2
+r 0*1 1*1 2*6 3*4 4*2 5*4 6*2 7*4 8*6 9*2 10*7 4*1
+r 0*1 11*1 2*6 12*1 3*2 13*1 14*2 5*4 6*1 7*6 15*1 10*2 8*2 9*1 10*9
+r 16*2 2*7 17*1 3*2 18*1 7*1 14*1 5*1 7*9 10*14 5*1
+r 16*2 2*7 19*3 18*1 7*12 10*13 4*2
+r 16*1 20*1 2*7 19*3 7*13 10*13 4*2
+r 11*1 20*2 2*6 19*3 21*1 7*12 10*12 6*1 4*2
+r 11*2 20*1 22*1 2*1 1*4 16*1 19*3 7*12 10*12 4*3
+r 11*3 1*8 23*1 21*1 24*1 25*1 7*10 10*10 26*2 4*3
+r 11*3 1*8 21*2 24*1 25*1 7*9 6*2 10*9 26*2 4*3
+r 11*2 27*1 1*8 21*2 24*1 25*1 7*5 6*8 10*7 26*3 4*2
+r 28*3 1*8 29*5 7*3 6*9 10*7 26*3 4*2
+r 28*3 1*9 29*5 7*1 6*9 10*8 26*3 4*2
+r 28*3 1*9 29*4 30*1 7*1 6*9 1*1 10*7 26*3 4*2
+r 28*3 1*14 6*11 1*1 10*7 31*1 26*1 4*2
+r 32*1 1*16 6*10 1*3 10*6 31*1 4*3
+r 32*1 33*1 1*15 6*5 8*1 6*4 1*6 10*1 34*1 31*3 4*2
+r 35*2 1*16 6*1 1*4 6*3 1*9 31*3 4*2
+r 35*4 1*14 28*1 1*16 31*3 4*2
+r 35*4 1*33 4*3
+r 36*1 37*3 1*33 4*3
+r 36*1 37*3 1*33 4*3
+r 38*1 37*2 1*34 4*3
+r 1*37 4*3
+r 1*37 4*3
+r 1*37 4*3
+r 1*37 39*1 4*2
+r 1*36 39*2 4*2
+r 40*1 1*24 5*2 1*8 41*2 39*1 4*2
+r 40*5 42*2 1*18 5*2 1*3 41*10
+r 40*5 42*3 1*16 5*3 1*1 4*1 1*1 41*10
+r 40*8 1*14 5*6 41*1 4*1 41*10
+r 40*8 43*1 1*13 5*6 41*12
+t Back 7 1 spring_outdoorsTileSheet 1246
+t Back 26 1 spring_outdoorsTileSheet 1274
+t Back 28 1 spring_outdoorsTileSheet 1271
+t Back 18 2 spring_outdoorsTileSheet 1271
+t Back 20 2 spring_outdoorsTileSheet 1229
+t Back 26 2 spring_outdoorsTileSheet 1271
+t Back 27 2 spring_outdoorsTileSheet 1229
+t Back 28 2 spring_outdoorsTileSheet 1248
+t Back 15 3 spring_outdoorsTileSheet 1274
+t Back 17 3 spring_outdoorsTileSheet 1271
+t Back 18 3 spring_outdoorsTileSheet 226
+t Back 19 3 spring_outdoorsTileSheet 587
+t Back 20 3 spring_outdoorsTileSheet 610
+t Back 24 3 spring_outdoorsTileSheet 587
+t Back 25 3 spring_outdoorsTileSheet 587
+t Back 26 3 spring_outdoorsTileSheet 226
+t Back 27 3 spring_outdoorsTileSheet 610
+t Back 28 3 spring_outdoorsTileSheet 176
+t Back 29 3 spring_outdoorsTileSheet 587
+t Back 30 3 spring_outdoorsTileSheet 587
+t Back 1 4 spring_outdoorsTileSheet 1324
+t Back 15 4 spring_outdoorsTileSheet 1271
+t Back 16 4 spring_outdoorsTileSheet 226
+t Back 17 4 spring_outdoorsTileSheet 226
+t Back 32 4 spring_outdoorsTileSheet 181
+t Back 1 5 spring_outdoorsTileSheet 1271
+t Back 2 5 spring_outdoorsTileSheet 1229
+t Back 14 5 spring_outdoorsTileSheet 1271
+t Back 15 5 spring_outdoorsTileSheet 226
+t Back 23 5 spring_outdoorsTileSheet 226
+t Back 33 5 spring_outdoorsTileSheet 587
+t Back 0 6 spring_outdoorsTileSheet 1271
+t Back 1 6 spring_outdoorsTileSheet 226
+t Back 2 6 spring_outdoorsTileSheet 610
+t Back 3 6 spring_outdoorsTileSheet 587
+t Back 7 6 spring_outdoorsTileSheet 587
+t Back 8 6 spring_outdoorsTileSheet 181
+t Back 13 6 spring_outdoorsTileSheet 1271
+t Back 14 6 spring_outdoorsTileSheet 226
+t Back 33 6 spring_outdoorsTileSheet 181
+t Back 12 7 spring_outdoorsTileSheet 1271
+t Back 13 7 spring_outdoorsTileSheet 226
+t Back 34 7 spring_outdoorsTileSheet 587
+t Back 35 7 spring_outdoorsTileSheet 1271
+t Back 35 8 spring_outdoorsTileSheet 226
+t Back 34 9 spring_outdoorsTileSheet 513
+t Back 36 9 spring_outdoorsTileSheet 587
+t Back 39 9 spring_outdoorsTileSheet 1279
+t Back 36 10 spring_outdoorsTileSheet 181
+t Back 39 10 spring_outdoorsTileSheet 1304
+t Back 12 11 spring_outdoorsTileSheet 1271
+t Back 13 11 spring_outdoorsTileSheet 226
+t Back 11 13 spring_outdoorsTileSheet 1271
+t Back 12 13 spring_outdoorsTileSheet 226
+t Back 10 14 spring_outdoorsTileSheet 1271
+t Back 11 14 spring_outdoorsTileSheet 226
+t Back 9 15 spring_outdoorsTileSheet 1271
+t Back 10 15 spring_outdoorsTileSheet 226
+t Back 3 16 spring_outdoorsTileSheet 1271
+t Back 4 16 spring_outdoorsTileSheet 226
+t Back 9 16 spring_outdoorsTileSheet 226
+t Back 2 17 spring_outdoorsTileSheet 1271
+t Back 3 17 spring_outdoorsTileSheet 226
+t Back 34 17 spring_outdoorsTileSheet 513
+t Back 34 18 spring_outdoorsTileSheet 181
+t Back 35 21 spring_outdoorsTileSheet 587
+t Back 38 24 spring_outdoorsTileSheet 1255
+t Back 8 25 spring_outdoorsTileSheet 587
+t Back 36 26 spring_outdoorsTileSheet 1228
+t Back 19 27 spring_outdoorsTileSheet 1274
+t Back 35 27 spring_outdoorsTileSheet 1279
+t Back 36 27 spring_outdoorsTileSheet 1280
+t Back 21 31 spring_outdoorsTileSheet 1274
+@ Foraging_North
+s Farm_Foraging 0 14
+s Farm_Foraging 40 0
+s Woods 8 1
+s Farm_Foraging 1 37
+s Farm_Foraging 2 0
+s Farm_Foraging 28 0
+s Farm_Foraging -6 0
+s Farm_Foraging 0 12
+s Farm_Foraging -13 42
+s Woods 20 19
+s Woods 20 20
+s Farm_Foraging 5 -1
+s Farm_Foraging -2 41
+s Farm_Foraging -1 1
+s Farm_Foraging 9 -3
+s Farm_Foraging 43 36
+s Farm_Foraging 14 5
+s Farm_Foraging 13 4
+s Farm_Foraging 2 6
+s Farm_Foraging 0 2
+s Farm_Foraging 13 14
+s Farm_Foraging 40 28
+s Farm_Foraging 1 0
+s Farm_Foraging 2 1
+s Farm_Foraging 40 12
+s Farm_Foraging 14 33
+s Farm_Foraging 13 13
+s Farm_Foraging 3 34
+s Farm_Foraging 3 33
+s Farm_Foraging 11 13
+s Farm_Foraging 2 12
+s Farm_Foraging 2 33
+s Farm_Combat 34 27
+s Farm_Combat 34 28
+s Farm_Foraging 40 7
+s Farm_Foraging 9 33
+s Farm_Foraging -7 34
+s Farm_Foraging -6 33
+s Farm_Foraging 32 33
+s Farm_Foraging 40 32
+s Farm_Foraging 23 33
+s Farm_Foraging 0 13
+s Woods 46 -28
+r 0*8 1*2 2*5 3*3 4*7 5*1 6*12 1*2
+r 0*8 7*7 3*3 4*10 6*10 1*2
+r 0*8 7*7 3*3 4*6 8*3 4*1 6*2 9*6 10*1 1*3
+r 0*4 7*11 3*3 4*6 8*4 6*2 9*6 10*4
+r 0*4 7*11 11*4 4*5 8*5 6*1 9*5 10*5
+r 0*3 7*14 11*2 12*1 4*6 13*4 14*1 15*1 10*8
+r 0*2 7*15 11*2 12*3 4*3 13*5 16*1 15*1 10*8
+r 7*17 11*2 12*3 13*2 17*1 13*4 16*2 10*9
+r 7*19 12*5 18*1 13*4 16*2 10*9
+r 7*19 12*4 19*1 18*3 16*1 20*1 16*2 21*9
+r 7*22 22*1 23*1 18*4 20*3 21*9
+r 7*23 18*5 20*3 21*9
+r 7*23 18*5 20*3 24*1 21*8
+r 7*6 25*2 7*15 18*5 20*3 24*2 21*7
+r 0*5 7*1 25*2 7*11 4*1 7*2 18*5 26*1 20*4 24*1 21*7
+r 0*16 27*6 18*7 20*3 14*1 21*7
+r 0*15 27*6 28*1 18*10 29*1 21*7
+r 0*13 27*9 18*10 21*8
+r 0*13 30*1 27*7 18*11 21*8
+r 0*13 27*8 18*11 21*8
+r 0*12 31*1 27*8 18*11 21*8
+r 0*12 28*1 27*6 18*13 21*8
+r 0*12 28*1 27*3 31*4 28*1 18*10 32*2 21*7
+r 0*10 27*6 31*6 18*9 32*2 21*7
+r 0*8 27*8 31*6 18*8 32*2 33*1 21*7
+r 0*8 27*6 31*8 25*4 18*1 25*2 34*1 35*1 36*2 21*7
+r 0*9 27*5 31*8 25*9 37*1 36*1 21*7
+r 0*10 27*3 31*9 25*9 37*1 36*1 38*5 39*2
+r 0*10 7*1 31*11 25*9 40*1 38*6 39*2
+r 0*7 7*4 31*11 25*9 40*1 38*6 39*2
+r 0*5 41*2 7*4 31*11 25*9 38*7 39*2
+r 0*2 41*5 42*1 7*3 31*11 25*9 38*7 39*2
+t Back 23 4 spring_outdoorsTileSheet 406
+t Back 24 4 spring_outdoorsTileSheet 351
+t Back 25 4 spring_outdoorsTileSheet 353
+t Back 30 4 spring_outdoorsTileSheet 1119
+t Back 25 5 spring_outdoorsTileSheet 377
+t Back 26 5 spring_outdoorsTileSheet 400
+t Back 29 5 spring_outdoorsTileSheet 350
+t Back 30 5 spring_outdoorsTileSheet 405
+t Back 31 5 spring_outdoorsTileSheet 407
+t Back 32 5 spring_outdoorsTileSheet 381
+t Back 16 6 spring_outdoorsTileSheet 357
+t Back 18 6 spring_outdoorsTileSheet 405
+t Back 29 6 spring_outdoorsTileSheet 375
+t Back 30 6 spring_outdoorsTileSheet 403
+t Back 32 6 spring_outdoorsTileSheet 406
+t Back 17 7 spring_outdoorsTileSheet 351
+t Back 18 7 spring_outdoorsTileSheet 353
+t Back 25 7 spring_outdoorsTileSheet 201
+t Back 26 7 spring_outdoorsTileSheet 201
+t Back 17 8 spring_outdoorsTileSheet 351
+t Back 18 8 spring_outdoorsTileSheet 352
+t Back 19 8 spring_outdoorsTileSheet 175
+t Back 31 8 spring_outdoorsTileSheet 376
+t Back 17 9 spring_outdoorsTileSheet 353
+t Back 18 9 spring_outdoorsTileSheet 377
+t Back 31 9 spring_outdoorsTileSheet 175
+t Back 6 10 spring_outdoorsTileSheet 1120
+t Back 21 10 spring_outdoorsTileSheet 227
+t Back 31 10 spring_outdoorsTileSheet 175
+t Back 15 11 spring_outdoorsTileSheet 351
+t Back 31 11 spring_outdoorsTileSheet 175
+t Back 4 12 spring_outdoorsTileSheet 357
+t Back 8 12 spring_outdoorsTileSheet 351
+t Back 9 12 spring_outdoorsTileSheet 351
+t Back 31 12 spring_outdoorsTileSheet 256
+t Back 4 13 spring_outdoorsTileSheet 406
+t Back 7 13 spring_outdoorsTileSheet 276
+t Back 8 13 spring_outdoorsTileSheet 278
+t Back 9 13 spring_outdoorsTileSheet 376
+t Back 15 13 spring_outdoorsTileSheet 175
+t Back 5 14 spring_outdoorsTileSheet 353
+t Back 8 14 spring_outdoorsTileSheet 175
+t Back 6 19 spring_outdoorsTileSheet 175
+t Back 33 21 spring_outdoorsTileSheet 226
+t Back 34 21 spring_outdoorsTileSheet 228
+t Back 33 22 spring_outdoorsTileSheet 178
+t Back 34 22 spring_outdoorsTileSheet 253
+t Back 32 23 spring_outdoorsTileSheet 227
+t Back 33 24 spring_outdoorsTileSheet 587
+t Back 34 24 spring_outdoorsTileSheet 228
+t Back 16 25 spring_outdoorsTileSheet 175
+t Back 33 25 spring_outdoorsTileSheet 587
+t Back 34 25 spring_outdoorsTileSheet2 740
+t Back 35 25 spring_outdoorsTileSheet 350
+t Buildings 32 2 spring_outdoorsTileSheet 946
+t Buildings 30 3 spring_outdoorsTileSheet 946
+t Buildings 31 3 spring_outdoorsTileSheet 946
+t Buildings 32 3 spring_outdoorsTileSheet 946
+t Buildings 33 3 spring_outdoorsTileSheet 946
+t Buildings 30 5
+t Buildings 7 25 spring_outdoorsTileSheet 946
+t Buildings 7 26 spring_outdoorsTileSheet 946
+t Buildings 7 27 spring_outdoorsTileSheet 946
+t Buildings 7 28 spring_outdoorsTileSheet 946
+t Buildings 7 29 spring_outdoorsTileSheet 946
+t Buildings 7 30 spring_outdoorsTileSheet 946
+@ Foraging_East
+s Farm_Foraging 0 14
+s Farm_Foraging 40 0
+s Woods 8 1
+s Farm_Foraging 1 37
+s Farm_Foraging 2 0
+s Farm_Foraging 28 0
+s Farm_Foraging -6 0
+s Farm_Foraging 0 12
+s Farm_Foraging -13 42
+s Woods 20 19
+s Woods 20 20
+s Farm_Foraging 5 -1
+s Farm_Foraging -2 41
+s Farm_Foraging -1 1
+s Farm_Foraging 9 -3
+s Farm_Foraging 43 36
+s Farm_Foraging 14 5
+s Farm_Foraging 13 4
+s Farm_Foraging 8 10
+s Farm_Foraging 6 11
+s Farm_Foraging 2 6
+s Farm_Foraging 3 11
+s Farm_Foraging 0 2
+s Farm_Foraging 13 14
+s Farm_Foraging 40 28
+s Farm_Foraging 1 0
+s Farm_Foraging 2 1
+s Farm_Foraging 2 11
+s Farm_Foraging 40 12
+s Farm_Foraging 6 42
+s Farm_Foraging 5 41
+s Woods 45 -7
+s Woods 25 -7
+s Farm_Foraging 13 13
+s Farm_Foraging 1 36
+s Farm_Foraging 1 14
+s Farm_Foraging 10 41
+s Farm_Foraging 1 13
+s Farm_Foraging 2 13
+s Farm_Foraging 11 13
+s Farm_Foraging 1 34
+s Farm_Foraging 2 12
+s Farm_Foraging 3 13
+s Farm_Foraging 3 14
+s Farm_Foraging 3 12
+s Farm_Foraging -2 33
+s Farm_Foraging 0 33
+s Farm_Foraging 10 33
+s Farm_Foraging 5 15
+s Farm_Foraging -5 33
+s Farm_Foraging 6 33
+s Farm_Foraging 23 34
+s Farm_Foraging 40 32
+s Farm_Foraging 7 13
+s Farm_Foraging 0 13
+s Woods 46 -28
+s Farm_Foraging 32 33
+s Farm_Foraging 40 27
+r 0*8 1*2 2*5 3*3 4*7 5*1 6*12 1*2
+r 0*8 7*7 3*3 4*10 6*10 1*2
+r 0*8 7*7 3*3 4*6 8*3 4*1 6*2 9*6 10*1 1*3
+r 0*4 7*11 3*3 4*6 8*4 6*2 9*6 10*4
+r 0*4 7*11 11*4 4*5 8*5 6*1 9*5 10*5
+r 0*3 7*14 11*2 12*1 4*6 13*4 14*1 15*1 10*8
+r 0*2 7*15 11*2 12*3 4*3 13*5 16*1 15*1 10*8
+r 7*17 11*2 12*3 13*2 17*1 13*4 16*2 10*9
+r 7*5 18*1 19*1 7*12 12*5 20*1 13*4 16*2 10*9
+r 21*4 18*2 19*1 7*12 12*4 22*1 20*3 16*1 23*1 16*2 24*9
+r 21*4 18*3 7*15 25*1 26*1 20*4 23*3 24*9
+r 27*1 21*3 18*2 7*17 20*5 23*3 24*9
+r 27*1 21*2 18*2 7*18 20*5 23*3 28*1 24*8
+r 7*1 18*4 7*11 0*4 7*3 20*5 23*3 28*2 24*7
+r 29*1 30*1 31*2 32*1 7*11 0*5 7*1 20*5 33*1 23*4 28*1 24*7
+r 30*3 31*2 7*2 34*1 0*6 35*2 0*6 20*7 23*3 14*1 24*7
+r 30*4 36*1 7*1 0*9 35*2 37*2 38*2 20*11 39*1 24*7
+r 30*5 7*1 0*10 40*1 41*2 38*2 20*11 24*8
+r 30*4 0*10 40*3 42*1 43*2 38*1 20*11 24*8
+r 0*3 7*1 0*10 38*1 40*2 42*1 44*3 20*11 24*8
+r 0*12 45*2 46*1 44*2 1*1 44*3 20*11 24*8
+r 0*12 41*3 44*6 20*4 47*1 20*6 24*8
+r 0*13 41*2 44*6 48*1 43*1 47*3 20*7 24*7
+r 0*14 41*1 44*8 47*4 49*5 20*1 24*7
+r 0*15 44*8 47*4 50*1 49*5 24*7
+r 0*15 44*7 47*6 49*3 51*1 24*8
+r 0*15 44*7 47*6 49*3 51*1 24*8
+r 0*15 44*5 47*8 49*5 24*7
+r 0*15 44*3 47*10 49*5 24*5 52*2
+r 0*7 7*3 53*1 0*3 47*14 49*5 24*5 52*2
+r 0*5 54*2 7*4 47*17 49*5 24*5 52*2
+r 0*2 54*5 55*1 7*3 47*17 49*5 56*2 57*3 52*2
+t AlwaysFront 0 13 spring_outdoorsTileSheet 966
+t Back 24 4 spring_outdoorsTileSheet 406
+t Back 25 4 spring_outdoorsTileSheet 353
+t Back 30 4 spring_outdoorsTileSheet 405
+t Back 24 5 spring_outdoorsTileSheet 353
+t Back 25 5 spring_outdoorsTileSheet 377
+t Back 26 5 spring_outdoorsTileSheet 400
+t Back 28 5 spring_outdoorsTileSheet 175
+t Back 30 5 spring_outdoorsTileSheet 403
+t Back 31 5 spring_outdoorsTileSheet 351
+t Back 32 5 spring_outdoorsTileSheet 379
+t Back 17 6 spring_outdoorsTileSheet 351
+t Back 18 6 spring_outdoorsTileSheet 404
+t Back 24 6 spring_outdoorsTileSheet 377
+t Back 30 6 spring_outdoorsTileSheet 375
+t Back 31 6 spring_outdoorsTileSheet 403
+t Back 32 6 spring_outdoorsTileSheet 404
+t Back 17 7 spring_outdoorsTileSheet 351
+t Back 18 7 spring_outdoorsTileSheet 353
+t Back 25 7 spring_outdoorsTileSheet 201
+t Back 26 7 spring_outdoorsTileSheet 201
+t Back 30 7 spring_outdoorsTileSheet 175
+t Back 31 7 spring_outdoorsTileSheet 350
+t Back 17 8 spring_outdoorsTileSheet 351
+t Back 18 8 spring_outdoorsTileSheet 352
+t Back 19 8 spring_outdoorsTileSheet 175
+t Back 30 8 spring_outdoorsTileSheet 325
+t Back 31 8 spring_outdoorsTileSheet 328
+t Back 17 9 spring_outdoorsTileSheet 353
+t Back 18 9 spring_outdoorsTileSheet 377
+t Back 30 9 spring_outdoorsTileSheet 350
+t Back 31 9 spring_outdoorsTileSheet 351
+t Back 21 10 spring_outdoorsTileSheet 226
+t Back 29 10 spring_outdoorsTileSheet 175
+t Back 30 10 spring_outdoorsTileSheet 375
+t Back 31 10 spring_outdoorsTileSheet 376
+t Back 2 11 spring_outdoorsTileSheet 380
+t Back 3 11 spring_outdoorsTileSheet 380
+t Back 15 11 spring_outdoorsTileSheet 300
+t Back 31 11 spring_outdoorsTileSheet 175
+t Back 1 12 spring_outdoorsTileSheet 380
+t Back 2 12 spring_outdoorsTileSheet 380
+t Back 7 12 spring_outdoorsTileSheet 353
+t Back 8 12 spring_outdoorsTileSheet 376
+t Back 13 12 spring_outdoorsTileSheet 276
+t Back 14 12 spring_outdoorsTileSheet 278
+t Back 15 12 spring_outdoorsTileSheet 376
+t Back 16 12 spring_outdoorsTileSheet 376
+t Back 31 12 spring_outdoorsTileSheet 256
+t Back 0 13 spring_outdoorsTileSheet 1120
+t Back 1 13 spring_outdoorsTileSheet 357
+t Back 7 13 spring_outdoorsTileSheet 352
+t Back 8 13 spring_outdoorsTileSheet 175
+t Back 0 14 spring_outdoorsTileSheet 380
+t Back 1 14 spring_outdoorsTileSheet 381
+t Back 5 18 spring_outdoorsTileSheet 377
+t Back 6 19 spring_outdoorsTileSheet 175
+t Back 35 20 spring_outdoorsTileSheet 311
+t Back 35 21 spring_outdoorsTileSheet 350
+t Back 19 22 spring_outdoorsTileSheet 226
+t Back 20 22 spring_outdoorsTileSheet 226
+t Back 20 23 spring_outdoorsTileSheet 252
+t Back 21 23 spring_outdoorsTileSheet 227
+t Back 20 24 spring_outdoorsTileSheet 250
+t Back 30 24 spring_outdoorsTileSheet 587
+t Back 30 25 spring_outdoorsTileSheet 587
+t Back 34 25 spring_outdoorsTileSheet 175
+t Back 35 25 spring_outdoorsTileSheet 350
+t Back 21 26 spring_outdoorsTileSheet2 773
+t Back 30 26 spring_outdoorsTileSheet 560
+t Back 21 27 spring_outdoorsTileSheet 587
+t Back 30 27 spring_outdoorsTileSheet 587
+t Buildings 32 2 spring_outdoorsTileSheet 946
+t Buildings 30 3 spring_outdoorsTileSheet 946
+t Buildings 31 3 spring_outdoorsTileSheet 946
+t Buildings 32 3 spring_outdoorsTileSheet 946
+t Buildings 33 3 spring_outdoorsTileSheet 946
+t Buildings 30 5
+t Buildings 7 25 spring_outdoorsTileSheet 946
+t Buildings 7 26 spring_outdoorsTileSheet 946
+t Buildings 7 27 spring_outdoorsTileSheet 946
+t Buildings 7 28 spring_outdoorsTileSheet 946
+t Buildings 7 29 spring_outdoorsTileSheet 946
+t Buildings 7 30 spring_outdoorsTileSheet 946
+@ Foraging_South
+s Farm_Foraging 0 14
+s Farm_Foraging 40 0
+s Farm_Foraging 33 0
+s Farm_Foraging 14 0
+s Woods 20 0
+s Farm_Foraging 0 12
+s Farm_Foraging -11 16
+s Woods 20 1
+s Woods 19 0
+s Farm_Foraging 8 0
+s Farm_Foraging -2 13
+s Farm_Foraging -12 17
+s Farm_Foraging -7 16
+s Farm_Foraging -11 17
+s Woods 18 -1
+s Woods -1 -3
+s Farm_Foraging -12 40
+s Woods 19 -1
+s Woods 19 -2
+s Farm_Foraging 40 28
+s Farm_Foraging 37 3
+s Farm_Foraging 43 31
+s Woods -1 -4
+s Farm_Foraging 36 4
+s Farm_Foraging 37 4
+s Farm_Foraging 38 3
+s Farm_Foraging 2 6
+s Farm_Foraging -4 -4
+s Farm_Foraging 38 4
+s Farm_Foraging 0 33
+s Farm_Foraging 1 13
+s Farm_Foraging 1 14
+s Farm_Foraging 2 13
+s Farm_Foraging 1 35
+s Farm_Foraging 2 12
+s Farm_Foraging -2 33
+s Farm_Foraging 10 33
+s Farm_Foraging 2 37
+s Farm_Foraging 5 15
+s Farm_Foraging 3 14
+s Farm_Foraging 3 12
+s Farm_Foraging -5 33
+s Farm_Foraging 0 32
+s Farm_Foraging 6 33
+s Farm_Foraging 23 34
+s Farm_Foraging 40 32
+s Farm_Foraging 7 13
+s Farm_Foraging 0 13
+s Woods 46 -28
+s Farm_Foraging 32 33
+s Farm_Foraging 40 27
+r 0*8 1*5 2*2 3*19 4*6
+r 0*8 5*7 3*19 4*6
+r 0*8 5*8 6*7 3*10 7*1 4*2 8*4
+r 0*4 5*12 6*6 9*2 3*9 7*2 8*5
+r 0*4 5*11 6*7 9*2 3*8 7*3 8*5
+r 0*3 5*13 10*1 11*2 12*2 13*1 9*2 3*8 8*8
+r 0*2 5*13 10*3 11*4 9*2 3*8 14*1 8*7
+r 5*15 10*4 11*3 9*2 3*8 14*1 8*7
+r 5*16 10*3 11*5 3*8 15*2 8*6
+r 5*18 16*1 11*5 3*8 17*3 8*1 18*2 8*2
+r 5*19 6*2 19*8 3*2 18*1 17*3 18*3 8*2
+r 5*19 6*2 19*9 3*1 4*1 17*2 18*2 19*4
+r 5*18 20*2 6*1 19*9 21*2 4*1 17*1 22*2 19*4
+r 5*18 20*1 23*1 24*1 19*19
+r 5*17 23*3 25*1 19*1 26*8 27*2 19*8
+r 5*8 0*6 5*3 25*3 19*1 26*8 27*3 19*8
+r 5*6 0*8 5*2 28*1 25*4 26*11 19*8
+r 0*2 5*4 0*8 29*1 0*2 25*4 30*1 26*10 19*8
+r 0*2 5*4 0*8 30*1 31*1 0*1 25*5 26*10 19*8
+r 0*3 5*1 0*10 32*2 33*1 25*5 26*10 19*8
+r 0*12 29*2 34*4 33*2 25*2 34*1 26*9 19*8
+r 0*12 35*2 34*4 33*2 25*2 34*1 26*2 36*1 26*6 19*8
+r 0*14 34*4 37*2 38*2 39*2 36*2 26*7 19*7
+r 0*14 34*4 37*1 40*3 39*2 36*3 41*5 26*1 19*7
+r 0*16 34*2 39*1 40*4 42*1 36*3 43*1 41*5 19*7
+r 0*15 40*2 39*2 40*3 36*6 41*3 44*1 19*8
+r 0*15 40*2 39*2 40*3 36*6 41*3 44*1 19*8
+r 0*15 40*2 39*3 36*8 41*5 19*7
+r 0*15 40*2 36*11 41*5 19*5 45*2
+r 0*7 5*3 46*1 0*4 36*13 41*5 19*5 45*2
+r 0*5 47*2 5*4 36*17 41*5 19*5 45*2
+r 0*2 47*5 48*1 5*3 36*17 41*5 49*2 50*3 45*2
+t AlwaysFront 23 4 spring_outdoorsTileSheet 968
+t Back 18 5 spring_outdoorsTileSheet 1092
+t Back 21 7 spring_outdoorsTileSheet 376
+t Back 22 7 spring_outdoorsTileSheet 376
+t Back 23 7 spring_outdoorsTileSheet 376
+t Back 24 7 spring_outdoorsTileSheet 377
+t Back 21 8 spring_outdoorsTileSheet 175
+t Back 22 8 spring_outdoorsTileSheet 401
+t Back 23 8 spring_outdoorsTileSheet 175
+t Back 24 8 spring_outdoorsTileSheet 175
+t Back 7 9 spring_outdoorsTileSheet 1119
+t Back 24 9 spring_outdoorsTileSheet 175
+t Back 5 10 spring_outdoorsTileSheet 380
+t Back 6 10 spring_outdoorsTileSheet 380
+t Back 7 10 spring_outdoorsTileSheet 380
+t Back 25 10 spring_outdoorsTileSheet 327
+t Back 26 10 spring_outdoorsTileSheet 175
+t Back 27 10 spring_outdoorsTileSheet 175
+t Back 28 10 spring_outdoorsTileSheet 175
+t Back 4 11 spring_outdoorsTileSheet 380
+t Back 5 11 spring_outdoorsTileSheet 380
+t Back 15 11 spring_outdoorsTileSheet 300
+t Back 25 11 spring_outdoorsTileSheet 352
+t Back 26 11 spring_outdoorsTileSheet 401
+t Back 27 11 spring_outdoorsTileSheet 325
+t Back 28 11 spring_outdoorsTileSheet 327
+t Back 29 11 spring_outdoorsTileSheet 175
+t Back 31 11 spring_outdoorsTileSheet 351
+t Back 34 11 spring_outdoorsTileSheet 1095
+t Back 8 12 spring_outdoorsTileSheet 351
+t Back 9 12 spring_outdoorsTileSheet 351
+t Back 21 12 spring_outdoorsTileSheet 175
+t Back 26 12 spring_outdoorsTileSheet 175
+t Back 28 12 spring_outdoorsTileSheet 377
+t Back 29 12 spring_outdoorsTileSheet 175
+t Back 34 12 spring_outdoorsTileSheet 405
+t Back 8 13 spring_outdoorsTileSheet 376
+t Back 9 13 spring_outdoorsTileSheet 376
+t Back 15 13 spring_outdoorsTileSheet 175
+t Back 24 13 spring_outdoorsTileSheet 179
+t Back 25 13 spring_outdoorsTileSheet 180
+t Back 26 13 spring_outdoorsTileSheet 205
+t Back 27 13 spring_outdoorsTileSheet 201
+t Back 34 13 spring_outdoorsTileSheet 354
+t Back 23 14 spring_outdoorsTileSheet 226
+t Back 24 14 spring_outdoorsTileSheet 227
+t Back 26 14 spring_outdoorsTileSheet 226
+t Back 30 14 spring_outdoorsTileSheet 227
+t Back 6 19 spring_outdoorsTileSheet 175
+t Back 20 19 spring_outdoorsTileSheet 226
+t Back 19 21 spring_outdoorsTileSheet2 741
+t Back 33 21 spring_outdoorsTileSheet 226
+t Back 34 21 spring_outdoorsTileSheet 228
+t Back 13 22 spring_outdoorsTileSheet 351
+t Back 19 22 spring_outdoorsTileSheet2 773
+t Back 20 22 spring_outdoorsTileSheet 227
+t Back 33 22 spring_outdoorsTileSheet 227
+t Back 34 22 spring_outdoorsTileSheet 228
+t Back 33 23 spring_outdoorsTileSheet 587
+t Back 34 23 spring_outdoorsTileSheet 228
+t Back 20 24 spring_outdoorsTileSheet 587
+t Back 21 24 spring_outdoorsTileSheet 587
+t Back 29 24 spring_outdoorsTileSheet 513
+t Back 32 24 spring_outdoorsTileSheet 587
+t Back 33 24 spring_outdoorsTileSheet 587
+t Back 34 24 spring_outdoorsTileSheet 228
+t Back 20 25 spring_outdoorsTileSheet 587
+t Back 21 25 spring_outdoorsTileSheet 488
+t Back 31 25 spring_outdoorsTileSheet 587
+t Back 32 25 spring_outdoorsTileSheet 587
+t Back 33 25 spring_outdoorsTileSheet 587
+t Back 34 25 spring_outdoorsTileSheet2 740
+t Back 35 25 spring_outdoorsTileSheet 350
+t Back 20 26 spring_outdoorsTileSheet 587
+t Back 21 26 spring_outdoorsTileSheet 587
+t Back 31 26 spring_outdoorsTileSheet 587
+t Back 32 26 spring_outdoorsTileSheet 587
+t Buildings 7 25 spring_outdoorsTileSheet 946
+t Buildings 7 26 spring_outdoorsTileSheet 946
+t Buildings 7 27 spring_outdoorsTileSheet 946
+t Buildings 7 28 spring_outdoorsTileSheet 946
+t Buildings 7 29 spring_outdoorsTileSheet 946
+t Buildings 7 30 spring_outdoorsTileSheet 946
+@ Mining_North
+s Farm_Mining 0 33
+s Farm_Combat 15 30
+s Farm_Mining 0 3
+s Farm 0 3
+s Farm 6 3
+s Farm_FourCorners 0 3
+s Farm_Mining 30 0
+s Farm_Mining 40 0
+s Farm_Mining 2 33
+s Farm_Mining 0 30
+s Farm_Combat 17 29
+s Farm_Mining 26 0
+s Farm_Mining 9 15
+s Farm_Combat -10 -2
+s Farm_FourCorners 40 33
+s Farm_Mining 20 39
+s Farm_FourCorners -2 -2
+s Farm_Mining 40 16
+s Farm 40 31
+s Farm_Mining 40 18
+s Farm 40 34
+s Farm_Mining 0 32
+s Farm 40 18
+s Farm 40 33
+s Farm 40 19
+s Farm 39 33
+s Farm_Mining 16 33
+s Farm_Mining -3 33
+r 0*2 1*1 2*3 3*1 4*19 5*5 6*5 7*4
+r 0*2 1*1 2*3 4*19 5*6 6*5 7*4
+r 0*2 8*1 2*1 1*2 4*19 5*6 6*6 7*3
+r 0*2 9*2 1*2 4*19 5*6 6*6 7*3
+r 0*2 9*2 1*2 4*19 5*6 6*6 7*3
+r 0*2 9*1 10*1 1*1 0*26 11*1 6*3 12*2 7*3
+r 0*31 13*2 6*2 12*2 7*3
+r 0*31 13*6 7*3
+r 0*31 13*6 7*3
+r 0*31 13*7 7*2
+r 0*31 13*5 14*1 15*1 16*1 7*1
+r 0*31 13*5 17*1 18*1 19*1 7*1
+r 0*30 13*4 20*3 18*1 19*2
+r 0*31 21*2 19*1 20*3 18*1 19*2
+r 0*31 21*3 20*3 22*1 19*2
+r 0*31 21*3 20*3 22*1 19*2
+r 0*30 21*4 20*3 22*1 19*2
+r 0*30 21*4 23*3 22*2 19*1
+r 0*30 21*4 23*3 24*3
+r 0*30 21*4 23*3 24*3
+r 0*28 25*1 21*3 23*5 24*3
+r 0*23 21*2 0*2 25*2 21*1 25*1 23*6 24*3
+r 0*23 21*3 23*14
+r 0*24 21*1 0*1 23*14
+r 0*24 23*16
+r 0*22 23*1 26*1 27*1 23*15
+r 0*21 26*4 23*15
+r 0*21 26*5 23*14
+r 0*21 26*5 23*14
+r 0*21 26*5 23*14
+r 0*21 26*5 23*14
+r 0*21 26*5 23*14
+t Back 1 2 spring_outdoorsTileSheet 351
+t Back 38 3 spring_outdoorsTileSheet 351
+t Back 36 4 spring_outdoorsTileSheet 375
+t Back 4 5 spring_outdoorsTileSheet 679
+t Back 5 5 spring_outdoorsTileSheet 680
+t Back 4 6 spring_outdoorsTileSheet 679
+t Back 37 10 spring_outdoorsTileSheet 537
+t Back 39 10 spring_outdoorsTileSheet 351
+t Back 19 11 spring_outdoorsTileSheet 658
+t Back 33 11 spring_outdoorsTileSheet 587
+t Back 39 11 spring_outdoorsTileSheet 351
+t Back 4 12 spring_outdoorsTileSheet 175
+t Back 19 12 spring_outdoorsTileSheet 175
+t Back 20 12 spring_outdoorsTileSheet 704
+t Back 21 12 spring_outdoorsTileSheet 683
+t Back 26 17 spring_outdoorsTileSheet 227
+t Back 27 17 spring_outdoorsTileSheet 227
+t Back 11 18 spring_outdoorsTileSheet 565
+t Back 12 18 spring_outdoorsTileSheet 227
+t Back 13 18 spring_outdoorsTileSheet 226
+t Back 20 18 spring_outdoorsTileSheet 565
+t Back 21 18 spring_outdoorsTileSheet 227
+t Back 22 18 spring_outdoorsTileSheet 226
+t Back 23 18 spring_outdoorsTileSheet 645
+t Back 25 18 spring_outdoorsTileSheet 565
+t Back 26 18 spring_outdoorsTileSheet 227
+t Back 11 19 spring_outdoorsTileSheet 488
+t Back 0 20 spring_outdoorsTileSheet 351
+t Back 1 20 spring_outdoorsTileSheet 378
+t Back 1 21 spring_outdoorsTileSheet 351
+t Back 3 21 spring_outdoorsTileSheet 587
+t Back 39 22 spring_outdoorsTileSheet 156
+t Back 4 23 spring_outdoorsTileSheet 587
+t Back 5 23 spring_outdoorsTileSheet2 867
+t Back 39 23 spring_outdoorsTileSheet 405
+t Back 3 24 spring_outdoorsTileSheet 587
+t Back 6 24 spring_outdoorsTileSheet 1246
+t Back 11 25 spring_outdoorsTileSheet 226
+t Back 36 25 spring_outdoorsTileSheet 351
+t Back 38 25 spring_outdoorsTileSheet 351
+t Back 39 25 spring_outdoorsTileSheet 300
+t Back 7 26 spring_outdoorsTileSheet 1246
+t Back 6 27 spring_outdoorsTileSheet 226
+t Back 9 27 spring_outdoorsTileSheet 226
+t Back 12 27 spring_outdoorsTileSheet 564
+t Back 17 28 spring_outdoorsTileSheet 587
+t Back 29 29 spring_outdoorsTileSheet 351
+t Back 1 30 spring_outdoorsTileSheet 380
+t Back 2 30 spring_outdoorsTileSheet 381
+t Back 3 30 spring_outdoorsTileSheet 352
+t Back 4 30 spring_outdoorsTileSheet 175
+t Back 26 30 spring_outdoorsTileSheet 612
+t Buildings 33 4
+t Buildings 31 5
+t Buildings 32 5
+t Buildings 33 5
+t Buildings 34 5
+t Buildings 35 5
+t Buildings 36 5
+t Buildings 37 5
+t Buildings 39 11 spring_outdoorsTileSheet 16
+t Buildings 38 12 spring_outdoorsTileSheet 16
+t Front 39 10
+t Front 38 11
+@ Mining_East
+s Farm_Mining 0 33
+s Farm_Mining 41 21
+s Farm_Combat 8 31
+s Farm 6 3
+s Farm_FourCorners 0 3
+s Farm_Mining 30 0
+s Farm_Mining 40 0
+s Farm_Mining 26 0
+s Farm_Mining 9 15
+s Farm_Combat -10 -2
+s Farm_Mining 0 -1
+s Farm 4 16
+s Farm_FourCorners 40 33
+s Farm_Mining 20 39
+s Farm_FourCorners -2 -2
+s Farm_Mining 40 16
+s Farm 40 31
+s Farm_Mining 40 18
+s Farm_Mining 14 33
+s Farm_Mining 0 32
+s Farm 40 18
+s Farm 40 33
+s Farm 40 19
+s Farm 4 2
+s Farm 0 33
+s Farm -2 33
+s Farm 65 7
+s Farm 0 -6
+s Farm 1 33
+r 0*3 1*2 2*3 3*18 4*5 5*5 6*4
+r 0*3 1*2 2*3 3*17 4*6 5*5 6*4
+r 0*3 1*2 2*3 3*17 4*6 5*6 6*3
+r 0*3 1*2 2*2 3*18 4*6 5*6 6*3
+r 0*6 1*1 3*18 4*6 5*6 6*3
+r 0*31 7*1 5*3 8*2 6*3
+r 0*31 9*2 5*2 8*2 6*3
+r 10*2 0*29 9*6 6*3
+r 11*3 0*28 9*6 6*3
+r 11*3 0*28 9*7 6*2
+r 11*3 0*28 9*5 12*1 13*1 14*1 6*1
+r 11*3 0*28 9*5 15*1 16*1 17*1 6*1
+r 11*3 18*2 0*25 9*6 16*2 17*2
+r 11*3 18*2 0*26 9*5 16*2 17*2
+r 11*3 18*2 0*26 19*3 16*3 20*1 17*2
+r 11*3 18*2 0*26 19*3 16*3 20*1 17*2
+r 11*3 18*2 0*25 19*4 9*1 21*2 20*1 17*2
+r 11*3 18*3 0*24 19*5 21*2 20*2 17*1
+r 11*3 18*2 0*25 19*5 21*2 22*3
+r 11*3 18*2 0*25 19*4 21*3 22*3
+r 23*4 0*24 19*4 21*5 22*3
+r 23*4 0*24 19*3 21*6 22*3
+r 23*4 0*23 24*2 21*1 19*1 21*9
+r 23*4 0*23 25*1 21*12
+r 23*3 26*1 0*19 25*2 21*15
+r 23*4 0*19 25*3 21*14
+r 27*2 24*4 0*5 24*4 0*8 25*3 21*14
+r 24*15 0*8 25*3 21*14
+r 24*15 0*8 24*3 21*14
+r 24*15 0*10 28*1 21*14
+r 24*15 0*11 21*14
+r 24*15 0*11 21*14
+t AlwaysFront 0 25 spring_outdoorsTileSheet 18
+t AlwaysFront 1 25 spring_outdoorsTileSheet 19
+t AlwaysFront 2 25 spring_outdoorsTileSheet 20
+t AlwaysFront 3 25 spring_outdoorsTileSheet 21
+t Back 5 4 spring_outdoorsTileSheet 655
+t Back 6 4 spring_outdoorsTileSheet 655
+t Back 36 4 spring_outdoorsTileSheet 375
+t Back 38 4 spring_outdoorsTileSheet 351
+t Back 7 5 spring_outdoorsTileSheet 556
+t Back 3 8 spring_outdoorsTileSheet 281
+t Back 4 8 spring_outdoorsTileSheet2 803
+t Back 3 9 spring_outdoorsTileSheet 306
+t Back 4 9 spring_outdoorsTileSheet 679
+t Back 5 9 spring_outdoorsTileSheet 681
+t Back 3 10 spring_outdoorsTileSheet 376
+t Back 4 10 spring_outdoorsTileSheet 704
+t Back 5 10 spring_outdoorsTileSheet 706
+t Back 37 10 spring_outdoorsTileSheet 537
+t Back 39 10 spring_outdoorsTileSheet 351
+t Back 3 11 spring_outdoorsTileSheet 175
+t Back 19 11 spring_outdoorsTileSheet 658
+t Back 33 11 spring_outdoorsTileSheet 227
+t Back 39 11 spring_outdoorsTileSheet 351
+t Back 3 12 spring_outdoorsTileSheet 201
+t Back 19 12 spring_outdoorsTileSheet 175
+t Back 20 12 spring_outdoorsTileSheet 704
+t Back 21 12 spring_outdoorsTileSheet 683
+t Back 3 13 spring_outdoorsTileSheet 181
+t Back 3 14 spring_outdoorsTileSheet 587
+t Back 4 14 spring_outdoorsTileSheet 153
+t Back 3 15 spring_outdoorsTileSheet 587
+t Back 4 15 spring_outdoorsTileSheet 587
+t Back 3 16 spring_outdoorsTileSheet2 768
+t Back 3 17 spring_outdoorsTileSheet 562
+t Back 26 17 spring_outdoorsTileSheet 226
+t Back 27 17 spring_outdoorsTileSheet 587
+t Back 10 18 spring_outdoorsTileSheet 565
+t Back 11 18 spring_outdoorsTileSheet 227
+t Back 12 18 spring_outdoorsTileSheet 513
+t Back 13 18 spring_outdoorsTileSheet 587
+t Back 25 18 spring_outdoorsTileSheet 565
+t Back 26 18 spring_outdoorsTileSheet 587
+t Back 21 19 spring_outdoorsTileSheet 587
+t Back 22 19 spring_outdoorsTileSheet 587
+t Back 4 23 spring_outdoorsTileSheet 226
+t Back 5 23 spring_outdoorsTileSheet2 867
+t Back 39 23 spring_outdoorsTileSheet 351
+t Back 6 24 spring_outdoorsTileSheet 1246
+t Back 11 25 spring_outdoorsTileSheet 226
+t Back 36 25 spring_outdoorsTileSheet 351
+t Back 38 25 spring_outdoorsTileSheet 351
+t Back 39 25 spring_outdoorsTileSheet 354
+t Back 7 26 spring_outdoorsTileSheet 1246
+t Back 6 27 spring_outdoorsTileSheet 226
+t Back 9 27 spring_outdoorsTileSheet 226
+t Back 12 27 spring_outdoorsTileSheet 226
+t Back 21 27 spring_outdoorsTileSheet 227
+t Back 23 27 spring_outdoorsTileSheet 153
+t Back 17 28 spring_outdoorsTileSheet 587
+t Back 29 29 spring_outdoorsTileSheet 681
+t Back 1 30 spring_outdoorsTileSheet 381
+t Back 2 30 spring_outdoorsTileSheet 351
+t Back 29 30 spring_outdoorsTileSheet 705
+t Back 1 31 spring_outdoorsTileSheet 382
+t Back 2 31 spring_outdoorsTileSheet 356
+t Back 29 31 spring_outdoorsTileSheet 326
+t Buildings 33 4
+t Buildings 31 5
+t Buildings 32 5
+t Buildings 33 5
+t Buildings 34 5
+t Buildings 35 5
+t Buildings 36 5
+t Buildings 37 5
+t Buildings 39 11 spring_outdoorsTileSheet 16
+t Buildings 38 12 spring_outdoorsTileSheet 16
+t Front 0 7
+t Front 1 7
+t Front 39 10
+t Front 38 11
+@ Mining_South
+s Farm_Mining 0 33
+s Farm_Combat 15 30
+s Farm_Mining 0 3
+s Farm 0 3
+s Farm 6 3
+s Farm 25 3
+s Farm_FourCorners 0 3
+s Farm_Mining 30 0
+s Farm_Mining 40 0
+s Farm_Mining 2 33
+s Farm_FourCorners 16 3
+s Farm_Mining 0 30
+s Farm_Combat 15 4
+s Farm_Combat 17 29
+s Farm_Mining 26 0
+s Farm_Mining 9 15
+s Farm_Combat -10 -2
+s Farm_FourCorners 40 33
+s Farm_Mining 20 39
+s Farm_FourCorners -2 -2
+s Farm_Mining 40 16
+s Farm 40 31
+s Farm_Mining 40 18
+s Farm_Mining 0 32
+s Farm 40 18
+s Farm 40 33
+s Farm 40 19
+s Farm_Mining -3 33
+s Farm 0 33
+s Farm -8 33
+s Farm 1 33
+r 0*2 1*1 2*3 3*1 4*5 5*8 4*6 6*5 7*5 8*4
+r 0*2 1*1 2*3 4*6 5*8 4*5 6*6 7*5 8*4
+r 0*2 9*1 2*3 10*1 4*6 5*7 4*5 6*6 7*6 8*3
+r 0*2 11*2 12*2 4*7 5*7 4*5 6*6 7*6 8*3
+r 0*2 11*2 12*2 4*7 5*7 4*5 6*6 7*6 8*3
+r 0*2 11*1 13*1 12*1 0*26 14*1 7*3 15*2 8*3
+r 0*31 16*2 7*2 15*2 8*3
+r 0*31 16*6 8*3
+r 0*31 16*6 8*3
+r 0*31 16*7 8*2
+r 0*31 16*5 17*1 18*1 19*1 8*1
+r 0*31 16*5 20*1 21*1 22*1 8*1
+r 0*30 16*6 21*2 22*2
+r 0*31 16*5 21*2 22*2
+r 0*31 23*3 21*3 24*1 22*2
+r 0*31 23*3 21*3 24*1 22*2
+r 0*30 23*4 16*1 25*2 24*1 22*2
+r 0*30 23*5 25*2 24*2 22*1
+r 0*30 23*5 25*2 26*3
+r 0*30 23*4 25*3 26*3
+r 0*28 23*4 25*5 26*3
+r 0*28 23*3 25*6 26*3
+r 0*28 23*3 25*9
+r 0*28 23*2 25*10
+r 0*25 25*3 23*2 25*10
+r 0*25 27*1 25*14
+r 0*25 28*1 25*14
+r 0*23 28*2 27*1 25*14
+r 0*23 28*2 29*1 25*14
+r 0*25 30*1 25*14
+r 0*26 25*14
+r 0*26 25*14
+t Back 14 0 spring_outdoorsTileSheet 556
+t Back 15 0 spring_outdoorsTileSheet 556
+t Back 16 0 spring_outdoorsTileSheet 556
+t Back 17 0 spring_outdoorsTileSheet 556
+t Back 14 1 spring_outdoorsTileSheet 556
+t Back 15 1 spring_outdoorsTileSheet 556
+t Back 16 1 spring_outdoorsTileSheet 556
+t Back 17 1 spring_outdoorsTileSheet 556
+t Back 1 2 spring_outdoorsTileSheet 351
+t Back 14 2 spring_outdoorsTileSheet 556
+t Back 15 2 spring_outdoorsTileSheet 556
+t Back 16 2 spring_outdoorsTileSheet 556
+t Back 17 2 spring_outdoorsTileSheet 556
+t Back 14 3 spring_outdoorsTileSheet 556
+t Back 15 3 spring_outdoorsTileSheet 556
+t Back 16 3 spring_outdoorsTileSheet 556
+t Back 17 3 spring_outdoorsTileSheet 556
+t Back 14 4 spring_outdoorsTileSheet 556
+t Back 15 4 spring_outdoorsTileSheet 556
+t Back 16 4 spring_outdoorsTileSheet 556
+t Back 17 4 spring_outdoorsTileSheet 556
+t Back 36 4 spring_outdoorsTileSheet 375
+t Back 38 4 spring_outdoorsTileSheet 351
+t Back 4 5 spring_outdoorsTileSheet 654
+t Back 5 5 spring_outdoorsTileSheet 655
+t Back 6 5 spring_outdoorsTileSheet 656
+t Back 17 5 spring_outdoorsTileSheet 556
+t Back 3 6 spring_outdoorsTileSheet 352
+t Back 4 6 spring_outdoorsTileSheet 679
+t Back 3 7 spring_outdoorsTileSheet 352
+t Back 37 10 spring_outdoorsTileSheet 537
+t Back 39 10 spring_outdoorsTileSheet 351
+t Back 19 11 spring_outdoorsTileSheet 658
+t Back 33 11 spring_outdoorsTileSheet 226
+t Back 39 11 spring_outdoorsTileSheet 351
+t Back 4 12 spring_outdoorsTileSheet 175
+t Back 19 12 spring_outdoorsTileSheet 175
+t Back 20 12 spring_outdoorsTileSheet 704
+t Back 21 12 spring_outdoorsTileSheet 683
+t Back 10 18 spring_outdoorsTileSheet 565
+t Back 11 18 spring_outdoorsTileSheet 587
+t Back 12 18 spring_outdoorsTileSheet 463
+t Back 13 18 spring_outdoorsTileSheet 587
+t Back 27 18 spring_outdoorsTileSheet 587
+t Back 1 19 spring_outdoorsTileSheet 378
+t Back 21 19 spring_outdoorsTileSheet 587
+t Back 22 19 spring_outdoorsTileSheet 587
+t Back 1 20 spring_outdoorsTileSheet 351
+t Back 0 21 spring_outdoorsTileSheet 351
+t Back 3 21 spring_outdoorsTileSheet 587
+t Back 39 22 spring_outdoorsTileSheet 350
+t Back 4 23 spring_outdoorsTileSheet 587
+t Back 5 23 spring_outdoorsTileSheet2 867
+t Back 39 23 spring_outdoorsTileSheet 326
+t Back 4 24 spring_outdoorsTileSheet 587
+t Back 6 24 spring_outdoorsTileSheet 1246
+t Back 35 24 spring_outdoorsTileSheet 351
+t Back 36 24 spring_outdoorsTileSheet 403
+t Back 38 24 spring_outdoorsTileSheet 304
+t Back 7 25 spring_outdoorsTileSheet 1249
+t Back 11 25 spring_outdoorsTileSheet 226
+t Back 36 25 spring_outdoorsTileSheet 375
+t Back 38 25 spring_outdoorsTileSheet 376
+t Back 39 25 spring_outdoorsTileSheet 376
+t Back 7 26 spring_outdoorsTileSheet 1229
+t Back 6 27 spring_outdoorsTileSheet 226
+t Back 7 27 spring_outdoorsTileSheet 610
+t Back 9 27 spring_outdoorsTileSheet 226
+t Back 12 27 spring_outdoorsTileSheet 564
+t Back 21 27 spring_outdoorsTileSheet 226
+t Back 17 28 spring_outdoorsTileSheet 587
+t Back 25 28 spring_outdoorsTileSheet 587
+t Back 29 29 spring_outdoorsTileSheet 355
+t Back 1 30 spring_outdoorsTileSheet 380
+t Back 2 30 spring_outdoorsTileSheet 381
+t Back 29 30 spring_outdoorsTileSheet 380
+t Back 29 31 spring_outdoorsTileSheet 380
+t Buildings 33 4
+t Buildings 31 5
+t Buildings 32 5
+t Buildings 33 5
+t Buildings 34 5
+t Buildings 35 5
+t Buildings 36 5
+t Buildings 37 5
+t Buildings 39 11 spring_outdoorsTileSheet 16
+t Buildings 38 12 spring_outdoorsTileSheet 16
+t Front 39 10
+t Front 38 11
+@ Combat_North
+s Farm 0 27
+s Farm_Combat 26 0
+s Farm_Combat 0 0
+s Farm_Combat 18 0
+s Farm -4 0
+s Farm 16 0
+s Farm_FourCorners 0 0
+s Farm_Combat 1 26
+s Farm_Combat -12 2
+s Farm_Combat 22 6
+s Farm_Combat 31 28
+s Farm 0 33
+s Farm_FourCorners 39 53
+s Farm_Combat 40 23
+s Farm 24 33
+s Farm_Combat 40 10
+s Farm_Combat 40 14
+s Farm_FourCorners 26 -1
+s Farm_Combat 40 24
+s Farm 51 12
+s Farm 0 23
+s Farm_Combat 21 31
+r 0*3 1*2 2*27 3*8
+r 0*3 1*2 2*27 3*8
+r 0*3 1*1 2*26 4*3 3*7
+r 0*1 5*3 2*26 4*3 3*7
+r 0*4 2*2 3*5 2*20 4*3 3*6
+r 0*3 2*3 3*5 2*20 6*3 3*6
+r 0*3 2*3 3*5 2*19 6*4 3*6
+r 0*3 2*3 3*5 2*19 6*4 3*6
+r 0*4 7*2 3*5 2*19 6*1 8*1 3*8
+r 0*4 7*2 3*2 5*1 3*2 2*14 6*2 4*5 3*8
+r 0*6 9*4 10*2 2*10 11*1 10*4 4*10 12*2 13*1
+r 0*6 9*8 2*6 10*9 4*8 12*2 13*1
+r 0*7 9*9 14*1 10*13 4*1 15*3 4*3 12*2 16*1
+r 0*7 9*11 10*12 17*1 15*1 16*1 18*5 16*2
+r 0*6 9*13 10*11 9*1 18*7 16*2
+r 0*6 9*13 19*2 10*1 2*1 3*1 10*6 18*8 16*2
+r 0*6 9*13 19*6 10*3 18*10 16*2
+r 0*6 9*12 19*7 10*3 18*11 16*1
+r 0*4 20*1 9*13 19*7 10*1 18*14
+r 11*1 0*3 11*3 9*11 19*7 10*3 18*12
+r 11*7 9*11 19*7 10*2 18*13
+r 11*8 9*10 19*7 10*2 18*13
+r 11*8 9*9 10*3 19*3 10*4 18*13
+r 11*9 9*7 10*4 18*3 10*5 18*12
+r 11*9 14*1 9*6 10*4 18*3 14*1 10*4 18*12
+r 11*9 14*2 9*6 10*1 18*4 21*1 14*3 18*14
+r 11*7 14*5 9*4 14*1 18*5 14*4 18*14
+r 11*5 14*21 18*14
+r 11*4 14*22 18*14
+r 11*3 14*25 18*12
+r 11*3 14*25 18*12
+r 11*3 14*25 18*12
+t Back 2 2 spring_outdoorsTileSheet 278
+t Back 13 2 spring_outdoorsTileSheet 376
+t Back 19 2 spring_outdoorsTileSheet 376
+t Back 20 2 spring_outdoorsTileSheet 376
+t Back 33 2 spring_outdoorsTileSheet 351
+t Back 0 3 spring_outdoorsTileSheet 351
+t Back 1 3 spring_outdoorsTileSheet 352
+t Back 20 3 spring_outdoorsTileSheet 175
+t Back 31 3 spring_outdoorsTileSheet 175
+t Back 32 3 spring_outdoorsTileSheet 350
+t Back 33 3 spring_outdoorsTileSheet 351
+t Back 34 3 spring_outdoorsTileSheet 351
+t Back 33 4 spring_outdoorsTileSheet 351
+t Back 34 5 spring_outdoorsTileSheet 175
+t Back 39 7 spring_outdoorsTileSheet 400
+t Back 39 8 spring_outdoorsTileSheet 326
+t Back 23 9 spring_outdoorsTileSheet 226
+t Back 27 9 spring_outdoorsTileSheet 587
+t Back 38 9 spring_outdoorsTileSheet 350
+t Back 39 9 spring_outdoorsTileSheet 351
+t Back 12 10 spring_outdoorsTileSheet 226
+t Back 30 10 spring_outdoorsTileSheet 587
+t Back 38 10 spring_outdoorsTileSheet 350
+t Back 3 12 spring_outdoorsTileSheet 226
+t Back 25 14 spring_outdoorsTileSheet 513
+t Back 0 18 spring_outdoorsTileSheet 351
+t Back 1 18 spring_outdoorsTileSheet 378
+t Back 18 18 spring_outdoorsTileSheet 181
+t Back 1 19 spring_outdoorsTileSheet 351
+t Back 18 19 spring_outdoorsTileSheet 227
+t Back 1 20 spring_outdoorsTileSheet 351
+t Back 1 21 spring_outdoorsTileSheet 351
+t Back 5 22 spring_outdoorsTileSheet 488
+t Back 20 22 spring_outdoorsTileSheet 226
+t Back 23 22 spring_outdoorsTileSheet 226
+t Back 34 23 spring_outdoorsTileSheet 351
+t Back 26 26 spring_outdoorsTileSheet 226
+t Buildings 33 2 spring_outdoorsTileSheet 16
+t Buildings 33 3 spring_outdoorsTileSheet 16
+t Buildings 33 4 spring_outdoorsTileSheet 469
+t Buildings 33 5 spring_outdoorsTileSheet 494
+t Buildings 33 6 spring_outdoorsTileSheet 519
+t Buildings 33 7 spring_outdoorsTileSheet 544
+t Buildings 35 13 spring_outdoorsTileSheet 113
+t Buildings 36 13 spring_outdoorsTileSheet 114
+t Buildings 37 13 spring_outdoorsTileSheet 16
+t Front 35 12 spring_outdoorsTileSheet 88
+t Front 36 12 spring_outdoorsTileSheet 89
+@ Combat_East
+s Farm 16 0
+s Farm_Combat 0 0
+s Farm_Combat 18 0
+s Farm -4 0
+s Farm_FourCorners 0 0
+s Farm_Combat 0 28
+s Farm 4 21
+s Farm 2 0
+s Farm_FourCorners 0 35
+s Farm_Combat -12 2
+s Farm_Combat 22 6
+s Farm_Combat 31 28
+s Farm_FourCorners 39 53
+s Farm_Combat 40 23
+s Farm_Combat 40 10
+s Farm_Combat 40 14
+s Farm_FourCorners 26 -1
+s Farm_Combat 40 24
+s Farm 4 7
+s Farm 2 33
+s Farm 51 12
+s Farm 0 33
+s Farm_Combat 40 22
+s Farm_FourCorners 0 37
+s Farm 6 33
+s Farm_Combat 44 4
+s Farm 36 33
+s Farm 37 33
+s Farm_Combat -8 -7
+s Farm_Combat 34 26
+s Farm_Combat -7 -7
+s Farm_Combat 44 11
+r 0*10 1*22 2*8
+r 0*10 1*22 2*8
+r 0*11 1*19 3*3 2*7
+r 0*11 1*19 3*3 2*7
+r 0*11 1*20 3*3 2*6
+r 0*11 1*20 4*3 2*6
+r 0*11 1*19 4*4 2*6
+r 0*11 1*19 4*4 2*6
+r 5*1 6*1 5*1 7*1 0*2 8*3 7*2 1*19 4*1 9*1 2*8
+r 6*5 8*4 7*2 1*14 4*2 3*5 2*8
+r 6*5 8*4 10*1 7*1 1*12 11*4 3*10 12*2 13*1
+r 6*7 10*7 1*6 11*9 3*8 12*2 13*1
+r 6*7 10*9 1*1 11*13 3*1 14*3 3*3 12*2 15*1
+r 6*7 10*11 11*12 16*1 14*1 15*1 17*5 15*2
+r 6*4 18*1 6*2 10*12 11*11 10*1 17*7 15*2
+r 18*6 19*1 10*12 20*2 11*1 1*1 2*1 11*6 17*8 15*2
+r 18*6 10*13 20*6 11*3 17*10 15*2
+r 18*6 10*12 20*7 11*3 17*11 15*1
+r 18*6 10*12 20*7 11*1 17*14
+r 18*7 10*11 20*7 11*3 17*12
+r 18*7 10*11 20*7 11*2 17*13
+r 18*5 21*3 10*10 20*7 11*1 19*1 17*13
+r 18*5 21*4 10*8 11*2 22*1 20*3 11*4 17*13
+r 23*2 18*1 21*6 10*5 15*1 19*3 22*3 11*7 17*12
+r 23*2 21*7 10*5 11*1 19*6 11*7 17*12
+r 21*9 24*1 10*3 19*8 11*5 17*14
+r 21*11 19*12 17*17
+r 21*11 19*11 22*1 25*2 17*15
+r 21*9 26*2 27*3 19*9 28*1 29*1 17*15
+r 21*9 26*2 27*4 19*7 30*1 28*1 29*3 17*13
+r 21*9 26*2 27*4 19*7 30*4 31*2 17*12
+r 21*9 26*2 27*4 19*7 30*2 28*2 31*2 17*12
+t Back 13 2 spring_outdoorsTileSheet 376
+t Back 19 2 spring_outdoorsTileSheet 376
+t Back 20 2 spring_outdoorsTileSheet 376
+t Back 33 2 spring_outdoorsTileSheet 351
+t Back 20 3 spring_outdoorsTileSheet 175
+t Back 31 3 spring_outdoorsTileSheet 175
+t Back 32 3 spring_outdoorsTileSheet 350
+t Back 33 3 spring_outdoorsTileSheet 351
+t Back 34 3 spring_outdoorsTileSheet 351
+t Back 33 4 spring_outdoorsTileSheet 351
+t Back 34 5 spring_outdoorsTileSheet 175
+t Back 39 6 spring_outdoorsTileSheet 401
+t Back 39 7 spring_outdoorsTileSheet 326
+t Back 3 8 spring_outdoorsTileSheet 226
+t Back 4 8 spring_outdoorsTileSheet 513
+t Back 5 8 spring_outdoorsTileSheet 488
+t Back 6 8 spring_outdoorsTileSheet 463
+t Back 7 8 spring_outdoorsTileSheet 226
+t Back 8 8 spring_outdoorsTileSheet 645
+t Back 36 8 spring_outdoorsTileSheet 226
+t Back 37 8 spring_outdoorsTileSheet2 740
+t Back 39 8 spring_outdoorsTileSheet 351
+t Back 23 9 spring_outdoorsTileSheet 587
+t Back 27 9 spring_outdoorsTileSheet 587
+t Back 36 9 spring_outdoorsTileSheet 231
+t Back 37 9 spring_outdoorsTileSheet2 756
+t Back 38 9 spring_outdoorsTileSheet 351
+t Back 39 9 spring_outdoorsTileSheet 351
+t Back 12 10 spring_outdoorsTileSheet 226
+t Back 30 10 spring_outdoorsTileSheet 227
+t Back 38 10 spring_outdoorsTileSheet 403
+t Back 25 14 spring_outdoorsTileSheet 513
+t Back 18 18 spring_outdoorsTileSheet 181
+t Back 18 19 spring_outdoorsTileSheet 227
+t Back 34 21 spring_outdoorsTileSheet 380
+t Back 5 22 spring_outdoorsTileSheet 513
+t Back 20 22 spring_outdoorsTileSheet 226
+t Back 23 22 spring_outdoorsTileSheet 226
+t Back 34 22 spring_outdoorsTileSheet 405
+t Back 35 22 spring_outdoorsTileSheet 406
+t Back 0 23 spring_outdoorsTileSheet 256
+t Back 0 24 spring_outdoorsTileSheet 256
+t Back 26 26 spring_outdoorsTileSheet 587
+t Back 19 27 spring_outdoorsTileSheet 587
+t Back 15 28 spring_outdoorsTileSheet 587
+t Back 1 30 spring_outdoorsTileSheet 381
+t Back 2 30 spring_outdoorsTileSheet 351
+t Back 1 31 spring_outdoorsTileSheet 381
+t Back 2 31 spring_outdoorsTileSheet 351
+t Buildings 33 2 spring_outdoorsTileSheet 16
+t Buildings 33 3 spring_outdoorsTileSheet 16
+t Buildings 33 4 spring_outdoorsTileSheet 469
+t Buildings 33 5 spring_outdoorsTileSheet 494
+t Buildings 33 6 spring_outdoorsTileSheet 519
+t Buildings 33 7 spring_outdoorsTileSheet 544
+t Buildings 35 13 spring_outdoorsTileSheet 113
+t Buildings 36 13 spring_outdoorsTileSheet 114
+t Buildings 37 13 spring_outdoorsTileSheet 16
+t Buildings 2 22 spring_outdoorsTileSheet 394
+t Buildings 2 23 spring_outdoorsTileSheet 419
+t Front 35 12 spring_outdoorsTileSheet 88
+t Front 36 12 spring_outdoorsTileSheet 89
+t Front 2 22 spring_outdoorsTileSheet 394
+t Front 2 23 spring_outdoorsTileSheet 419
+@ Combat_South
+s Farm_Combat 26 0
+s Farm_Combat 0 0
+s Farm_Combat 24 0
+s Farm_Combat 18 0
+s Farm_Combat 0 26
+s Farm_FourCorners 2 0
+s Farm -4 0
+s Farm_FourCorners 0 0
+s Farm_FourCorners 24 0
+s Farm_Combat 1 26
+s Farm_Combat 12 0
+s Farm_Combat 10 28
+s Farm_Combat 31 28
+s Farm_FourCorners 39 53
+s Farm_Combat 40 23
+s Farm_Combat 22 6
+s Farm_Combat 40 10
+s Farm_Combat 40 14
+s Farm_FourCorners 26 -1
+s Farm_Combat 40 24
+s Farm_Combat 6 27
+s Farm_Combat 4 28
+s Farm_Combat 7 27
+s Farm_Combat 3 26
+s Farm_Combat 11 32
+s Farm_Combat 40 25
+s Farm_Combat 3 32
+s Farm_Combat 12 32
+r 0*5 1*2 2*16 1*9 3*8
+r 0*5 1*2 2*17 1*8 3*8
+r 4*2 0*3 1*2 2*15 5*1 1*7 6*3 3*7
+r 4*3 0*2 1*2 2*3 1*1 3*1 2*10 5*1 1*7 6*2 7*2 3*6
+r 4*6 8*3 3*4 2*9 7*1 1*8 6*1 7*2 3*6
+r 4*6 8*3 9*1 3*3 2*8 7*2 1*8 7*3 3*6
+r 4*6 8*3 9*1 3*3 2*7 7*3 1*7 7*4 3*6
+r 4*6 8*3 9*1 3*3 2*7 7*3 1*6 7*5 3*6
+r 4*7 8*1 4*3 3*2 2*7 7*3 1*5 7*5 10*1 3*6
+r 4*11 11*1 2*13 7*7 3*8
+r 4*10 11*2 2*12 12*3 7*3 6*7 13*2 14*1
+r 4*10 11*1 15*3 2*9 12*7 6*7 13*2 14*1
+r 4*8 15*6 2*1 15*1 2*4 12*10 6*1 16*3 6*3 13*2 17*1
+r 4*8 15*2 11*1 15*2 2*2 15*2 2*2 12*11 18*1 16*1 17*1 19*5 17*2
+r 4*8 15*2 11*1 15*2 11*1 15*5 12*11 15*1 19*7 17*2
+r 4*8 15*1 11*5 15*5 12*11 19*8 17*2
+r 4*8 11*6 15*5 12*9 19*10 17*2
+r 4*8 11*7 12*13 19*11 17*1
+r 4*7 11*10 12*9 19*14
+r 4*7 11*12 12*8 19*13
+r 4*6 20*1 11*14 12*5 14*1 19*13
+r 4*5 21*1 22*1 23*1 11*13 19*1 12*4 24*1 19*13
+r 4*5 23*3 11*13 24*6 19*13
+r 4*5 23*3 11*11 24*8 25*1 19*12
+r 4*5 23*3 11*11 24*10 11*1 19*10
+r 4*1 21*1 4*1 26*1 23*3 11*12 24*11 19*10
+r 23*7 11*10 24*1 11*1 24*11 19*10
+r 23*7 11*10 24*13 19*10
+r 23*8 11*9 24*13 19*10
+r 23*9 11*7 24*14 19*10
+r 23*8 27*2 24*20 19*10
+r 23*8 27*2 24*19 19*11
+t Back 23 0 spring_outdoorsTileSheet 329
+t Back 22 1 spring_outdoorsTileSheet 351
+t Back 23 1 spring_outdoorsTileSheet 329
+t Back 11 2 spring_outdoorsTileSheet 286
+t Back 33 2 spring_outdoorsTileSheet 351
+t Back 11 3 spring_outdoorsTileSheet 311
+t Back 12 3 spring_outdoorsTileSheet 351
+t Back 16 3 spring_outdoorsTileSheet 227
+t Back 31 3 spring_outdoorsTileSheet 175
+t Back 32 3 spring_outdoorsTileSheet 350
+t Back 33 3 spring_outdoorsTileSheet 351
+t Back 34 3 spring_outdoorsTileSheet 351
+t Back 15 4 spring_outdoorsTileSheet 227
+t Back 16 4 spring_outdoorsTileSheet 227
+t Back 33 4 spring_outdoorsTileSheet 351
+t Back 15 5 spring_outdoorsTileSheet 587
+t Back 34 5 spring_outdoorsTileSheet 175
+t Back 16 6 spring_outdoorsTileSheet 226
+t Back 39 6 spring_outdoorsTileSheet 351
+t Back 39 7 spring_outdoorsTileSheet 403
+t Back 22 8 spring_outdoorsTileSheet 565
+t Back 23 8 spring_outdoorsTileSheet 227
+t Back 24 8 spring_outdoorsTileSheet 645
+t Back 36 8 spring_outdoorsTileSheet 226
+t Back 37 8 spring_outdoorsTileSheet2 740
+t Back 39 8 spring_outdoorsTileSheet 328
+t Back 36 9 spring_outdoorsTileSheet 231
+t Back 37 9 spring_outdoorsTileSheet2 756
+t Back 38 9 spring_outdoorsTileSheet 351
+t Back 39 9 spring_outdoorsTileSheet 376
+t Back 31 10 spring_outdoorsTileSheet 587
+t Back 38 10 spring_outdoorsTileSheet 352
+t Back 39 10 spring_outdoorsTileSheet 401
+t Back 37 11 spring_outdoorsTileSheet 351
+t Back 38 11 spring_outdoorsTileSheet 378
+t Back 39 11 spring_outdoorsTileSheet 326
+t Back 4 13 spring_outdoorsTileSheet 587
+t Back 25 15 spring_outdoorsTileSheet 587
+t Back 4 17 spring_outdoorsTileSheet 1272
+t Back 5 17 spring_outdoorsTileSheet2 868
+t Back 6 17 spring_outdoorsTileSheet2 869
+t Back 5 18 spring_outdoorsTileSheet 1299
+t Back 5 19 spring_outdoorsTileSheet 1229
+t Back 22 22 spring_outdoorsTileSheet 587
+t Back 28 22 spring_outdoorsTileSheet 177
+t Back 29 22 spring_outdoorsTileSheet 179
+t Back 11 23 spring_outdoorsTileSheet 1229
+t Back 24 23 spring_outdoorsTileSheet 227
+t Back 28 23 spring_outdoorsTileSheet 226
+t Back 29 23 spring_outdoorsTileSheet 513
+t Back 34 23 spring_outdoorsTileSheet 304
+t Back 24 24 spring_outdoorsTileSheet 251
+t Back 25 24 spring_outdoorsTileSheet 251
+t Back 27 24 spring_outdoorsTileSheet 227
+t Back 17 25 spring_outdoorsTileSheet 1271
+t Back 18 25 spring_outdoorsTileSheet 226
+t Back 24 25 spring_outdoorsTileSheet 326
+t Back 25 25 spring_outdoorsTileSheet 327
+t Back 10 26 spring_outdoorsTileSheet 1253
+t Back 24 26 spring_outdoorsTileSheet 351
+t Back 25 26 spring_outdoorsTileSheet 352
+t Back 10 27 spring_outdoorsTileSheet 1280
+t Back 11 27 spring_outdoorsTileSheet 1281
+t Back 18 27 spring_outdoorsTileSheet 227
+t Back 19 27 spring_outdoorsTileSheet 228
+t Back 18 28 spring_outdoorsTileSheet 587
+t Back 19 28 spring_outdoorsTileSheet2 740
+t Back 18 29 spring_outdoorsTileSheet 178
+t Buildings 33 2 spring_outdoorsTileSheet 16
+t Buildings 33 3 spring_outdoorsTileSheet 16
+t Buildings 33 4 spring_outdoorsTileSheet 469
+t Buildings 33 5 spring_outdoorsTileSheet 494
+t Buildings 33 6 spring_outdoorsTileSheet 519
+t Buildings 33 7 spring_outdoorsTileSheet 544
+t Buildings 35 13 spring_outdoorsTileSheet 113
+t Buildings 36 13 spring_outdoorsTileSheet 114
+t Buildings 37 13 spring_outdoorsTileSheet 16
+t Front 35 12 spring_outdoorsTileSheet 88
+t Front 36 12 spring_outdoorsTileSheet 89
+@ FourCorners_North
+s Farm 0 27
+s Farm_FourCorners 5 0
+s Farm_Mining 6 43
+s Farm_FourCorners -19 41
+s Farm_FourCorners 18 5
+s Farm_Mining 10 6
+s Farm -8 6
+s Farm_FourCorners 40 41
+s Farm_FourCorners 0 0
+s Farm_FourCorners 4 6
+s Farm 13 0
+s Farm_FourCorners 7 36
+s Farm_FourCorners 20 23
+s Farm_FourCorners 39 41
+s Farm_FourCorners 19 5
+s Farm_FourCorners 8 35
+s Farm_Mining 38 36
+s Farm_FourCorners 40 38
+s Farm_FourCorners 40 37
+s Farm_Mining 39 36
+s Farm_FourCorners 1 0
+s Farm_FourCorners 0 35
+s Farm_Mining 27 4
+s Farm_FourCorners 12 30
+s Farm_FourCorners 7 35
+s Farm_FourCorners 9 14
+s Farm_FourCorners 5 9
+s Farm_FourCorners 5 35
+s Farm_FourCorners -2 -8
+s Farm_FourCorners 8 13
+s Farm 27 -10
+s Farm_Mining 29 34
+s Farm_FourCorners 40 53
+s Farm_FourCorners 40 33
+s Farm_FourCorners 20 25
+s Farm_Mining 27 -10
+s Farm 0 33
+s Farm 65 10
+s Farm_FourCorners -1 -12
+s Farm 0 25
+s Farm_FourCorners 25 45
+s Farm 27 33
+s Farm_FourCorners 21 45
+s Farm_Mining 4 17
+s Farm_FourCorners 22 45
+s Farm_FourCorners 20 26
+s Farm 15 33
+s Farm_FourCorners 28 45
+s Farm_Mining 17 -7
+s Farm_Mining 44 -6
+s Farm_FourCorners 31 45
+s Farm_Mining 40 15
+s Farm_Mining 3 18
+s Farm_FourCorners 40 8
+r 0*5 1*17 2*1 3*3 4*1 5*1 6*5 7*7
+r 0*5 1*17 2*1 3*3 4*1 5*1 6*5 7*7
+r 0*5 8*2 1*15 2*1 3*3 4*1 9*1 6*6 7*6
+r 0*5 10*2 1*13 2*3 11*1 3*2 12*2 6*5 13*3 7*4
+r 0*5 10*2 1*13 2*4 3*2 12*3 6*4 13*3 7*4
+r 0*5 10*2 1*13 2*5 14*1 12*3 6*4 13*3 7*4
+r 0*5 10*2 1*13 2*5 15*1 12*9 16*1 17*1 18*1 7*1 19*1
+r 0*4 8*1 10*2 1*13 2*4 15*1 9*1 12*10 18*4
+r 0*4 20*1 21*2 1*13 2*3 22*1 23*1 12*11 18*4
+r 0*4 20*1 21*2 1*11 24*4 23*3 12*11 18*4
+r 0*5 21*2 1*6 9*5 24*6 25*1 12*11 18*4
+r 0*5 21*2 9*1 1*3 9*7 24*5 26*2 12*10 27*1 28*1 18*3
+r 0*5 21*2 9*1 1*2 9*8 24*5 26*2 29*1 12*10 30*1 18*3
+r 0*5 9*1 21*2 9*10 1*1 24*3 12*1 26*2 31*5 12*6 32*1 33*3
+r 0*5 9*13 34*4 12*3 31*5 12*6 32*1 33*3
+r 0*5 9*12 34*8 31*5 12*4 35*3 33*3
+r 0*5 36*1 9*10 34*10 12*1 31*3 12*4 35*3 33*3
+r 0*4 37*7 34*15 12*1 31*3 12*5 38*1 28*1 33*3
+r 0*3 39*1 37*7 34*17 12*8 40*1 33*3
+r 36*1 0*2 39*1 37*7 34*17 41*1 42*1 43*1 12*5 40*1 33*3
+r 36*4 37*7 34*17 43*1 42*4 40*4 33*3
+r 36*4 37*7 34*17 44*1 42*4 40*4 33*3
+r 36*4 37*7 33*1 34*16 44*1 42*4 40*7
+r 36*4 37*7 45*1 34*17 42*4 40*7
+r 36*5 37*5 45*1 34*18 42*4 40*7
+r 36*5 37*5 34*19 42*4 40*7
+r 36*6 46*1 41*2 45*1 41*1 34*17 47*1 42*4 40*7
+r 36*4 37*2 41*8 34*14 47*1 42*4 40*7
+r 36*3 41*1 46*1 41*10 34*7 48*1 49*2 34*2 50*1 42*5 40*7
+r 41*15 51*3 48*5 49*2 34*1 50*2 42*5 40*7
+r 41*15 51*2 48*7 52*2 50*3 42*4 40*7
+r 41*15 53*1 51*1 48*7 52*2 50*3 42*4 40*7
+t AlwaysFront 37 18
+t AlwaysFront 37 19
+t AlwaysFront 37 20
+t AlwaysFront 14 27
+t AlwaysFront 26 27 spring_outdoorsTileSheet 1018
+t AlwaysFront 27 27 spring_outdoorsTileSheet 1044
+t AlwaysFront 28 27 spring_outdoorsTileSheet 1069
+t AlwaysFront 14 28
+t AlwaysFront 26 28 spring_outdoorsTileSheet 1044
+t AlwaysFront 27 28 spring_outdoorsTileSheet 1069
+t AlwaysFront 14 29
+t AlwaysFront 26 29 spring_outdoorsTileSheet 1069
+t AlwaysFront 27 29 spring_outdoorsTileSheet 1070
+t AlwaysFront 14 30
+t AlwaysFront 26 30 spring_outdoorsTileSheet 1070
+t AlwaysFront 14 31
+t AlwaysFront 26 31 spring_outdoorsTileSheet 1070
+t Back 2 2 spring_outdoorsTileSheet 351
+t Back 3 2 spring_outdoorsTileSheet 351
+t Back 4 2 spring_outdoorsTileSheet 351
+t Back 1 3 spring_outdoorsTileSheet 351
+t Back 3 3 spring_outdoorsTileSheet 376
+t Back 4 3 spring_outdoorsTileSheet 403
+t Back 23 3 spring_outdoorsTileSheet 226
+t Back 31 3 spring_outdoorsTileSheet 587
+t Back 20 7 spring_outdoorsTileSheet 587
+t Back 21 7 spring_outdoorsTileSheet 587
+t Back 30 7 spring_outdoorsTileSheet 587
+t Back 36 7 spring_outdoorsTileSheet 645
+t Back 19 8 spring_outdoorsTileSheet 565
+t Back 20 8 spring_outdoorsTileSheet 587
+t Back 33 8 spring_outdoorsTileSheet 227
+t Back 36 8 spring_outdoorsTileSheet 587
+t Back 33 9 spring_outdoorsTileSheet 178
+t Back 34 9 spring_outdoorsTileSheet 251
+t Back 35 9 spring_outdoorsTileSheet 251
+t Back 36 9 spring_outdoorsTileSheet 251
+t Back 35 10 spring_outdoorsTileSheet 175
+t Back 36 10 spring_outdoorsTileSheet 175
+t Back 27 11 spring_outdoorsTileSheet 587
+t Back 35 11 spring_outdoorsTileSheet 351
+t Back 36 11 spring_outdoorsTileSheet 351
+t Back 3 12 spring_outdoorsTileSheet 587
+t Back 36 12 spring_outdoorsTileSheet 351
+t Back 26 13 spring_outdoorsTileSheet 227
+t Back 36 13 spring_outdoorsTileSheet 351
+t Back 25 14 spring_outdoorsTileSheet 227
+t Back 26 14 spring_outdoorsTileSheet 623
+t Back 27 14 spring_outdoorsTileSheet 588
+t Back 36 14 spring_outdoorsTileSheet 351
+t Back 21 15 spring_outdoorsTileSheet 226
+t Back 26 15 spring_outdoorsTileSheet 176
+t Back 27 15 spring_outdoorsTileSheet 645
+t Back 36 17 spring_outdoorsTileSheet 587
+t Back 36 18 spring_outdoorsTileSheet 587
+t Back 31 19 spring_outdoorsTileSheet 587
+t Back 36 19 spring_outdoorsTileSheet 537
+t Back 0 20 spring_outdoorsTileSheet 352
+t Back 1 20 spring_outdoorsTileSheet 400
+t Back 4 20 spring_outdoorsTileSheet 181
+t Back 28 20 spring_outdoorsTileSheet 587
+t Back 0 21 spring_outdoorsTileSheet 378
+t Back 1 21 spring_outdoorsTileSheet 326
+t Back 4 21 spring_outdoorsTileSheet 227
+t Back 13 21 spring_outdoorsTileSheet 227
+t Back 28 21 spring_outdoorsTileSheet 587
+t Back 0 22 spring_outdoorsTileSheet 351
+t Back 12 22 spring_outdoorsTileSheet 227
+t Back 13 22 spring_outdoorsTileSheet 615
+t Back 28 22 spring_outdoorsTileSheet 587
+t Back 28 23 spring_outdoorsTileSheet 587
+t Back 6 24 spring_outdoorsTileSheet 226
+t Back 9 24 spring_outdoorsTileSheet 226
+t Back 12 24 spring_outdoorsTileSheet 587
+t Back 28 24 spring_outdoorsTileSheet 587
+t Back 12 26 spring_outdoorsTileSheet 587
+t Back 21 27 spring_outdoorsTileSheet 227
+t Back 22 27 spring_outdoorsTileSheet 228
+t Back 23 27 spring_outdoorsTileSheet 175
+t Back 26 27 spring_outdoorsTileSheet 587
+t Back 27 27 spring_outdoorsTileSheet 587
+t Back 28 27 spring_outdoorsTileSheet 587
+t Back 21 28 spring_outdoorsTileSheet 227
+t Back 22 28 spring_outdoorsTileSheet2 740
+t Back 26 28 spring_outdoorsTileSheet 587
+t Back 27 28 spring_outdoorsTileSheet 587
+t Back 26 29 spring_outdoorsTileSheet 587
+t Back 27 29 spring_outdoorsTileSheet 587
+t Back 26 30 spring_outdoorsTileSheet 587
+t Back 26 31 spring_outdoorsTileSheet 587
+t Buildings 35 10 spring_outdoorsTileSheet 88
+t Buildings 36 10 spring_outdoorsTileSheet 89
+t Buildings 35 11 spring_outdoorsTileSheet 113
+t Buildings 36 11 spring_outdoorsTileSheet 114
+t Buildings 36 12 spring_outdoorsTileSheet 16
+t Buildings 36 13 spring_outdoorsTileSheet 16
+t Buildings 36 14 spring_outdoorsTileSheet 16
+t Buildings 36 17 spring_outdoorsTileSheet 493
+t Buildings 36 18 spring_outdoorsTileSheet 518
+t Buildings 36 19 spring_outdoorsTileSheet 543
+t Buildings 37 22 spring_outdoorsTileSheet 63
+t Buildings 38 22 spring_outdoorsTileSheet 64
+t Buildings 39 22 spring_outdoorsTileSheet 65
+t Buildings 26 27 spring_outdoorsTileSheet 16
+t Buildings 27 27 spring_outdoorsTileSheet 16
+t Buildings 28 27 spring_outdoorsTileSheet 16
+t Buildings 26 28 spring_outdoorsTileSheet 16
+t Buildings 27 28 spring_outdoorsTileSheet 16
+t Buildings 26 29 spring_outdoorsTileSheet 16
+t Buildings 27 29 spring_outdoorsTileSheet 16
+t Buildings 26 30 spring_outdoorsTileSheet 16
+t Buildings 26 31 spring_outdoorsTileSheet 16
+t Front 35 10
+t Front 36 10
+t Front 38 18
+t Front 39 18
+t Front 38 19
+t Front 39 19
+t Front 37 20 spring_outdoorsTileSheet 13
+t Front 38 20 spring_outdoorsTileSheet 14
+t Front 39 20 spring_outdoorsTileSheet 15
+t Front 37 21 spring_outdoorsTileSheet 38
+t Front 38 21 spring_outdoorsTileSheet 39
+t Front 39 21 spring_outdoorsTileSheet 40
+t Front 38 22
+t Front 14 27
+t Front 14 28
+t Front 14 29
+t Front 14 30
+t Front 14 31
+@ FourCorners_East
+s Farm_FourCorners 14 3
+s Farm 36 3
+s Farm_Mining 17 46
+s Farm_Mining 25 24
+s Farm_FourCorners 30 5
+s Farm_FourCorners 4 6
+s Farm_Mining 10 6
+s Farm -8 6
+s Farm_FourCorners 40 41
+s Farm -7 6
+s Farm_Mining 17 23
+s Farm -9 6
+s Farm_FourCorners 20 23
+s Farm_Mining 39 25
+s Farm_Mining 38 7
+s Farm 4 16
+s Farm_FourCorners 21 38
+s Farm_FourCorners 12 6
+s Farm_FourCorners 6 8
+s Farm_FourCorners 40 37
+s Farm_Mining 39 36
+s Farm_FourCorners 40 38
+s Farm_FourCorners 5 9
+s Farm_FourCorners 9 14
+s Farm_FourCorners 5 35
+s Farm_FourCorners -2 -8
+s Farm 0 33
+s Farm_FourCorners 20 25
+s Farm_FourCorners 8 13
+s Farm 27 -10
+s Farm_Mining 29 34
+s Farm_FourCorners 34 -10
+s Farm_FourCorners 40 33
+s Farm_Mining -10 -13
+s Farm_FourCorners 13 -13
+s Farm 65 10
+s Farm_FourCorners 21 45
+s Farm_FourCorners -1 -12
+s Farm_FourCorners 25 45
+s Farm_FourCorners 20 22
+s Farm -21 7
+s Farm_FourCorners 22 45
+s Farm_FourCorners 28 45
+s Farm_Mining 5 -5
+s Farm_FourCorners 31 45
+s Farm_Mining 56 -9
+s Farm_Mining 50 -9
+r 0*8 1*1 2*3 3*2 4*1 5*12 6*1 7*5 8*7
+r 0*9 2*3 3*3 5*12 6*1 7*5 8*7
+r 0*9 2*3 3*3 5*10 9*1 5*1 10*1 7*5 11*3 8*4
+r 0*9 2*4 3*2 5*10 12*3 7*5 11*3 8*4
+r 0*9 2*4 5*12 12*4 7*4 13*3 8*4
+r 0*9 2*3 14*1 5*13 12*3 7*4 13*3 8*4
+r 15*3 16*1 0*5 17*2 14*2 5*12 18*1 12*9 11*1 8*1 19*1 8*1 20*1
+r 15*4 5*1 0*3 5*4 14*1 5*12 18*1 12*10 21*1 19*3
+r 15*4 5*1 16*1 5*19 12*11 19*4
+r 15*4 5*21 12*11 19*4
+r 15*4 5*18 22*2 23*1 12*11 19*4
+r 15*4 5*18 22*3 12*10 24*1 25*1 19*3
+r 26*5 5*13 27*1 5*3 22*3 28*1 12*10 29*1 19*3
+r 26*5 5*13 27*4 22*3 30*5 12*6 31*1 32*3
+r 26*5 5*13 27*5 12*2 30*5 12*6 33*1 32*3
+r 26*5 5*12 27*8 30*5 12*4 34*1 33*2 32*3
+r 26*6 5*2 35*1 36*1 5*6 27*10 12*1 30*3 12*7 32*3
+r 26*5 35*6 27*15 12*1 30*3 12*5 37*1 25*1 32*3
+r 26*4 35*7 27*17 12*8 38*1 32*3
+r 26*4 35*7 27*17 12*2 39*1 12*5 38*1 32*3
+r 26*4 35*7 27*17 40*1 36*4 38*4 32*3
+r 26*4 35*7 27*17 41*1 36*4 38*4 32*3
+r 26*4 35*7 32*1 27*16 41*1 36*4 38*7
+r 26*4 35*7 0*1 27*17 36*4 38*7
+r 26*5 35*3 12*1 35*1 26*1 27*18 36*4 38*7
+r 26*12 27*17 36*4 38*7
+r 26*12 27*16 42*1 36*4 38*7
+r 26*12 5*1 43*1 27*14 42*1 36*4 38*7
+r 26*13 5*3 27*11 44*1 36*5 38*7
+r 26*16 45*2 27*8 44*2 36*5 38*7
+r 26*17 45*2 27*7 44*3 36*4 38*7
+r 26*17 45*2 46*3 27*4 44*2 36*5 38*7
+t AlwaysFront 37 18
+t AlwaysFront 37 19
+t AlwaysFront 37 20
+t AlwaysFront 26 27 spring_outdoorsTileSheet 1018
+t AlwaysFront 27 27 spring_outdoorsTileSheet 1044
+t AlwaysFront 28 27 spring_outdoorsTileSheet 1069
+t AlwaysFront 26 28 spring_outdoorsTileSheet 1044
+t AlwaysFront 27 28 spring_outdoorsTileSheet 1069
+t AlwaysFront 26 29 spring_outdoorsTileSheet 1069
+t AlwaysFront 27 29 spring_outdoorsTileSheet 1070
+t AlwaysFront 26 30 spring_outdoorsTileSheet 1070
+t AlwaysFront 26 31 spring_outdoorsTileSheet 1070
+t Back 18 2 spring_outdoorsTileSheet 565
+t Back 19 2 spring_outdoorsTileSheet 587
+t Back 20 2 spring_outdoorsTileSheet 645
+t Back 31 3 spring_outdoorsTileSheet 226
+t Back 9 4 spring_outdoorsTileSheet 227
+t Back 10 4 spring_outdoorsTileSheet 226
+t Back 0 5 spring_outdoorsTileSheet 587
+t Back 1 5 spring_outdoorsTileSheet 587
+t Back 2 5 spring_outdoorsTileSheet 587
+t Back 3 5 spring_outdoorsTileSheet 645
+t Back 8 5 spring_outdoorsTileSheet 565
+t Back 9 5 spring_outdoorsTileSheet 227
+t Back 30 7 spring_outdoorsTileSheet 587
+t Back 36 7 spring_outdoorsTileSheet 645
+t Back 33 8 spring_outdoorsTileSheet 227
+t Back 36 8 spring_outdoorsTileSheet 587
+t Back 33 9 spring_outdoorsTileSheet 178
+t Back 34 9 spring_outdoorsTileSheet 251
+t Back 35 9 spring_outdoorsTileSheet 251
+t Back 36 9 spring_outdoorsTileSheet 251
+t Back 35 10 spring_outdoorsTileSheet 175
+t Back 36 10 spring_outdoorsTileSheet 175
+t Back 27 11 spring_outdoorsTileSheet 587
+t Back 35 11 spring_outdoorsTileSheet 351
+t Back 36 11 spring_outdoorsTileSheet 351
+t Back 0 12 spring_outdoorsTileSheet 256
+t Back 1 12 spring_outdoorsTileSheet 400
+t Back 36 12 spring_outdoorsTileSheet 351
+t Back 0 13 spring_outdoorsTileSheet 400
+t Back 26 13 spring_outdoorsTileSheet 615
+t Back 36 13 spring_outdoorsTileSheet 351
+t Back 25 14 spring_outdoorsTileSheet 587
+t Back 36 14 spring_outdoorsTileSheet 351
+t Back 22 15 spring_outdoorsTileSheet 587
+t Back 4 16 spring_outdoorsTileSheet 587
+t Back 36 17 spring_outdoorsTileSheet 587
+t Back 3 18 spring_outdoorsTileSheet 587
+t Back 36 18 spring_outdoorsTileSheet 587
+t Back 31 19 spring_outdoorsTileSheet 587
+t Back 36 19 spring_outdoorsTileSheet 537
+t Back 0 20 spring_outdoorsTileSheet 351
+t Back 1 20 spring_outdoorsTileSheet 378
+t Back 4 20 spring_outdoorsTileSheet 181
+t Back 28 20 spring_outdoorsTileSheet 587
+t Back 1 21 spring_outdoorsTileSheet 351
+t Back 4 21 spring_outdoorsTileSheet 227
+t Back 28 21 spring_outdoorsTileSheet 587
+t Back 12 22 spring_outdoorsTileSheet 227
+t Back 28 22 spring_outdoorsTileSheet 587
+t Back 13 23 spring_outdoorsTileSheet 645
+t Back 28 23 spring_outdoorsTileSheet 587
+t Back 6 24 spring_outdoorsTileSheet 226
+t Back 9 24 spring_outdoorsTileSheet 226
+t Back 13 24 spring_outdoorsTileSheet 227
+t Back 28 24 spring_outdoorsTileSheet 587
+t Back 12 25 spring_outdoorsTileSheet 227
+t Back 13 25 spring_outdoorsTileSheet 623
+t Back 14 25 spring_outdoorsTileSheet 588
+t Back 13 26 spring_outdoorsTileSheet 176
+t Back 14 26 spring_outdoorsTileSheet 645
+t Back 23 27 spring_outdoorsTileSheet 175
+t Back 26 27 spring_outdoorsTileSheet 587
+t Back 27 27 spring_outdoorsTileSheet 587
+t Back 28 27 spring_outdoorsTileSheet 587
+t Back 26 28 spring_outdoorsTileSheet 587
+t Back 27 28 spring_outdoorsTileSheet 587
+t Back 16 29 spring_outdoorsTileSheet 327
+t Back 22 29 spring_outdoorsTileSheet 175
+t Back 26 29 spring_outdoorsTileSheet 587
+t Back 27 29 spring_outdoorsTileSheet 587
+t Back 1 30 spring_outdoorsTileSheet 380
+t Back 2 30 spring_outdoorsTileSheet 381
+t Back 15 30 spring_outdoorsTileSheet 356
+t Back 16 30 spring_outdoorsTileSheet 352
+t Back 20 30 spring_outdoorsTileSheet 227
+t Back 21 30 spring_outdoorsTileSheet2 740
+t Back 26 30 spring_outdoorsTileSheet 587
+t Back 15 31 spring_outdoorsTileSheet 356
+t Back 16 31 spring_outdoorsTileSheet 352
+t Back 22 31 spring_outdoorsTileSheet 175
+t Back 23 31 spring_outdoorsTileSheet 200
+t Back 26 31 spring_outdoorsTileSheet 587
+t Buildings 35 10 spring_outdoorsTileSheet 88
+t Buildings 36 10 spring_outdoorsTileSheet 89
+t Buildings 35 11 spring_outdoorsTileSheet 113
+t Buildings 36 11 spring_outdoorsTileSheet 114
+t Buildings 36 12 spring_outdoorsTileSheet 16
+t Buildings 36 13 spring_outdoorsTileSheet 16
+t Buildings 36 14 spring_outdoorsTileSheet 16
+t Buildings 36 17 spring_outdoorsTileSheet 493
+t Buildings 36 18 spring_outdoorsTileSheet 518
+t Buildings 36 19 spring_outdoorsTileSheet 543
+t Buildings 37 22 spring_outdoorsTileSheet 63
+t Buildings 38 22 spring_outdoorsTileSheet 64
+t Buildings 39 22 spring_outdoorsTileSheet 65
+t Buildings 26 27 spring_outdoorsTileSheet 16
+t Buildings 27 27 spring_outdoorsTileSheet 16
+t Buildings 28 27 spring_outdoorsTileSheet 16
+t Buildings 26 28 spring_outdoorsTileSheet 16
+t Buildings 27 28 spring_outdoorsTileSheet 16
+t Buildings 15 29 spring_outdoorsTileSheet 88
+t Buildings 16 29 spring_outdoorsTileSheet 89
+t Buildings 26 29 spring_outdoorsTileSheet 16
+t Buildings 27 29 spring_outdoorsTileSheet 16
+t Buildings 15 30 spring_outdoorsTileSheet 113
+t Buildings 16 30 spring_outdoorsTileSheet 114
+t Buildings 26 30 spring_outdoorsTileSheet 16
+t Buildings 15 31 spring_outdoorsTileSheet 356
+t Buildings 16 31 spring_outdoorsTileSheet 352
+t Buildings 26 31 spring_outdoorsTileSheet 16
+t Front 35 10
+t Front 36 10
+t Front 38 18
+t Front 39 18
+t Front 38 19
+t Front 39 19
+t Front 37 20 spring_outdoorsTileSheet 13
+t Front 38 20 spring_outdoorsTileSheet 14
+t Front 39 20 spring_outdoorsTileSheet 15
+t Front 37 21 spring_outdoorsTileSheet 38
+t Front 38 21 spring_outdoorsTileSheet 39
+t Front 39 21 spring_outdoorsTileSheet 40
+t Front 38 22
+t Front 15 29
+@ FourCorners_South
+s Farm_FourCorners 57 35
+s Farm 27 0
+s Farm_FourCorners 27 5
+s Farm_FourCorners 35 41
+s Farm_FourCorners 4 6
+s Farm_Mining 10 6
+s Farm -8 6
+s Farm_FourCorners 40 41
+s Farm_Mining 3 49
+s Farm_FourCorners 41 41
+s Farm_Mining 17 23
+s Farm 0 27
+s Farm_Mining 32 24
+s Farm_FourCorners 20 23
+s Farm_FourCorners 39 41
+s Farm 0 0
+s Farm_FourCorners -2 41
+s Farm_FourCorners 54 42
+s Farm_FourCorners 35 43
+s Farm_FourCorners 6 8
+s Farm_Mining 38 36
+s Farm_FourCorners 40 38
+s Farm_FourCorners 40 37
+s Farm_Mining 39 36
+s Farm_FourCorners 1 0
+s Farm_FourCorners 13 0
+s Farm_FourCorners 5 9
+s Farm_FourCorners 9 14
+s Farm_FourCorners 5 35
+s Farm_FourCorners -2 -8
+s Farm_FourCorners 0 35
+s Farm_FourCorners 8 13
+s Farm 27 -10
+s Farm_FourCorners 20 25
+s Farm_Mining 29 34
+s Farm_FourCorners 40 53
+s Farm_FourCorners 40 33
+s Farm_Mining 27 -10
+s Farm 65 10
+s Farm_FourCorners -1 -12
+s Farm 0 25
+s Farm_FourCorners 25 45
+s Farm 0 33
+s Farm_FourCorners 20 22
+s Farm -21 7
+s Farm_FourCorners 21 45
+s Farm_FourCorners 22 45
+s Farm_FourCorners 28 45
+s Farm_Mining 5 -5
+s Farm_FourCorners 31 45
+s Farm_Mining 56 -9
+s Farm_Mining 50 -9
+r 0*12 1*3 2*2 3*9 4*1 5*1 6*5 7*7
+r 0*12 1*3 2*2 8*1 3*8 4*1 5*1 6*5 7*7
+r 0*12 1*2 2*3 8*1 3*7 9*1 4*1 10*1 6*6 7*6
+r 0*2 11*3 0*7 1*2 12*4 3*6 2*1 13*3 6*5 14*3 7*4
+r 11*5 15*1 0*6 1*2 12*4 3*5 16*1 13*5 6*4 14*3 7*4
+r 11*5 15*1 0*5 1*3 12*4 3*6 13*1 4*1 13*3 6*4 14*3 7*4
+r 11*5 0*6 1*3 17*3 4*3 3*1 18*2 4*2 19*1 13*9 20*1 21*1 22*1 7*1 23*1
+r 11*4 15*1 0*6 1*3 4*11 19*1 13*10 22*4
+r 11*4 24*1 25*1 0*4 1*4 4*11 13*11 22*4
+r 11*4 24*1 11*2 0*3 1*4 4*11 13*11 22*4
+r 11*7 0*4 1*3 4*8 26*2 27*1 13*11 22*4
+r 11*7 4*1 0*3 1*1 4*10 26*3 13*10 28*1 29*1 22*3
+r 11*5 30*2 4*1 0*1 4*2 1*1 4*6 18*1 4*3 26*3 31*1 13*10 32*1 22*3
+r 11*5 4*1 30*1 4*11 33*4 26*3 34*5 13*6 35*1 36*3
+r 11*5 4*13 33*5 13*2 34*5 13*6 35*1 36*3
+r 11*5 4*12 33*8 34*5 13*4 37*3 36*3
+r 11*6 4*10 33*10 13*1 34*3 13*4 37*3 36*3
+r 11*4 38*7 33*15 13*1 34*3 13*5 39*1 29*1 36*3
+r 11*3 40*1 38*7 33*17 13*8 41*1 36*3
+r 42*1 11*2 40*1 38*7 33*17 13*2 43*1 13*5 41*1 36*3
+r 42*4 38*7 33*17 44*1 45*4 41*4 36*3
+r 42*4 38*7 33*17 46*1 45*4 41*4 36*3
+r 42*4 38*7 36*1 33*16 46*1 45*4 41*7
+r 42*4 38*7 33*18 45*4 41*7
+r 42*5 38*4 33*20 45*4 41*7
+r 42*8 33*21 45*4 41*7
+r 42*8 4*1 33*19 47*1 45*4 41*7
+r 42*11 33*2 48*1 33*14 47*1 45*4 41*7
+r 42*12 4*4 33*11 49*1 45*5 41*7
+r 42*16 50*2 33*8 49*2 45*5 41*7
+r 42*17 50*2 33*7 49*3 45*4 41*7
+r 42*17 50*2 51*3 33*4 49*3 45*4 41*7
+t AlwaysFront 37 18
+t AlwaysFront 37 19
+t AlwaysFront 37 20
+t AlwaysFront 26 27 spring_outdoorsTileSheet 1018
+t AlwaysFront 27 27 spring_outdoorsTileSheet 1044
+t AlwaysFront 28 27 spring_outdoorsTileSheet 1069
+t AlwaysFront 26 28 spring_outdoorsTileSheet 1044
+t AlwaysFront 27 28 spring_outdoorsTileSheet 1069
+t AlwaysFront 26 29 spring_outdoorsTileSheet 1069
+t AlwaysFront 27 29 spring_outdoorsTileSheet 1070
+t AlwaysFront 26 30 spring_outdoorsTileSheet 1070
+t AlwaysFront 26 31 spring_outdoorsTileSheet 1070
+t Back 18 2 spring_outdoorsTileSheet 565
+t Back 19 2 spring_outdoorsTileSheet 227
+t Back 20 2 spring_outdoorsTileSheet 645
+t Back 30 2 spring_outdoorsTileSheet 565
+t Back 31 2 spring_outdoorsTileSheet 587
+t Back 32 2 spring_outdoorsTileSheet 645
+t Back 30 7 spring_outdoorsTileSheet 587
+t Back 36 7 spring_outdoorsTileSheet 645
+t Back 33 8 spring_outdoorsTileSheet 227
+t Back 36 8 spring_outdoorsTileSheet 587
+t Back 6 9 spring_outdoorsTileSheet 587
+t Back 33 9 spring_outdoorsTileSheet 178
+t Back 34 9 spring_outdoorsTileSheet 251
+t Back 35 9 spring_outdoorsTileSheet 251
+t Back 36 9 spring_outdoorsTileSheet 251
+t Back 35 10 spring_outdoorsTileSheet 175
+t Back 36 10 spring_outdoorsTileSheet 175
+t Back 27 11 spring_outdoorsTileSheet 587
+t Back 35 11 spring_outdoorsTileSheet 351
+t Back 36 11 spring_outdoorsTileSheet 351
+t Back 3 12 spring_outdoorsTileSheet 226
+t Back 36 12 spring_outdoorsTileSheet 351
+t Back 26 13 spring_outdoorsTileSheet 463
+t Back 36 13 spring_outdoorsTileSheet 351
+t Back 26 14 spring_outdoorsTileSheet 587
+t Back 27 14 spring_outdoorsTileSheet 588
+t Back 36 14 spring_outdoorsTileSheet 351
+t Back 21 15 spring_outdoorsTileSheet 587
+t Back 26 15 spring_outdoorsTileSheet 226
+t Back 27 15 spring_outdoorsTileSheet 645
+t Back 36 17 spring_outdoorsTileSheet 587
+t Back 36 18 spring_outdoorsTileSheet 587
+t Back 31 19 spring_outdoorsTileSheet 587
+t Back 36 19 spring_outdoorsTileSheet 537
+t Back 0 20 spring_outdoorsTileSheet 378
+t Back 1 20 spring_outdoorsTileSheet 326
+t Back 4 20 spring_outdoorsTileSheet 181
+t Back 28 20 spring_outdoorsTileSheet 587
+t Back 0 21 spring_outdoorsTileSheet 376
+t Back 1 21 spring_outdoorsTileSheet 351
+t Back 4 21 spring_outdoorsTileSheet 587
+t Back 13 21 spring_outdoorsTileSheet 227
+t Back 28 21 spring_outdoorsTileSheet 587
+t Back 0 22 spring_outdoorsTileSheet 303
+t Back 12 22 spring_outdoorsTileSheet 227
+t Back 13 22 spring_outdoorsTileSheet 615
+t Back 28 22 spring_outdoorsTileSheet 587
+t Back 28 23 spring_outdoorsTileSheet 587
+t Back 6 24 spring_outdoorsTileSheet 226
+t Back 9 24 spring_outdoorsTileSheet 226
+t Back 12 24 spring_outdoorsTileSheet 587
+t Back 28 24 spring_outdoorsTileSheet 587
+t Back 12 26 spring_outdoorsTileSheet 587
+t Back 23 27 spring_outdoorsTileSheet 175
+t Back 26 27 spring_outdoorsTileSheet 587
+t Back 27 27 spring_outdoorsTileSheet 587
+t Back 28 27 spring_outdoorsTileSheet 587
+t Back 23 28 spring_outdoorsTileSheet 325
+t Back 26 28 spring_outdoorsTileSheet 587
+t Back 27 28 spring_outdoorsTileSheet 587
+t Back 16 29 spring_outdoorsTileSheet 327
+t Back 22 29 spring_outdoorsTileSheet 175
+t Back 23 29 spring_outdoorsTileSheet 375
+t Back 26 29 spring_outdoorsTileSheet 587
+t Back 27 29 spring_outdoorsTileSheet 587
+t Back 1 30 spring_outdoorsTileSheet 381
+t Back 2 30 spring_outdoorsTileSheet 351
+t Back 15 30 spring_outdoorsTileSheet 356
+t Back 16 30 spring_outdoorsTileSheet 352
+t Back 20 30 spring_outdoorsTileSheet 227
+t Back 21 30 spring_outdoorsTileSheet2 740
+t Back 26 30 spring_outdoorsTileSheet 587
+t Back 1 31 spring_outdoorsTileSheet 381
+t Back 2 31 spring_outdoorsTileSheet 351
+t Back 15 31 spring_outdoorsTileSheet 356
+t Back 16 31 spring_outdoorsTileSheet 352
+t Back 22 31 spring_outdoorsTileSheet 175
+t Back 23 31 spring_outdoorsTileSheet 200
+t Back 26 31 spring_outdoorsTileSheet 587
+t Buildings 35 10 spring_outdoorsTileSheet 88
+t Buildings 36 10 spring_outdoorsTileSheet 89
+t Buildings 35 11 spring_outdoorsTileSheet 113
+t Buildings 36 11 spring_outdoorsTileSheet 114
+t Buildings 36 12 spring_outdoorsTileSheet 16
+t Buildings 36 13 spring_outdoorsTileSheet 16
+t Buildings 36 14 spring_outdoorsTileSheet 16
+t Buildings 36 17 spring_outdoorsTileSheet 493
+t Buildings 36 18 spring_outdoorsTileSheet 518
+t Buildings 36 19 spring_outdoorsTileSheet 543
+t Buildings 37 22 spring_outdoorsTileSheet 63
+t Buildings 38 22 spring_outdoorsTileSheet 64
+t Buildings 39 22 spring_outdoorsTileSheet 65
+t Buildings 26 27 spring_outdoorsTileSheet 16
+t Buildings 27 27 spring_outdoorsTileSheet 16
+t Buildings 28 27 spring_outdoorsTileSheet 16
+t Buildings 26 28 spring_outdoorsTileSheet 16
+t Buildings 27 28 spring_outdoorsTileSheet 16
+t Buildings 15 29 spring_outdoorsTileSheet 88
+t Buildings 16 29 spring_outdoorsTileSheet 89
+t Buildings 26 29 spring_outdoorsTileSheet 16
+t Buildings 27 29 spring_outdoorsTileSheet 16
+t Buildings 15 30 spring_outdoorsTileSheet 113
+t Buildings 16 30 spring_outdoorsTileSheet 114
+t Buildings 26 30 spring_outdoorsTileSheet 16
+t Buildings 15 31 spring_outdoorsTileSheet 356
+t Buildings 16 31 spring_outdoorsTileSheet 352
+t Buildings 26 31 spring_outdoorsTileSheet 16
+t Front 35 10
+t Front 36 10
+t Front 38 18
+t Front 39 18
+t Front 38 19
+t Front 39 19
+t Front 37 20 spring_outdoorsTileSheet 13
+t Front 38 20 spring_outdoorsTileSheet 14
+t Front 39 20 spring_outdoorsTileSheet 15
+t Front 37 21 spring_outdoorsTileSheet 38
+t Front 38 21 spring_outdoorsTileSheet 39
+t Front 39 21 spring_outdoorsTileSheet 40
+t Front 38 22
+t Front 15 29
+@ Ranching_North
+s Farm_Ranching 38 0
+s Farm_Ranching 68 68
+s Farm_Ranching 50 0
+s Farm_Ranching 60 43
+s Farm_Ranching 25 4
+s Farm_Ranching 60 14
+s Forest 69 57
+s Farm 24 3
+s Farm 26 1
+s Farm 22 0
+s BusStop 15 7
+s Farm_Ranching 29 3
+s Farm_Ranching 28 1
+s Farm_Ranching 30 3
+s Farm_Ranching 3 4
+s Farm 25 3
+s Forest 76 48
+s Forest 79 53
+s Forest 79 47
+s Farm_Ranching 38 2
+s Farm 26 3
+s Farm 25 2
+s Farm_Ranching 35 1
+s Farm_Ranching 60 15
+s Farm 5 1
+s Forest 46 61
+s Farm_Ranching 10 3
+s Farm_Ranching -15 41
+s Farm_Ranching 29 43
+s Farm 25 -16
+s BusStop 18 -9
+s Farm_Ranching 9 43
+s Farm_Ranching 43 -2
+s Farm_Ranching 42 -2
+s Farm_Ranching 66 43
+s Farm_Ranching 10 43
+s Farm_Ranching -2 24
+s Farm_Ranching 61 40
+s Farm_Ranching 40 32
+s Farm_Ranching 39 32
+s Farm_Ranching 5 43
+s Farm_Ranching 11 43
+s Farm_Ranching 62 38
+s Forest -18 57
+s Forest 80 30
+s Forest -13 1
+s Farm 29 -16
+s Forest -13 0
+s Farm_Ranching 63 40
+r 0*23 1*1 2*16
+r 0*23 1*1 2*16
+r 0*23 1*2 2*1 3*1 2*13
+r 0*24 4*3 2*10 5*1 6*1 2*1
+r 0*24 4*3 2*10 7*1 8*1 3*1
+r 0*24 4*4 2*8 9*2 10*1 3*1
+r 0*24 4*2 11*1 12*1 2*8 9*2 10*1 3*1
+r 0*24 13*2 2*1 12*1 2*7 14*1 15*2 16*2
+r 0*24 13*7 17*1 2*2 18*2 15*2 16*2
+r 0*23 19*3 13*5 20*1 21*2 18*1 20*3 16*2
+r 0*19 22*1 19*6 13*5 20*7 16*2
+r 0*19 22*1 19*7 13*4 20*6 16*3
+r 0*13 19*1 0*3 19*12 20*8 23*1 16*2
+r 0*12 19*16 24*1 20*7 23*3 16*1
+r 0*12 19*15 25*2 5*9 23*1 16*1
+r 0*12 19*14 25*3 5*11
+r 26*1 0*11 19*14 25*1 27*1 5*12
+r 26*7 0*5 19*8 28*1 19*5 28*2 5*12
+r 26*7 19*1 0*4 19*7 28*9 5*12
+r 26*7 19*1 0*4 19*5 28*11 5*5 29*3 30*1 29*1 5*2
+r 31*4 32*2 33*2 34*1 28*5 35*1 36*1 28*12 5*6 29*4 5*2
+r 31*4 32*2 33*2 34*1 28*18 5*6 37*2 29*3 5*2
+r 31*5 38*1 39*1 33*1 40*1 28*1 35*1 41*1 28*15 5*6 37*2 29*5
+r 31*5 35*7 28*15 5*6 3*2 29*1 3*2 29*2
+r 31*5 35*4 28*1 35*2 28*14 42*1 5*6 3*7
+r 31*5 35*4 28*17 37*1 5*6 3*7
+r 31*11 28*15 43*1 5*5 44*2 3*6
+r 31*12 28*14 43*3 5*2 45*1 44*2 46*2 3*4
+r 31*12 28*14 43*3 5*2 47*1 44*2 3*6
+r 31*11 28*16 48*2 5*2 3*9
+r 31*9 28*18 48*4 3*9
+r 31*9 28*18 48*4 3*9
+t Back 33 0 spring_outdoorsTileSheet 286
+t Back 34 0 spring_outdoorsTileSheet 351
+t Back 35 0 spring_outdoorsTileSheet 352
+t Back 7 2 spring_outdoorsTileSheet 1246
+t Back 37 3 spring_outdoorsTileSheet 300
+t Back 34 4 spring_outdoorsTileSheet 256
+t Back 35 4 spring_outdoorsTileSheet 403
+t Back 36 4 spring_outdoorsTileSheet 351
+t Back 37 4 spring_outdoorsTileSheet 351
+t Back 38 4 spring_outdoorsTileSheet 378
+t Back 39 4 spring_outdoorsTileSheet 326
+t Back 5 5 spring_outdoorsTileSheet 181
+t Back 6 5 spring_outdoorsTileSheet 1246
+t Back 7 5 spring_outdoorsTileSheet 1303
+t Back 38 5 spring_outdoorsTileSheet 351
+t Back 6 6 spring_outdoorsTileSheet 1246
+t Back 7 6 spring_outdoorsTileSheet 1304
+t Back 9 6 spring_outdoorsTileSheet 1246
+t Back 9 7 spring_outdoorsTileSheet 1249
+t Back 10 7 spring_outdoorsTileSheet2 866
+t Back 21 7 spring_outdoorsTileSheet 406
+t Back 22 7 spring_outdoorsTileSheet 352
+t Back 23 7 spring_outdoorsTileSheet 400
+t Back 24 7 spring_outdoorsTileSheet 175
+t Back 26 7 spring_outdoorsTileSheet 175
+t Back 34 7 spring_outdoorsTileSheet 175
+t Back 35 7 spring_outdoorsTileSheet 175
+t Back 23 8 spring_outdoorsTileSheet 175
+t Back 28 8 spring_outdoorsTileSheet 275
+t Back 29 8 spring_outdoorsTileSheet 175
+t Back 30 8 spring_outdoorsTileSheet 175
+t Back 15 9 spring_outdoorsTileSheet 403
+t Back 17 9 spring_outdoorsTileSheet 377
+t Back 18 9 spring_outdoorsTileSheet 401
+t Back 19 9 spring_outdoorsTileSheet 375
+t Back 20 9 spring_outdoorsTileSheet 376
+t Back 26 9 spring_outdoorsTileSheet 226
+t Back 30 9 spring_outdoorsTileSheet 180
+t Back 31 9 spring_outdoorsTileSheet 205
+t Back 32 9 spring_outdoorsTileSheet 203
+t Back 35 9 spring_outdoorsTileSheet 325
+t Back 36 9 spring_outdoorsTileSheet 326
+t Back 12 10 spring_outdoorsTileSheet 376
+t Back 14 10 spring_outdoorsTileSheet 401
+t Back 15 10 spring_outdoorsTileSheet 375
+t Back 18 10 spring_outdoorsTileSheet 175
+t Back 25 10 spring_outdoorsTileSheet 227
+t Back 28 10 spring_outdoorsTileSheet 226
+t Back 29 10 spring_outdoorsTileSheet 227
+t Back 30 10 spring_outdoorsTileSheet 227
+t Back 31 10 spring_outdoorsTileSheet 227
+t Back 32 10 spring_outdoorsTileSheet 228
+t Back 34 10 spring_outdoorsTileSheet 326
+t Back 35 10 spring_outdoorsTileSheet 328
+t Back 6 11 spring_outdoorsTileSheet 252
+t Back 7 11 spring_outdoorsTileSheet 1246
+t Back 8 11 spring_outdoorsTileSheet 1246
+t Back 9 11 spring_outdoorsTileSheet 1322
+t Back 10 11 spring_outdoorsTileSheet2 882
+t Back 20 11 spring_outdoorsTileSheet 227
+t Back 27 11 spring_outdoorsTileSheet 513
+t Back 29 11 spring_outdoorsTileSheet 226
+t Back 30 11 spring_outdoorsTileSheet 227
+t Back 31 11 spring_outdoorsTileSheet 227
+t Back 32 11 spring_outdoorsTileSheet 228
+t Back 7 12 spring_outdoorsTileSheet 1246
+t Back 8 12 spring_outdoorsTileSheet 1246
+t Back 9 12 spring_outdoorsTileSheet 1246
+t Back 11 12 spring_outdoorsTileSheet 587
+t Back 19 12 spring_outdoorsTileSheet 513
+t Back 26 12 spring_outdoorsTileSheet 229
+t Back 27 12 spring_outdoorsTileSheet 204
+t Back 32 12 spring_outdoorsTileSheet 228
+t Back 8 13 spring_outdoorsTileSheet 1246
+t Back 9 13 spring_outdoorsTileSheet 1271
+t Back 27 13 spring_outdoorsTileSheet 175
+t Back 29 13 spring_outdoorsTileSheet 226
+t Back 32 13 spring_outdoorsTileSheet 228
+t Back 33 13 spring_outdoorsTileSheet 350
+t Back 34 13 spring_outdoorsTileSheet 353
+t Back 30 14 spring_outdoorsTileSheet 226
+t Back 31 14 spring_outdoorsTileSheet 587
+t Back 32 14 spring_outdoorsTileSheet 587
+t Back 10 15 spring_outdoorsTileSheet 226
+t Back 24 15 spring_outdoorsTileSheet2 740
+t Back 25 15 spring_outdoorsTileSheet 175
+t Back 29 15 spring_outdoorsTileSheet 513
+t Back 32 15 spring_outdoorsTileSheet 587
+t Back 0 16 spring_outdoorsTileSheet 1246
+t Back 2 16 spring_outdoorsTileSheet 1249
+t Back 3 16 spring_outdoorsTileSheet 1322
+t Back 4 16 spring_outdoorsTileSheet 1324
+t Back 7 16 spring_outdoorsTileSheet 1271
+t Back 10 16 spring_outdoorsTileSheet 226
+t Back 24 16 spring_outdoorsTileSheet2 756
+t Back 26 16 spring_outdoorsTileSheet2 741
+t Back 32 16 spring_outdoorsTileSheet 587
+t Back 7 17 spring_outdoorsTileSheet 226
+t Back 23 17 spring_outdoorsTileSheet 227
+t Back 24 17 spring_outdoorsTileSheet2 772
+t Back 26 17 spring_outdoorsTileSheet2 773
+t Back 27 17 spring_outdoorsTileSheet 587
+t Back 32 17 spring_outdoorsTileSheet 226
+t Back 10 18 spring_outdoorsTileSheet 150
+t Back 12 18 spring_outdoorsTileSheet 227
+t Back 31 18 spring_outdoorsTileSheet 227
+t Back 32 18 spring_outdoorsTileSheet 227
+t Back 12 19 spring_outdoorsTileSheet 227
+t Back 17 19 spring_outdoorsTileSheet 227
+t Back 18 19 spring_outdoorsTileSheet 181
+t Back 19 19 spring_outdoorsTileSheet 228
+t Back 20 19 spring_outdoorsTileSheet 175
+t Back 21 19 spring_outdoorsTileSheet 200
+t Back 24 19 spring_outdoorsTileSheet 251
+t Back 25 19 spring_outdoorsTileSheet 251
+t Back 31 19 spring_outdoorsTileSheet 227
+t Back 32 19 spring_outdoorsTileSheet 178
+t Back 33 19 spring_outdoorsTileSheet 251
+t Back 1 20 spring_outdoorsTileSheet 175
+t Back 2 20 spring_outdoorsTileSheet 225
+t Back 3 20 spring_outdoorsTileSheet 177
+t Back 4 20 spring_outdoorsTileSheet 203
+t Back 5 20 spring_outdoorsTileSheet 175
+t Back 10 20 spring_outdoorsTileSheet 587
+t Back 11 20 spring_outdoorsTileSheet 513
+t Back 17 20 spring_outdoorsTileSheet 178
+t Back 18 20 spring_outdoorsTileSheet 251
+t Back 19 20 spring_outdoorsTileSheet 253
+t Back 20 20 spring_outdoorsTileSheet 175
+t Back 21 20 spring_outdoorsTileSheet 225
+t Back 1 21 spring_outdoorsTileSheet 175
+t Back 3 21 spring_outdoorsTileSheet 227
+t Back 8 21 spring_outdoorsTileSheet 226
+t Back 17 21 spring_outdoorsTileSheet 228
+t Back 19 21 spring_outdoorsTileSheet 275
+t Back 20 21 spring_outdoorsTileSheet 175
+t Back 21 21 spring_outdoorsTileSheet 250
+t Back 31 21 spring_outdoorsTileSheet 175
+t Back 32 21 spring_outdoorsTileSheet 175
+t Back 1 22 spring_outdoorsTileSheet 175
+t Back 20 22 spring_outdoorsTileSheet 401
+t Back 22 22 spring_outdoorsTileSheet 175
+t Back 23 22 spring_outdoorsTileSheet 200
+t Back 24 22 spring_outdoorsTileSheet 201
+t Back 2 23 spring_outdoorsTileSheet 175
+t Back 4 23 spring_outdoorsTileSheet 226
+t Back 6 23 spring_outdoorsTileSheet 587
+t Back 10 23 spring_outdoorsTileSheet 226
+t Back 15 23 spring_outdoorsTileSheet 587
+t Back 17 23 spring_outdoorsTileSheet 175
+t Back 18 23 spring_outdoorsTileSheet 175
+t Back 19 23 spring_outdoorsTileSheet 175
+t Back 22 23 spring_outdoorsTileSheet 201
+t Back 23 23 spring_outdoorsTileSheet 202
+t Back 24 23 spring_outdoorsTileSheet 176
+t Back 26 23 spring_outdoorsTileSheet 401
+t Back 27 23 spring_outdoorsTileSheet 175
+t Back 3 24 spring_outdoorsTileSheet 225
+t Back 4 24 spring_outdoorsTileSheet 226
+t Back 5 24 spring_outdoorsTileSheet 587
+t Back 11 24 spring_outdoorsTileSheet 587
+t Back 12 24 spring_outdoorsTileSheet 587
+t Back 13 24 spring_outdoorsTileSheet 587
+t Back 14 24 spring_outdoorsTileSheet 587
+t Back 15 24 spring_outdoorsTileSheet 226
+t Back 16 24 spring_outdoorsTileSheet2 740
+t Back 18 24 spring_outdoorsTileSheet 175
+t Back 19 24 spring_outdoorsTileSheet 175
+t Back 20 24 spring_outdoorsTileSheet2 741
+t Back 21 24 spring_outdoorsTileSheet 587
+t Back 23 24 spring_outdoorsTileSheet 226
+t Back 25 24 spring_outdoorsTileSheet 227
+t Back 27 24 spring_outdoorsTileSheet 301
+t Back 28 24 spring_outdoorsTileSheet 303
+t Back 32 24 spring_outdoorsTileSheet 175
+t Back 22 25 spring_outdoorsTileSheet 227
+t Back 27 25 spring_outdoorsTileSheet 403
+t Back 31 25 spring_outdoorsTileSheet 150
+t Back 22 26 spring_outdoorsTileSheet 587
+t Back 24 26 spring_outdoorsTileSheet 176
+t Back 27 26 spring_outdoorsTileSheet 350
+t Back 22 27 spring_outdoorsTileSheet 226
+t Back 23 27 spring_outdoorsTileSheet 587
+t Back 24 27 spring_outdoorsTileSheet 206
+t Back 25 27 spring_outdoorsTileSheet 253
+t Back 26 27 spring_outdoorsTileSheet 175
+t Back 33 27 spring_outdoorsTileSheet 328
+t Back 34 27 spring_outdoorsTileSheet 351
+t Back 35 27 spring_outdoorsTileSheet 352
+t Back 22 28 spring_outdoorsTileSheet 227
+t Back 24 28 spring_outdoorsTileSheet 176
+t Back 25 28 spring_outdoorsTileSheet 253
+t Back 27 28 spring_outdoorsTileSheet 401
+t Back 29 28 spring_outdoorsTileSheet 150
+t Back 22 29 spring_outdoorsTileSheet 227
+t Back 23 29 spring_outdoorsTileSheet 227
+t Back 25 29 spring_outdoorsTileSheet 175
+t Back 22 30 spring_outdoorsTileSheet 227
+t Back 23 30 spring_outdoorsTileSheet 227
+t Back 25 30 spring_outdoorsTileSheet 587
+t Back 22 31 spring_outdoorsTileSheet 227
+t Back 25 31 spring_outdoorsTileSheet 587
+t Buildings 35 6 spring_outdoorsTileSheet 88
+t Buildings 36 6 spring_outdoorsTileSheet 89
+t Buildings 37 6 spring_outdoorsTileSheet 88
+t Buildings 38 6 spring_outdoorsTileSheet 89
+t Buildings 34 7
+t Buildings 35 7 spring_outdoorsTileSheet 113
+t Buildings 36 7 spring_outdoorsTileSheet 114
+t Buildings 37 7 spring_outdoorsTileSheet 113
+t Buildings 38 7 spring_outdoorsTileSheet 114
+t Buildings 31 8
+t Buildings 34 8
+t Buildings 35 8
+t Buildings 38 8
+t Buildings 34 9
+t Buildings 13 10
+t Buildings 37 11
+t Buildings 34 14 spring_outdoorsTileSheet 88
+t Buildings 35 14 spring_outdoorsTileSheet 89
+t Buildings 34 15 spring_outdoorsTileSheet 113
+t Buildings 35 15 spring_outdoorsTileSheet 114
+t Buildings 0 19 spring_outdoorsTileSheet 361
+t Buildings 0 20 spring_outdoorsTileSheet 386
+t Buildings 26 29 spring_outdoorsTileSheet 88
+t Buildings 27 29 spring_outdoorsTileSheet 89
+t Buildings 28 29 spring_outdoorsTileSheet 88
+t Buildings 29 29 spring_outdoorsTileSheet 89
+t Buildings 26 30 spring_outdoorsTileSheet 113
+t Buildings 27 30 spring_outdoorsTileSheet 114
+t Buildings 28 30 spring_outdoorsTileSheet 113
+t Buildings 29 30 spring_outdoorsTileSheet 114
+t Front 38 7
+t Front 35 8
+t Front 34 9
+t Front 27 29
+t Front 28 29
+t Front 27 30
+t Front 28 30
+p BrookSounds 9 11 4
+@ Ranching_East
+s Farm_Ranching 38 0
+s Farm_Ranching 68 68
+s Farm_Ranching 70 62
+s Farm_Ranching 25 4
+s Forest 80 51
+s Farm_Ranching 50 0
+s Farm_Ranching 54 40
+s Forest -30 48
+s Forest 42 3
+s Forest 84 27
+s Farm_Ranching 38 2
+s Forest 41 3
+s Forest 77 53
+s Farm_Ranching 24 26
+s Farm_Ranching 35 1
+s Farm_Ranching 26 4
+s Farm_Ranching 60 14
+s Farm 27 2
+s Farm 23 -2
+s Farm 5 -2
+s Farm_Ranching 60 13
+s Farm_Ranching 16 43
+s Farm_Ranching 29 47
+s Farm 43 38
+s Farm_Ranching -5 31
+s Farm_Ranching 48 -2
+s Forest 60 -4
+s Forest 49 56
+s Farm_Ranching 29 43
+s Farm 25 -16
+s BusStop 18 -9
+s Farm_Ranching 57 43
+s Farm_Ranching 10 43
+s Farm_Ranching 51 43
+s Farm_Ranching 13 43
+s Farm_Ranching 25 42
+s Farm_Ranching 9 42
+s Farm_Ranching 9 43
+s Farm_Ranching 60 43
+s Forest 78 30
+s Farm_Ranching 61 40
+s Farm_Ranching 56 43
+s Farm_Ranching 15 43
+s Farm_Ranching 62 40
+s Farm_Ranching 61 39
+s Forest 111 29
+r 0*23 1*1 2*1 3*9 4*6
+r 0*23 1*1 3*10 5*1 4*5
+r 0*23 1*2 3*9 5*1 4*5
+r 0*24 3*10 5*1 4*5
+r 0*24 3*9 5*2 4*5
+r 0*24 3*8 6*2 7*1 4*5
+r 0*24 3*10 4*6
+r 0*24 8*1 3*9 4*6
+r 0*24 8*1 3*8 9*1 4*6
+r 0*23 10*3 11*1 3*6 9*1 12*1 13*2 4*3
+r 0*19 14*1 10*7 15*1 3*2 16*7 4*3
+r 0*19 14*1 10*7 17*1 18*1 16*7 4*4
+r 0*13 10*1 0*3 10*10 19*2 16*6 4*5
+r 0*12 10*15 19*2 16*7 4*4
+r 0*12 10*15 19*2 16*7 20*2 4*2
+r 0*12 10*11 21*2 10*2 19*2 22*1 16*10
+r 23*1 0*11 10*11 21*2 10*2 19*2 24*1 16*10
+r 23*3 0*9 10*10 21*3 19*4 24*1 16*10
+r 23*3 25*3 26*1 0*5 10*10 21*3 19*4 27*1 16*10
+r 23*3 25*1 28*2 26*2 0*4 10*10 21*3 19*4 16*4 29*3 30*1 29*1 16*2
+r 31*3 28*3 26*3 0*2 32*2 33*2 34*3 10*3 21*4 19*3 16*6 29*4 16*2
+r 35*1 36*2 32*1 37*1 38*1 32*2 34*1 0*2 32*4 34*4 21*4 34*2 19*3 38*4 39*1 40*2 29*3 16*2
+r 36*3 41*2 38*1 32*3 34*1 32*8 42*2 34*7 43*1 38*5 40*2 29*5
+r 36*2 41*2 37*1 32*13 42*2 34*7 33*1 38*7 29*1 38*2 29*2
+r 37*5 32*13 34*8 33*3 38*11
+r 37*5 32*13 34*9 44*2 38*11
+r 37*4 32*13 34*11 33*1 38*11
+r 37*4 32*13 34*12 38*11
+r 37*3 32*12 34*14 16*2 38*9
+r 37*2 32*13 34*14 16*2 38*9
+r 37*2 45*1 32*11 34*16 43*2 38*8
+r 37*2 32*12 34*17 38*9
+t Back 7 0 spring_outdoorsTileSheet 1246
+t Back 35 0 spring_outdoorsTileSheet 378
+t Back 36 0 spring_outdoorsTileSheet 327
+t Back 7 1 spring_outdoorsTileSheet 1299
+t Back 8 1 spring_outdoorsTileSheet2 865
+t Back 35 1 spring_outdoorsTileSheet 351
+t Back 7 2 spring_outdoorsTileSheet 1246
+t Back 8 2 spring_outdoorsTileSheet 1267
+t Back 9 2 spring_outdoorsTileSheet 488
+t Back 34 3 spring_outdoorsTileSheet 300
+t Back 34 4 spring_outdoorsTileSheet 376
+t Back 29 5 spring_outdoorsTileSheet 352
+t Back 30 5 spring_outdoorsTileSheet 400
+t Back 31 5 spring_outdoorsTileSheet 401
+t Back 32 5 spring_outdoorsTileSheet 375
+t Back 35 5 spring_outdoorsTileSheet 350
+t Back 36 5 spring_outdoorsTileSheet 351
+t Back 9 6 spring_outdoorsTileSheet 1246
+t Back 25 6 spring_outdoorsTileSheet 376
+t Back 31 6 spring_outdoorsTileSheet 175
+t Back 33 6 spring_outdoorsTileSheet 175
+t Back 34 6 spring_outdoorsTileSheet 325
+t Back 36 6 spring_outdoorsTileSheet 351
+t Back 37 6 spring_outdoorsTileSheet 378
+t Back 9 7 spring_outdoorsTileSheet 1249
+t Back 10 7 spring_outdoorsTileSheet2 866
+t Back 21 7 spring_outdoorsTileSheet 304
+t Back 26 7 spring_outdoorsTileSheet 180
+t Back 27 7 spring_outdoorsTileSheet 205
+t Back 28 7 spring_outdoorsTileSheet 201
+t Back 29 7 spring_outdoorsTileSheet 201
+t Back 30 7 spring_outdoorsTileSheet 179
+t Back 31 7 spring_outdoorsTileSheet 205
+t Back 33 7 spring_outdoorsTileSheet 175
+t Back 23 8 spring_outdoorsTileSheet 200
+t Back 24 8 spring_outdoorsTileSheet 202
+t Back 26 8 spring_outdoorsTileSheet 488
+t Back 27 8 spring_outdoorsTileSheet 227
+t Back 28 8 spring_outdoorsTileSheet 513
+t Back 29 8 spring_outdoorsTileSheet 227
+t Back 31 8 spring_outdoorsTileSheet 227
+t Back 34 8 spring_outdoorsTileSheet 150
+t Back 19 9 spring_outdoorsTileSheet 278
+t Back 20 9 spring_outdoorsTileSheet 376
+t Back 23 9 spring_outdoorsTileSheet 225
+t Back 24 9 spring_outdoorsTileSheet 227
+t Back 12 10 spring_outdoorsTileSheet 376
+t Back 14 10 spring_outdoorsTileSheet 278
+t Back 15 10 spring_outdoorsTileSheet 376
+t Back 17 10 spring_outdoorsTileSheet 175
+t Back 18 10 spring_outdoorsTileSheet 175
+t Back 19 10 spring_outdoorsTileSheet 175
+t Back 20 10 spring_outdoorsTileSheet 200
+t Back 21 10 spring_outdoorsTileSheet 201
+t Back 22 10 spring_outdoorsTileSheet 201
+t Back 6 11 spring_outdoorsTileSheet 252
+t Back 7 11 spring_outdoorsTileSheet 1246
+t Back 8 11 spring_outdoorsTileSheet 1322
+t Back 9 11 spring_outdoorsTileSheet 1246
+t Back 10 11 spring_outdoorsTileSheet2 882
+t Back 14 11 spring_outdoorsTileSheet 201
+t Back 15 11 spring_outdoorsTileSheet 203
+t Back 17 11 spring_outdoorsTileSheet 201
+t Back 18 11 spring_outdoorsTileSheet 201
+t Back 19 11 spring_outdoorsTileSheet 201
+t Back 20 11 spring_outdoorsTileSheet 202
+t Back 21 11 spring_outdoorsTileSheet 227
+t Back 22 11 spring_outdoorsTileSheet 226
+t Back 7 12 spring_outdoorsTileSheet 1246
+t Back 8 12 spring_outdoorsTileSheet 1246
+t Back 9 12 spring_outdoorsTileSheet 1246
+t Back 11 12 spring_outdoorsTileSheet 587
+t Back 14 12 spring_outdoorsTileSheet 227
+t Back 15 12 spring_outdoorsTileSheet 177
+t Back 19 12 spring_outdoorsTileSheet 513
+t Back 21 12 spring_outdoorsTileSheet 206
+t Back 22 12 spring_outdoorsTileSheet 587
+t Back 8 13 spring_outdoorsTileSheet 1246
+t Back 9 13 spring_outdoorsTileSheet 1271
+t Back 25 13 spring_outdoorsTileSheet 175
+t Back 26 13 spring_outdoorsTileSheet 175
+t Back 32 13 spring_outdoorsTileSheet 227
+t Back 25 14 spring_outdoorsTileSheet 175
+t Back 26 14 spring_outdoorsTileSheet 175
+t Back 31 14 spring_outdoorsTileSheet 227
+t Back 32 14 spring_outdoorsTileSheet 227
+t Back 10 15 spring_outdoorsTileSheet 226
+t Back 32 15 spring_outdoorsTileSheet 587
+t Back 7 16 spring_outdoorsTileSheet 1271
+t Back 10 16 spring_outdoorsTileSheet 227
+t Back 32 16 spring_outdoorsTileSheet 587
+t Back 3 17 spring_outdoorsTileSheet 1246
+t Back 4 17 spring_outdoorsTileSheet 1299
+t Back 5 17 spring_outdoorsTileSheet 1246
+t Back 7 17 spring_outdoorsTileSheet 226
+t Back 25 17 spring_outdoorsTileSheet 201
+t Back 26 17 spring_outdoorsTileSheet 201
+t Back 27 17 spring_outdoorsTileSheet 201
+t Back 32 17 spring_outdoorsTileSheet 226
+t Back 2 18 spring_outdoorsTileSheet 1246
+t Back 3 18 spring_outdoorsTileSheet 587
+t Back 4 18 spring_outdoorsTileSheet 587
+t Back 5 18 spring_outdoorsTileSheet 587
+t Back 6 18 spring_outdoorsTileSheet 226
+t Back 10 18 spring_outdoorsTileSheet 175
+t Back 12 18 spring_outdoorsTileSheet 226
+t Back 23 18 spring_outdoorsTileSheet 175
+t Back 25 18 spring_outdoorsTileSheet 227
+t Back 27 18 spring_outdoorsTileSheet 587
+t Back 31 18 spring_outdoorsTileSheet 227
+t Back 32 18 spring_outdoorsTileSheet 227
+t Back 2 19 spring_outdoorsTileSheet 587
+t Back 12 19 spring_outdoorsTileSheet 226
+t Back 31 19 spring_outdoorsTileSheet 227
+t Back 32 19 spring_outdoorsTileSheet 178
+t Back 33 19 spring_outdoorsTileSheet 251
+t Back 0 20 spring_outdoorsTileSheet 204
+t Back 23 20 spring_outdoorsTileSheet 226
+t Back 24 20 spring_outdoorsTileSheet 513
+t Back 27 20 spring_outdoorsTileSheet 178
+t Back 28 20 spring_outdoorsTileSheet 251
+t Back 29 20 spring_outdoorsTileSheet 251
+t Back 30 20 spring_outdoorsTileSheet 251
+t Back 31 20 spring_outdoorsTileSheet 251
+t Back 32 20 spring_outdoorsTileSheet 253
+t Back 0 21 spring_outdoorsTileSheet 175
+t Back 27 21 spring_outdoorsTileSheet 228
+t Back 32 21 spring_outdoorsTileSheet 175
+t Back 1 22 spring_outdoorsTileSheet 175
+t Back 7 22 spring_outdoorsTileSheet 513
+t Back 18 22 spring_outdoorsTileSheet 226
+t Back 19 22 spring_outdoorsTileSheet 227
+t Back 21 22 spring_outdoorsTileSheet 227
+t Back 26 22 spring_outdoorsTileSheet 227
+t Back 27 22 spring_outdoorsTileSheet 228
+t Back 1 23 spring_outdoorsTileSheet 175
+t Back 6 23 spring_outdoorsTileSheet 153
+t Back 8 23 spring_outdoorsTileSheet 587
+t Back 10 23 spring_outdoorsTileSheet 587
+t Back 18 23 spring_outdoorsTileSheet 251
+t Back 19 23 spring_outdoorsTileSheet 251
+t Back 24 23 spring_outdoorsTileSheet 226
+t Back 27 23 spring_outdoorsTileSheet 228
+t Back 2 24 spring_outdoorsTileSheet 250
+t Back 3 24 spring_outdoorsTileSheet 252
+t Back 4 24 spring_outdoorsTileSheet 227
+t Back 5 24 spring_outdoorsTileSheet 227
+t Back 11 24 spring_outdoorsTileSheet 227
+t Back 12 24 spring_outdoorsTileSheet 227
+t Back 13 24 spring_outdoorsTileSheet 227
+t Back 14 24 spring_outdoorsTileSheet 227
+t Back 15 24 spring_outdoorsTileSheet 178
+t Back 16 24 spring_outdoorsTileSheet 251
+t Back 17 24 spring_outdoorsTileSheet 253
+t Back 18 24 spring_outdoorsTileSheet 175
+t Back 20 24 spring_outdoorsTileSheet 175
+t Back 21 24 spring_outdoorsTileSheet 175
+t Back 24 24 spring_outdoorsTileSheet 227
+t Back 27 24 spring_outdoorsTileSheet 228
+t Back 28 24 spring_outdoorsTileSheet 175
+t Back 30 28 spring_outdoorsTileSheet 200
+t Back 31 28 spring_outdoorsTileSheet 568
+t Back 32 28 spring_outdoorsTileSheet 567
+t Back 30 29 spring_outdoorsTileSheet 250
+t Buildings 34 5
+t Buildings 26 6
+t Buildings 13 10
+t Buildings 30 21 spring_outdoorsTileSheet 88
+t Buildings 31 21 spring_outdoorsTileSheet 89
+t Buildings 27 22
+t Buildings 30 22 spring_outdoorsTileSheet 113
+t Buildings 31 22 spring_outdoorsTileSheet 114
+t Buildings 28 23
+p BrookSounds 9 11 4
+@ Ranching_South
+s Farm_Ranching 38 0
+s Farm_Ranching 40 0
+s Farm_Ranching 45 0
+s Forest 93 67
+s Farm_Ranching 9 68
+s Farm 34 1
+s Farm_Ranching 24 3
+s Farm_Ranching 40 4
+s Farm_Ranching 42 7
+s Forest 79 67
+s Farm_Ranching -11 42
+s Farm_Ranching 60 13
+s Forest 72 17
+s Farm_Ranching 60 14
+s Forest 45 1
+s Forest 79 0
+s Forest 34 3
+s Farm_Ranching 38 2
+s Farm_Ranching 14 43
+s Farm_Ranching 61 14
+s Farm_Ranching 10 3
+s Farm_Ranching 35 27
+s Farm 25 -16
+s BusStop 18 -9
+s Farm_Ranching 9 43
+s Farm_Ranching 43 -2
+s Farm_Ranching 42 -2
+s Farm_Ranching 31 43
+s Farm_Ranching 51 43
+s Farm_Ranching 13 43
+s Forest 53 56
+s Farm_Ranching 10 43
+s Farm_Ranching 16 43
+s Farm_Ranching 60 43
+s Forest 78 30
+s Farm_Ranching 61 40
+s Farm_Ranching 37 33
+s Farm_Ranching 49 43
+s Farm_Ranching 15 43
+s Farm_Ranching 62 40
+s Farm_Ranching 61 39
+s Farm_Ranching 25 42
+r 0*21 1*8 2*11
+r 0*21 1*8 2*11
+r 0*20 3*1 1*8 4*1 2*10
+r 0*20 1*9 5*2 2*9
+r 0*21 1*8 5*2 6*1 2*8
+r 0*21 1*8 5*2 2*9
+r 0*21 1*8 5*2 2*9
+r 0*19 1*10 7*1 8*1 9*1 2*8
+r 0*19 1*10 7*1 10*2 11*1 12*1 13*2 2*4
+r 0*18 14*1 1*10 7*2 10*1 13*7 15*1
+r 0*18 1*12 16*1 13*9
+r 0*17 1*12 16*2 13*9
+r 0*13 17*1 0*3 1*13 16*1 13*9
+r 0*12 17*11 18*4 1*4 13*9
+r 0*12 17*12 18*5 0*2 13*9
+r 0*12 17*12 18*5 19*1 13*10
+r 20*1 0*11 17*12 18*5 13*11
+r 20*7 0*5 17*12 18*5 13*11
+r 20*7 17*1 0*4 17*11 21*1 18*5 13*11
+r 20*7 17*1 0*4 17*11 21*1 18*5 13*4 22*3 23*1 22*1 13*2
+r 24*4 25*2 26*2 0*4 27*1 28*2 29*3 17*4 0*1 21*3 18*2 30*1 13*5 22*4 13*2
+r 24*4 25*2 26*2 29*1 0*2 31*4 29*4 32*2 29*5 21*1 18*1 33*4 34*1 35*2 22*3 13*2
+r 24*5 25*1 26*2 31*1 36*1 37*1 31*7 38*2 29*6 21*1 39*1 33*5 35*2 22*5
+r 24*5 31*13 38*2 29*7 28*1 33*7 22*1 33*2 22*2
+r 24*5 31*13 29*8 28*3 33*11
+r 24*5 31*13 29*9 40*2 33*11
+r 24*6 31*11 29*11 28*1 33*11
+r 24*6 41*1 31*10 29*12 33*11
+r 24*7 31*8 29*14 13*2 33*9
+r 24*7 31*8 29*14 13*2 33*9
+r 24*7 31*7 29*16 39*2 33*8
+r 24*7 31*7 29*17 33*9
+t Back 7 0 spring_outdoorsTileSheet 1246
+t Back 38 0 spring_outdoorsTileSheet 351
+t Back 39 0 spring_outdoorsTileSheet 351
+t Back 7 1 spring_outdoorsTileSheet 1249
+t Back 8 1 spring_outdoorsTileSheet2 882
+t Back 20 1 spring_outdoorsTileSheet 378
+t Back 30 2 spring_outdoorsTileSheet 403
+t Back 29 3 spring_outdoorsTileSheet 378
+t Back 30 3 spring_outdoorsTileSheet 328
+t Back 5 5 spring_outdoorsTileSheet 181
+t Back 6 5 spring_outdoorsTileSheet 1246
+t Back 7 5 spring_outdoorsTileSheet 1303
+t Back 6 6 spring_outdoorsTileSheet 1246
+t Back 7 6 spring_outdoorsTileSheet 1304
+t Back 20 6 spring_outdoorsTileSheet 351
+t Back 19 7 spring_outdoorsTileSheet 406
+t Back 9 8 spring_outdoorsTileSheet 1246
+t Back 19 8 spring_outdoorsTileSheet 376
+t Back 20 8 spring_outdoorsTileSheet 377
+t Back 30 8 spring_outdoorsTileSheet 175
+t Back 31 8 spring_outdoorsTileSheet 225
+t Back 32 8 spring_outdoorsTileSheet 227
+t Back 33 8 spring_outdoorsTileSheet 587
+t Back 34 8 spring_outdoorsTileSheet 587
+t Back 35 8 spring_outdoorsTileSheet 587
+t Back 36 8 spring_outdoorsTileSheet 587
+t Back 15 9 spring_outdoorsTileSheet 378
+t Back 16 9 spring_outdoorsTileSheet 327
+t Back 17 9 spring_outdoorsTileSheet 400
+t Back 18 9 spring_outdoorsTileSheet 256
+t Back 19 9 spring_outdoorsTileSheet 256
+t Back 20 9 spring_outdoorsTileSheet 175
+t Back 31 9 spring_outdoorsTileSheet 225
+t Back 33 9 spring_outdoorsTileSheet 226
+t Back 35 9 spring_outdoorsTileSheet 587
+t Back 36 9 spring_outdoorsTileSheet 560
+t Back 37 9 spring_outdoorsTileSheet 253
+t Back 38 9 spring_outdoorsTileSheet 175
+t Back 39 9 spring_outdoorsTileSheet 256
+t Back 12 10 spring_outdoorsTileSheet 376
+t Back 14 10 spring_outdoorsTileSheet 278
+t Back 15 10 spring_outdoorsTileSheet 376
+t Back 18 10 spring_outdoorsTileSheet 175
+t Back 19 10 spring_outdoorsTileSheet 175
+t Back 20 10 spring_outdoorsTileSheet 150
+t Back 29 10 spring_outdoorsTileSheet 175
+t Back 30 10 spring_outdoorsTileSheet 175
+t Back 31 10 spring_outdoorsTileSheet 225
+t Back 34 10 spring_outdoorsTileSheet 227
+t Back 6 11 spring_outdoorsTileSheet 252
+t Back 7 11 spring_outdoorsTileSheet 1246
+t Back 8 11 spring_outdoorsTileSheet 1322
+t Back 9 11 spring_outdoorsTileSheet 1322
+t Back 10 11 spring_outdoorsTileSheet2 882
+t Back 16 11 spring_outdoorsTileSheet 175
+t Back 17 11 spring_outdoorsTileSheet 175
+t Back 18 11 spring_outdoorsTileSheet 275
+t Back 19 11 spring_outdoorsTileSheet 175
+t Back 20 11 spring_outdoorsTileSheet 175
+t Back 29 11 spring_outdoorsTileSheet 175
+t Back 30 11 spring_outdoorsTileSheet 175
+t Back 31 11 spring_outdoorsTileSheet 225
+t Back 7 12 spring_outdoorsTileSheet 1246
+t Back 8 12 spring_outdoorsTileSheet 1246
+t Back 9 12 spring_outdoorsTileSheet 1246
+t Back 11 12 spring_outdoorsTileSheet 227
+t Back 16 12 spring_outdoorsTileSheet 201
+t Back 17 12 spring_outdoorsTileSheet 201
+t Back 26 12 spring_outdoorsTileSheet 565
+t Back 27 12 spring_outdoorsTileSheet 228
+t Back 28 12 spring_outdoorsTileSheet 175
+t Back 29 12 spring_outdoorsTileSheet 175
+t Back 30 12 spring_outdoorsTileSheet 175
+t Back 31 12 spring_outdoorsTileSheet 225
+t Back 8 13 spring_outdoorsTileSheet 1246
+t Back 16 13 spring_outdoorsTileSheet 226
+t Back 27 13 spring_outdoorsTileSheet 228
+t Back 28 13 spring_outdoorsTileSheet 175
+t Back 31 13 spring_outdoorsTileSheet 202
+t Back 32 13 spring_outdoorsTileSheet 227
+t Back 8 14 spring_outdoorsTileSheet 1322
+t Back 9 14 spring_outdoorsTileSheet 1246
+t Back 27 14 spring_outdoorsTileSheet 253
+t Back 28 14 spring_outdoorsTileSheet2 741
+t Back 29 14 spring_outdoorsTileSheet 587
+t Back 30 14 spring_outdoorsTileSheet 206
+t Back 31 14 spring_outdoorsTileSheet 587
+t Back 32 14 spring_outdoorsTileSheet 587
+t Back 10 15 spring_outdoorsTileSheet 226
+t Back 27 15 spring_outdoorsTileSheet 175
+t Back 28 15 spring_outdoorsTileSheet2 773
+t Back 29 15 spring_outdoorsTileSheet 587
+t Back 32 15 spring_outdoorsTileSheet 587
+t Back 0 16 spring_outdoorsTileSheet 1246
+t Back 2 16 spring_outdoorsTileSheet 1249
+t Back 3 16 spring_outdoorsTileSheet 1322
+t Back 4 16 spring_outdoorsTileSheet 1324
+t Back 7 16 spring_outdoorsTileSheet 1271
+t Back 10 16 spring_outdoorsTileSheet 227
+t Back 32 16 spring_outdoorsTileSheet 587
+t Back 7 17 spring_outdoorsTileSheet 226
+t Back 32 17 spring_outdoorsTileSheet 587
+t Back 10 18 spring_outdoorsTileSheet 175
+t Back 12 18 spring_outdoorsTileSheet 226
+t Back 25 18 spring_outdoorsTileSheet 175
+t Back 31 18 spring_outdoorsTileSheet 178
+t Back 32 18 spring_outdoorsTileSheet 251
+t Back 12 19 spring_outdoorsTileSheet 226
+t Back 27 19 spring_outdoorsTileSheet 226
+t Back 31 19 spring_outdoorsTileSheet 228
+t Back 32 19 spring_outdoorsTileSheet 175
+t Back 33 19 spring_outdoorsTileSheet 256
+t Back 1 20 spring_outdoorsTileSheet 175
+t Back 2 20 spring_outdoorsTileSheet 225
+t Back 3 20 spring_outdoorsTileSheet 177
+t Back 4 20 spring_outdoorsTileSheet 203
+t Back 6 20 spring_outdoorsTileSheet 175
+t Back 26 20 spring_outdoorsTileSheet 227
+t Back 27 20 spring_outdoorsTileSheet 178
+t Back 28 20 spring_outdoorsTileSheet 251
+t Back 29 20 spring_outdoorsTileSheet 251
+t Back 30 20 spring_outdoorsTileSheet 251
+t Back 31 20 spring_outdoorsTileSheet 253
+t Back 32 20 spring_outdoorsTileSheet 150
+t Back 1 21 spring_outdoorsTileSheet 175
+t Back 3 21 spring_outdoorsTileSheet 227
+t Back 27 21 spring_outdoorsTileSheet 228
+t Back 32 21 spring_outdoorsTileSheet 351
+t Back 1 22 spring_outdoorsTileSheet 175
+t Back 18 22 spring_outdoorsTileSheet 227
+t Back 19 22 spring_outdoorsTileSheet 227
+t Back 20 22 spring_outdoorsTileSheet 226
+t Back 21 22 spring_outdoorsTileSheet 587
+t Back 27 22 spring_outdoorsTileSheet 228
+t Back 2 23 spring_outdoorsTileSheet 175
+t Back 3 23 spring_outdoorsTileSheet 250
+t Back 4 23 spring_outdoorsTileSheet 252
+t Back 6 23 spring_outdoorsTileSheet 587
+t Back 10 23 spring_outdoorsTileSheet 226
+t Back 20 23 spring_outdoorsTileSheet 251
+t Back 21 23 spring_outdoorsTileSheet 251
+t Back 24 23 spring_outdoorsTileSheet 226
+t Back 27 23 spring_outdoorsTileSheet 228
+t Back 4 24 spring_outdoorsTileSheet 252
+t Back 5 24 spring_outdoorsTileSheet 227
+t Back 11 24 spring_outdoorsTileSheet 587
+t Back 12 24 spring_outdoorsTileSheet 587
+t Back 13 24 spring_outdoorsTileSheet 587
+t Back 14 24 spring_outdoorsTileSheet 587
+t Back 16 24 spring_outdoorsTileSheet 178
+t Back 17 24 spring_outdoorsTileSheet 253
+t Back 18 24 spring_outdoorsTileSheet 175
+t Back 20 24 spring_outdoorsTileSheet 175
+t Back 21 24 spring_outdoorsTileSheet 175
+t Back 24 24 spring_outdoorsTileSheet 227
+t Back 27 24 spring_outdoorsTileSheet 228
+t Back 28 24 spring_outdoorsTileSheet 175
+t Back 30 28 spring_outdoorsTileSheet 375
+t Back 31 28 spring_outdoorsTileSheet 403
+t Back 32 28 spring_outdoorsTileSheet 352
+t Buildings 29 5 spring_outdoorsTileSheet 88
+t Buildings 30 5 spring_outdoorsTileSheet 89
+t Buildings 29 6 spring_outdoorsTileSheet 113
+t Buildings 30 6 spring_outdoorsTileSheet 114
+t Buildings 31 7
+t Buildings 13 10
+t Buildings 0 19 spring_outdoorsTileSheet 361
+t Buildings 0 20 spring_outdoorsTileSheet 386
+t Buildings 30 21 spring_outdoorsTileSheet 88
+t Buildings 31 21 spring_outdoorsTileSheet 89
+t Buildings 27 22
+t Buildings 30 22 spring_outdoorsTileSheet 113
+t Buildings 31 22 spring_outdoorsTileSheet 114
+t Buildings 28 23
+p BrookSounds 9 11 4
+@ Beach_North
+s Farm_Island 65 3
+s Farm_Island 64 3
+s Farm_Island 63 4
+s Farm_Island 53 5
+s Farm_Island 81 58
+s Farm_Island 38 2
+s Farm_Island 24 6
+s Farm_Island 25 5
+s Farm_Island 55 58
+s Farm_Island 81 69
+s Farm_Island 12 24
+s Farm_Island 79 56
+s Farm_Island -12 22
+s Farm_Island 79 30
+s Farm_Island 66 50
+s Farm_Island 67 51
+s Farm_Island 57 69
+s Farm_Island 56 21
+s Farm_Island 69 52
+s Farm_Island 20 12
+s Farm_Island 71 59
+s Farm_Island 10 17
+s Farm_Island 59 20
+s Farm_Island 58 21
+s Farm_Island 70 58
+s Farm_Island 66 18
+s Farm_Island 61 53
+s Farm_Island 57 54
+s Farm_Island 74 15
+s Farm_Island 73 15
+s Farm_Island 42 54
+s Farm_Island 62 17
+r 0*4 1*2 2*2 3*4 4*5 5*16 6*4 7*1 8*2
+r 0*4 1*2 2*1 3*5 4*5 5*16 6*4 7*1 8*2
+r 0*4 1*2 3*7 4*1 9*2 4*1 5*16 6*4 8*3
+r 0*4 1*2 3*7 4*1 9*2 5*17 6*4 8*3
+r 10*5 3*8 4*2 9*1 5*17 6*4 8*3
+r 10*6 3*6 11*2 9*2 5*17 12*3 8*4
+r 10*9 3*3 11*3 13*1 5*17 12*3 8*4
+r 10*11 3*1 14*1 15*3 5*19 16*1 8*4
+r 10*11 14*2 15*4 5*18 8*5
+r 10*11 15*6 5*17 8*6
+r 10*9 15*8 5*16 8*6 17*1
+r 10*9 15*6 18*2 5*16 8*2 17*5
+r 10*10 15*5 18*2 19*7 5*9 8*2 17*5
+r 10*10 15*6 19*15 17*2 8*2 17*5
+r 10*10 15*6 19*15 17*2 8*1 17*6
+r 10*10 15*1 19*20 17*9
+r 10*10 19*19 17*11
+r 10*9 19*20 17*11
+r 10*7 19*22 17*11
+r 10*7 19*21 17*12
+r 10*7 20*2 19*16 17*15
+r 10*5 21*2 20*6 19*9 22*3 17*15
+r 10*3 21*4 20*6 19*7 23*5 17*15
+r 10*3 21*4 20*6 24*1 19*1 25*5 23*6 17*14
+r 10*3 21*2 20*6 24*1 26*2 25*6 23*6 17*14
+r 20*11 24*1 26*2 25*1 27*2 25*3 23*4 22*1 17*15
+r 20*16 28*2 29*2 23*4 17*16
+r 20*16 28*2 29*2 30*4 17*16
+r 20*16 28*2 31*1 29*1 30*4 17*16
+r 20*19 31*1 30*3 17*17
+r 20*20 30*3 17*17
+r 20*19 30*7 17*14
+t Back 11 1 spring_island_tilesheet_1 591
+t Back 2 3 spring_island_tilesheet_1 591
+t Back 26 4 spring_island_tilesheet_1 591
+t Back 29 4 spring_island_tilesheet_1 591
+t Back 36 25 spring_island_tilesheet_1 165
+@ Beach_East
+s Farm_Island 13 28
+s Farm_Island 55 9
+s Farm_Island 71 57
+s Farm_Island 81 69
+s Farm_Island 70 96
+s Farm_Island 38 2
+s Farm_Island 24 6
+s Farm_Island 25 5
+s Farm_Island 55 58
+s Farm_Island 81 60
+s Farm_Island 80 60
+s Farm_Island 13 29
+s Farm_Island 14 34
+s Farm_Island 67 52
+s Farm_Island -12 22
+s Farm_Island 14 31
+s Farm_Island 63 49
+s Farm_Island 14 35
+s Farm_Island 63 44
+s Farm_Island 57 69
+s Farm_Island 13 30
+s Farm_Island 56 21
+s Farm_Island 77 64
+s Farm_Island 12 24
+s Farm_Island 69 52
+s Farm_Island 44 21
+s Farm_Island 67 51
+s Farm_Island 20 12
+s Farm_Island 70 60
+s Farm_Island 26 3
+s Farm_Island 12 20
+s Farm_Island 68 60
+s Farm_Island 78 75
+s Farm_Island 66 59
+s Farm_Island 14 4
+s Farm_Island 73 20
+s Farm_Island 4 2
+s Farm_Island 70 20
+s Farm_Island 55 57
+s Farm_Island 59 20
+s Farm_Island 64 59
+s Farm_Island 5 2
+s Farm_Island 65 59
+s Farm_Island 1 2
+s Farm_Island -8 -1
+s Farm_Island 50 56
+s Farm_Island 63 59
+s Farm_Island 57 59
+s Farm_Island 42 54
+r 0*6 1*4 2*2 3*4 4*1 5*16 6*4 7*1 8*2
+r 0*6 1*4 9*1 3*5 4*1 5*16 6*4 7*1 8*2
+r 0*6 1*4 3*5 4*1 5*17 6*4 8*3
+r 0*5 1*3 10*3 3*5 5*17 6*4 8*3
+r 11*1 0*2 11*2 1*3 10*3 3*5 5*17 6*4 8*3
+r 11*5 12*1 3*3 13*1 2*1 13*1 3*3 5*18 14*3 8*4
+r 11*5 15*1 3*3 16*2 13*1 3*3 5*18 14*3 8*4
+r 17*3 11*2 15*1 3*2 16*3 13*2 18*2 5*20 19*1 8*4
+r 17*3 20*1 15*2 21*2 16*4 22*1 18*3 5*19 8*5
+r 17*5 21*3 16*4 22*2 18*2 5*18 8*6
+r 17*3 23*1 12*1 21*3 16*4 22*2 24*1 18*1 5*17 8*6 21*1
+r 23*4 17*1 25*4 13*4 26*1 24*3 5*16 8*2 21*5
+r 23*4 17*1 25*4 13*8 27*7 5*9 8*2 21*5
+r 23*4 15*1 25*4 13*8 27*14 21*2 8*2 21*5
+r 23*4 15*1 25*4 13*7 27*15 21*2 8*1 21*6
+r 23*4 15*1 28*4 13*1 27*21 21*9
+r 29*4 15*1 28*4 27*20 21*11
+r 29*4 30*1 31*4 27*20 21*11
+r 29*4 31*5 27*20 21*11
+r 32*1 29*3 31*5 33*1 27*18 21*12
+r 34*5 31*4 33*3 35*2 27*11 21*15
+r 34*5 31*4 33*2 36*1 35*2 37*5 38*2 27*1 39*3 21*15
+r 40*8 41*6 37*4 8*2 38*2 39*3 21*15
+r 40*7 42*2 41*5 43*2 8*6 39*3 21*15
+r 40*7 42*2 41*5 43*2 8*4 44*2 39*3 21*15
+r 40*9 8*11 44*2 39*3 21*15
+r 40*9 8*11 44*2 45*1 21*17
+r 40*9 46*1 8*6 44*4 47*1 48*3 21*16
+r 40*9 46*1 8*6 44*5 48*3 21*16
+r 40*10 8*6 44*4 48*3 21*17
+r 40*11 8*5 44*4 48*3 21*17
+r 40*11 8*5 44*4 48*6 21*14
+t Back 27 3 spring_island_tilesheet_1 619
+t Back 28 3 spring_island_tilesheet_1 591
+t Back 29 3 spring_island_tilesheet_1 591
+t Back 30 3 spring_island_tilesheet_1 591
+t Back 26 4 spring_island_tilesheet_1 591
+t Back 27 4 spring_island_tilesheet_1 197
+t Back 28 4 spring_island_tilesheet_1 197
+t Back 30 4 spring_island_tilesheet_1 197
+t Back 36 25 spring_island_tilesheet_1 229
+t Back 35 26 spring_island_tilesheet_1 199
+@ Beach_South
+s Farm_Island 29 0
+s Farm_Island 36 0
+s Farm_Island 30 0
+s Farm_Island 83 12
+s Farm_Island -13 5
+s Farm_Island 3 -9
+s Farm_Island 96 13
+s Farm_Island 81 12
+s Farm_Island 56 21
+s Farm_Island 33 0
+s Farm_Island 26 -4
+s Farm_Island 38 0
+s Farm_Island 37 0
+s Farm_Island 20 12
+s Farm_Island 4 -8
+s Farm_Island 34 0
+s Farm_Island 33 1
+s Farm_Island 8 2
+s Farm_Island 67 60
+s Farm_Island 76 23
+s Farm_Island 1 -9
+s Farm_Island 59 20
+s Farm_Island 76 22
+s Farm_Island 5 3
+s Farm_Island 57 59
+s Farm_Island 42 54
+s Farm_Island 6 10
+s Farm_Island 60 58
+s Farm_Island 58 21
+s Farm_Island -8 -1
+s Farm_Island 1 -1
+s Farm_Island 50 56
+s Farm_Island 66 62
+s Farm_Island 61 60
+r 0*40
+r 0*40
+r 0*40
+r 0*40
+r 0*40
+r 0*40
+r 0*40
+r 0*40
+r 1*1 0*38 2*1
+r 1*1 0*1 3*2 0*33 4*3
+r 1*2 5*1 6*1 7*3 0*29 8*1 4*3
+r 1*3 9*3 10*1 0*26 8*7
+r 1*3 9*3 10*1 0*26 8*7
+r 1*3 9*3 11*2 0*24 8*8
+r 1*3 9*3 11*1 12*1 0*17 13*6 8*9
+r 1*3 9*3 11*1 12*1 0*17 13*6 8*9
+r 1*3 9*3 11*2 0*16 13*5 8*11
+r 10*1 14*2 1*2 11*2 1*1 15*2 9*1 2*1 0*12 13*5 8*11
+r 10*1 14*4 11*1 16*5 0*12 13*5 8*12
+r 10*1 14*5 16*5 13*16 8*13
+r 17*1 14*5 16*5 13*14 8*15
+r 17*2 14*1 18*3 19*1 18*1 20*1 16*2 13*11 21*3 8*15
+r 17*2 18*4 19*1 18*1 22*2 23*4 24*4 13*2 25*1 21*4 8*15
+r 18*6 26*1 27*2 23*5 24*6 28*1 21*4 8*15
+r 18*5 24*17 21*3 8*15
+r 18*5 24*16 29*1 21*3 8*15
+r 18*4 30*1 24*16 31*2 8*17
+r 18*4 30*3 24*14 25*3 8*16
+r 32*8 24*11 33*1 25*4 8*16
+r 32*10 24*10 25*3 8*17
+r 32*10 24*10 25*3 8*17
+r 32*10 24*11 25*5 8*14
+t Back 18 2 spring_outdoorsTileSheet 375
+t Back 19 2 spring_outdoorsTileSheet 376
+t Back 20 2 spring_outdoorsTileSheet 403
+t Back 21 2 spring_outdoorsTileSheet 351
+t Back 18 3 spring_outdoorsTileSheet 175
+t Back 19 3 spring_outdoorsTileSheet 175
+t Back 20 3 spring_outdoorsTileSheet 375
+t Back 21 3 spring_outdoorsTileSheet 376
+t Back 16 4 spring_outdoorsTileSheet 327
+t Back 17 4 spring_outdoorsTileSheet 175
+t Back 18 4 spring_outdoorsTileSheet 175
+t Back 16 5 spring_outdoorsTileSheet 378
+t Back 17 5 spring_outdoorsTileSheet 327
+t Back 18 5 spring_outdoorsTileSheet 175
+t Back 1 6 spring_outdoorsTileSheet 351
+t Back 2 6 spring_outdoorsTileSheet 351
+t Back 35 6 spring_island_tilesheet_1 591
+t Back 38 6 spring_island_tilesheet_1 591
+t Back 1 7 spring_outdoorsTileSheet 351
+t Back 2 7 spring_outdoorsTileSheet 351
+t Back 3 7 spring_outdoorsTileSheet 351
+t Back 4 7 spring_outdoorsTileSheet 351
+t Back 0 8 spring_outdoorsTileSheet 351
+t Back 1 8 spring_outdoorsTileSheet 351
+t Back 2 8 spring_outdoorsTileSheet 351
+t Back 3 8 spring_outdoorsTileSheet 354
+t Back 0 9 spring_outdoorsTileSheet 351
+t Back 2 9 spring_outdoorsTileSheet 351
+t Back 3 9 spring_outdoorsTileSheet 404
+t Back 6 9 spring_outdoorsTileSheet 327
+t Back 7 9 spring_outdoorsTileSheet 175
+t Back 18 9 spring_outdoorsTileSheet 175
+t Back 0 10 spring_outdoorsTileSheet 376
+t Back 1 10 spring_outdoorsTileSheet 376
+t Back 2 10 spring_outdoorsTileSheet 403
+t Back 3 10 spring_outdoorsTileSheet 351
+t Back 4 10 spring_outdoorsTileSheet 351
+t Back 6 10 spring_outdoorsTileSheet 352
+t Back 16 10 spring_outdoorsTileSheet 175
+t Back 17 10 spring_outdoorsTileSheet 175
+t Back 6 11 spring_outdoorsTileSheet 377
+t Back 6 12 spring_outdoorsTileSheet 175
+t Back 20 15 spring_outdoorsTileSheet 352
+t Back 21 15 spring_outdoorsTileSheet 175
+t Back 20 16 spring_outdoorsTileSheet 352
+t Back 21 16 spring_outdoorsTileSheet 175
+t Back 16 19 spring_island_tilesheet_1 674
+t Back 7 20 spring_island_tilesheet_1 129
+t Back 8 20 spring_island_tilesheet_1 36
+t Back 9 20 spring_island_tilesheet_1 37
+t Back 10 20 spring_island_tilesheet_1 36
+t Back 11 20 spring_island_tilesheet_1 36
+t Back 12 20 spring_island_tilesheet_1 37
+t Back 13 20 spring_island_tilesheet_1 36
+t Back 14 20 spring_island_tilesheet_1 37
+t Back 15 20 spring_island_tilesheet_1 36
+t Back 16 20 spring_island_tilesheet_1 37
+t Back 17 20 spring_island_tilesheet_1 36
+t Back 18 20 spring_island_tilesheet_1 130
+t Back 8 21 spring_island_tilesheet_1 39
+t Back 9 21 spring_island_tilesheet_1 39
+t Back 10 21 spring_island_tilesheet_1 39
+t Back 11 21 spring_island_tilesheet_1 39
+t Back 12 21 spring_island_tilesheet_1 39
+t Back 13 21 spring_island_tilesheet_1 39
+t Back 14 21 spring_island_tilesheet_1 39
+t Back 15 21 spring_island_tilesheet_1 39
+t Back 16 21 spring_island_tilesheet_1 39
+t Back 17 21 spring_island_tilesheet_1 39
+t Back 18 21 spring_island_tilesheet_1 128
+t Back 19 21 spring_island_tilesheet_1 36
+t Back 20 21 spring_island_tilesheet_1 130
+t Back 18 22 spring_island_tilesheet_1 39
+t Back 19 22 spring_island_tilesheet_1 39
+t Back 20 22 spring_island_tilesheet_1 96
+t Back 20 23 spring_island_tilesheet_1 128
+t Back 36 25 spring_island_tilesheet_1 165

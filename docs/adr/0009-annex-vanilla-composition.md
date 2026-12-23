@@ -1,8 +1,8 @@
 # ADR-0009: Generación de Anexos con el Flujo «Mapas Puente» (`MapStudio` + Recorte Canónico + Clasificadores Verificados)
 
-* **Estado:** Aceptado (Revisado tras post-mortem en vivo del 2026-11-08)
+* **Estado:** Aceptado (Revisado tras post-mortem en vivo del 2026-11-08); los puntos 2 y 3 están sustituidos para los anexos por [ADR-0022](0022-annex-vanilla-mosaics.md)
 * **Fecha:** 2026-11-08
-* **Ámbito:** `Pelican4Ever/Framework/{MapCloneHelper,AnnexBorderArtist,ForagingAnnexLayout}.cs`, `Core/World/{TerrainTileClassifier,VerticalMultiTileClassifier,Annex*,ResidenceAnnex*}.cs`, `Modules/{FarmSlotModule,AnnexReviewModule}.cs`, `tools/MapRenderer/*`
+* **Ámbito:** `Pelican4Ever/Framework/{MapCloneHelper,AnnexMapComposer}.cs`, `Core/World/{TerrainTileClassifier,VerticalMultiTileClassifier,Annex*,ResidenceAnnex*}.cs`, `Modules/{FarmSlotModule,AnnexReviewModule}.cs`, `tools/MapRenderer/*`
 
 ## Contexto y Post-Mortem de Intentos Previos
 

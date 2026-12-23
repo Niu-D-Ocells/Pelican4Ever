@@ -500,7 +500,7 @@ namespace Pelican4Ever.Modules
             {
                 bool isAnnex = __instance.NameOrUniqueName.StartsWith(LocationCullingLogic.AnnexPrefix, StringComparison.OrdinalIgnoreCase);
                 int stumpX = isAnnex ? 6 : 5;
-                int stumpY = isAnnex ? 6 : 32;
+                int stumpY = isAnnex ? 10 : 32;
                 float maxWeedX = isAnnex ? 20f : 36f;
                 float maxWeedY = isAnnex ? 16f : 34f;
 
