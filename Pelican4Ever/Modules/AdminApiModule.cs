@@ -126,7 +126,7 @@ namespace Pelican4Ever.Modules
             int time = Context.IsWorldReady ? Game1.timeOfDay : 600;
 
             string msg = $"[Reinicio Controlado] Ejecutando reinicio del servidor ({triggered.Mode}). Motivo: {triggered.Reason}";
-            BroadcastToAllPlayers(msg, "both");
+            BroadcastToAllPlayers(I18n.Get("restart.now"), "both", isCritical: true);
             context.Monitor.Log($"[AdminApiModule] {msg}", LogLevel.Warn);
 
             EventLog.Append(
@@ -814,7 +814,7 @@ namespace Pelican4Ever.Modules
             if (request.Cancel)
             {
                 SafeRestartStatusDto cancelled = RestartCoordinator.Cancel();
-                BroadcastToAllPlayers(cancelled.WarningAnnouncement, "both");
+                BroadcastToAllPlayers(I18n.Get("restart.cancelled"), "both", isCritical: true);
                 cancelled.EventId = EventLog.Append(
                     HostEventTypes.RestartCancelled,
                     today,
@@ -852,7 +852,13 @@ namespace Pelican4Ever.Modules
                 context?.WorldState.LastCheckpoint,
                 ShippingBinPersistenceModule.CountPendingUnits());
 
-            BroadcastToAllPlayers(scheduled.WarningAnnouncement, "both");
+            // El anuncio completo (modo, checkpoint, progreso en riesgo) es para la API y el registro; al jugador, lo esencial.
+            string notice = !request.Immediate
+                ? I18n.Get("restart.after_save")
+                : scheduled.WarningMinutes > 0
+                    ? I18n.Get("restart.soon", new { minutes = scheduled.WarningMinutes })
+                    : I18n.Get("restart.now");
+            BroadcastToAllPlayers(string.IsNullOrWhiteSpace(request.Reason) ? notice : $"{notice} ({request.Reason.Trim()})", "both", isCritical: true);
 
             scheduled.EventId = EventLog.Append(
                 HostEventTypes.RestartScheduled,
@@ -874,7 +880,7 @@ namespace Pelican4Ever.Modules
             return scheduled;
         }
 
-        private static void BroadcastToAllPlayers(string message, string? channel)
+        private static void BroadcastToAllPlayers(string message, string? channel, bool isCritical = false)
         {
             if (!Context.IsWorldReady)
                 return;
@@ -884,7 +890,6 @@ namespace Pelican4Ever.Modules
             {
                 if (context != null && Game1.IsMultiplayer)
                 {
-                    bool isCritical = message.StartsWith("[Reinicio Controlado]", StringComparison.OrdinalIgnoreCase);
                     context.Helper.Multiplayer.SendMessage(
                         new ServerBroadcastPayload
                         {

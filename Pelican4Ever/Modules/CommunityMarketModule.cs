@@ -94,7 +94,7 @@ namespace Pelican4Ever.Modules
                     ChatCommands.Register(
                         "market",
                         (command, chat) => OpenMarketMenu(),
-                        name => "Abre el Tablón del Mercado Vecinal (/market o /mercado)",
+                        _ => I18n.Get("market.command_help"),
                         new[] { "mercado" },
                         mainOnly: false,
                         multiplayerOnly: true,

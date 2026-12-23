@@ -174,10 +174,10 @@ namespace Pelican4Ever.Tests
             Assert.Equal(ResidenceAnnexSignLogic.ForSaleText, ResidenceAnnexSignLogic.GetResidenceSignText(null));
 
             var annex = new AnnexAssignment { TemplateId = "Fishing" };
-            Assert.Equal("Anexo: Remanso Fluvial", ResidenceAnnexSignLogic.GetResidenceSignText(annex));
+            Assert.Equal("Remanso Fluvial", ResidenceAnnexSignLogic.GetResidenceSignText(annex));
 
             var standardAnnex = new AnnexAssignment { TemplateId = "Standard" };
-            Assert.Equal("Anexo: Huerto de Cultivo Estándar", ResidenceAnnexSignLogic.GetResidenceSignText(standardAnnex));
+            Assert.Equal("Campo Abierto", ResidenceAnnexSignLogic.GetResidenceSignText(standardAnnex));
         }
 
         [Fact]

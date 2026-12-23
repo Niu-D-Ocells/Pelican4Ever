@@ -712,7 +712,7 @@ namespace Pelican4Ever.Modules
                         && HasValidEarlyProof(kv.Key, ResolveRemoteIpByConnectionId(kv.Key), out string connFp, out _)
                         && string.Equals(connFp, unlinked.Fingerprint, StringComparison.OrdinalIgnoreCase))
                     {
-                        DisconnectConnectionById(kv.Key, "Tu dispositivo ha sido desvinculado del servidor.");
+                        DisconnectConnectionById(kv.Key, I18n.Get("entry.revoked"));
                     }
                 }
             }
@@ -1344,7 +1344,7 @@ namespace Pelican4Ever.Modules
                     context.Monitor.Log($"[ClientSecurity] Dispositivo bloqueado por lista negra ({fpShortLog}...) desde IP {remoteIp}: {blEntry?.Reason}", LogLevel.Warn);
                     alreadyHandled = true;
                     RecordConnectionAttempt(remoteIp, fingerprint, $"Bloqueado (lista negra: {fpShortLog})", logWarn: false);
-                    DisconnectConnectionById(connectionId, "Access permanently denied (blacklisted). Only the server owner can revoke it.");
+                    DisconnectConnectionById(connectionId, EntryReasonInEnglish("entry.banned"));
                     return false;
                 }
 
@@ -1369,7 +1369,7 @@ namespace Pelican4Ever.Modules
                     alreadyHandled = true;
                     RecordConnectionAttempt(remoteIp, fingerprint, $"Observado para #pelican-gate ({fpShort})", logWarn: false);
                     // La huella va primero: en Android el diálogo puede salir desplazado y cortar el final del texto.
-                    DisconnectConnectionById(connectionId, $"{fpShort}: Pairing Code, write this in the #pelican-gate channel on Discord to verify your device.");
+                    DisconnectConnectionById(connectionId, EntryReasonInEnglish("entry.write_code").Replace("{{code}}", fpShort));
                     return false;
                 }
 
@@ -1578,7 +1578,7 @@ namespace Pelican4Ever.Modules
                 AccessTools.Constructor(typeof(FarmhandMenu.FarmhandSlot), new[] { typeof(FarmhandMenu), typeof(Farmer) }),
                 postfix: new HarmonyMethod(typeof(ClientSecurityModule), nameof(Postfix_FarmhandSlot_Ctor)));
 
-            // 6. Etiqueta visual "[De otro jugador]" en las ranuras bloqueadas
+            // 6. Etiqueta visual "De otro jugador" en las ranuras bloqueadas
             allOk &= ctx.Patch(
                 "FarmhandSlot.drawSlotName",
                 Name,
@@ -1840,15 +1840,7 @@ namespace Pelican4Ever.Modules
 
         private static string FormatQueuePositionMessage(int position, int capacity)
         {
-            string fallback = $"Servidor lleno. Tu posición en la cola de espera: {position}/{capacity}.";
-            string textStr = fallback;
-            if (context != null)
-            {
-                var text = context.Helper.Translation.Get("admission.queue_position", new { position, capacity });
-                if (text.HasValue())
-                    textStr = text.ToString();
-            }
-            return $"{QueueMessageWirePrefix}{position}/{capacity}:{textStr}";
+            return $"{QueueMessageWirePrefix}{position}/{capacity}:{I18n.Get("admission.queue_position", new { position, capacity })}";
         }
 
         public static bool Prefix_Client_ProcessIncomingMessage(Client __instance, IncomingMessage message)
@@ -1899,11 +1891,7 @@ namespace Pelican4Ever.Modules
 
         private static string GetAdmissionQueueFullMessage()
         {
-            string fallback = "El servidor y la cola de espera están llenos. Inténtalo más tarde.";
-            if (context == null)
-                return fallback;
-            var text = context.Helper.Translation.Get("admission.queue_full");
-            return text.HasValue() ? text.ToString() : fallback;
+            return I18n.Get("admission.queue_full");
         }
 
         private static void ProcessPromotedAndNotifyQueue(IReadOnlyList<QueuedConnectionInfo> promoted)
@@ -1960,7 +1948,7 @@ namespace Pelican4Ever.Modules
                         if (!alreadyHandled)
                         {
                             RecordBlockedAttempt(remoteIp, userId);
-                            DisconnectConnectionById(connectionId, "Acceso denegado: debes contar con un cliente actualizado y dispositivo autorizado.");
+                            DisconnectConnectionById(connectionId, I18n.Get("entry.not_invited"));
                         }
                         return false;
                     }
@@ -1968,7 +1956,8 @@ namespace Pelican4Ever.Modules
                     if (!FarmhandAuthLogic.CanAccessFarmhandList(context.WorldState, true, isLoopback, verifiedFingerprint, out string failureReason))
                     {
                         RecordBlockedAttempt(remoteIp, verifiedFingerprint);
-                        DisconnectConnectionById(connectionId, failureReason);
+                        context.Monitor.Log($"[ClientSecurity] Conexión {connectionId} rechazada: {failureReason}", LogLevel.Info);
+                        DisconnectConnectionById(connectionId, I18n.Get("entry.not_invited"));
                         return false;
                     }
                 }
@@ -2053,7 +2042,7 @@ namespace Pelican4Ever.Modules
                     && Game1.getOnlineFarmers().Any(p => p != null && p.UniqueMultiplayerID == callerDev.BoundPlayerId))
                 {
                     context.Monitor.Log($"[ClientSecurity] Conexión {connectionId} ({callerIdentity[..Math.Min(12, callerIdentity.Length)]}...) rechazada: el peón {callerDev.BoundPlayerId} ya está conectado desde otro dispositivo.", LogLevel.Info);
-                    DisconnectConnectionById(connectionId, "Tu granjero ya está conectado desde otro dispositivo.");
+                    DisconnectConnectionById(connectionId, I18n.Get("entry.already_here"));
                     return false;
                 }
 
@@ -2126,7 +2115,7 @@ namespace Pelican4Ever.Modules
             if (context?.Config.RequireClientMod == true && !compatible)
             {
                 context.Monitor.Log("[ClientVersionGuard] Cliente rechazado: actualiza las DLL del mod y reinicia Stardew.", LogLevel.Warn);
-                DisconnectConnectionById(connectionId, "Se requiere actualizar Pelican 4Ever a la versión del servidor.");
+                DisconnectConnectionById(connectionId, I18n.Get("entry.outdated"));
                 return false;
             }
 
@@ -2153,7 +2142,7 @@ namespace Pelican4Ever.Modules
                         if (!alreadyHandled)
                         {
                             context.Monitor.Log("[ClientSecurity] Rechazado intento de selección de ranura sin prueba de posesión de clave válida.", LogLevel.Warn);
-                            DisconnectConnectionById(connectionId, "No se ha verificado la identidad del dispositivo.");
+                            DisconnectConnectionById(connectionId, I18n.Get("entry.not_invited"));
                         }
                         return false;
                     }
@@ -2286,7 +2275,7 @@ namespace Pelican4Ever.Modules
                 {
                     var btn = menu.slotButtons[i];
                     Vector2 pos = new Vector2(btn.bounds.X + 128 + 36, btn.bounds.Y + 68);
-                    Utility.drawTextWithShadow(b, "[De otro jugador]", Game1.smallFont, pos, Color.IndianRed);
+                    Utility.drawTextWithShadow(b, I18n.Get("farmhand.taken"), Game1.smallFont, pos, Color.IndianRed);
                 }
             }
         }
@@ -2315,6 +2304,33 @@ namespace Pelican4Ever.Modules
             });
         }
 
+        /// <summary>
+        /// El motivo llega como texto en el idioma del host. Si coincide con uno de los nuestros en cualquier idioma,
+        /// se muestra en el del jugador; así no cambia el formato que entienden los clientes anteriores.
+        /// </summary>
+        private static string LocalizeEntryReason(string message)
+        {
+            if (context == null)
+                return message;
+
+            foreach (string key in EntryReasonText.Keys)
+            {
+                foreach (Translation text in context.Helper.Translation.GetInAllLocales(key).Values)
+                {
+                    if (EntryReasonText.TryMatch(text.ToString(), message, out string code))
+                        return I18n.Get(key, new { code });
+                }
+            }
+
+            return message;
+        }
+
+        /// <summary>Texto en inglés: lo leen quienes aún no tienen acceso, que pueden usar una versión sin <see cref="LocalizeEntryReason"/>.</summary>
+        private static string EntryReasonInEnglish(string key)
+            => context?.Helper.Translation.GetInAllLocales(key).TryGetValue("default", out Translation? text) == true
+                ? text.ToString()
+                : I18n.Get(key);
+
         public static void Postfix_LidgrenClient_ClientRemotelyDisconnected(LidgrenClient __instance, NetConnectionStatus status, string message)
         {
             _ = status;
@@ -2324,6 +2340,7 @@ namespace Pelican4Ever.Modules
                 string.Equals(message, "Timed out", StringComparison.OrdinalIgnoreCase))
                 return;
 
+            message = LocalizeEntryReason(message);
             pendingServerDisconnectReason = message;
             pendingServerDisconnectReasonUtc = DateTimeOffset.UtcNow;
 

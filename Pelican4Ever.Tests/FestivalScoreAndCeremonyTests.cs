@@ -112,10 +112,10 @@ namespace Pelican4Ever.Tests
 
         [Theory]
         [InlineData("summer", 11, true, "Beach", "Luau")]
-        [InlineData("summer", 28, true, "Beach", "Danza de las Medusas Lunares")]
-        [InlineData("spring", 13, false, null, "Ceremonia Comunitaria")]
-        [InlineData("fall", 16, false, null, "Ceremonia Comunitaria")]
-        [InlineData("winter", 8, false, null, "Ceremonia Comunitaria")]
+        [InlineData("summer", 28, true, "Beach", "Danza de las medusas lunares")]
+        [InlineData("spring", 13, false, null, "Reunión del festival")]
+        [InlineData("fall", 16, false, null, "Reunión del festival")]
+        [InlineData("winter", 8, false, null, "Reunión del festival")]
         public void CeremonyLogic_FestivalDetectionAndDetails(string season, int day, bool isCeremony, string? location, string name)
         {
             Assert.Equal(isCeremony, CeremonyLogic.IsCeremonyFestival(season, day));

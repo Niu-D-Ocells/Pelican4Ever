@@ -145,7 +145,7 @@ namespace Pelican4Ever.Modules
 
             string seasonDay = FestivalScoreLogic.NormalizeFestivalId($"{Game1.currentSeason}{Game1.dayOfMonth}");
             int today = Game1.Date.TotalDays;
-            string festName = Game1.CurrentEvent?.FestivalName ?? $"Festival de {seasonDay}";
+            string festName = Game1.CurrentEvent?.FestivalName ?? I18n.Get("festival.default_title");
 
             string content = FestivalScoreLogic.BuildLeaderboardLetterText(
                 context.WorldState.FestivalScores,
@@ -171,7 +171,7 @@ namespace Pelican4Ever.Modules
                     ChatCommands.Register(
                         "festival",
                         HandleFestivalLeaderboardCommand,
-                        name => "Muestra la tabla de puntuaciones del festival (/festival)",
+                        _ => I18n.Get("festival.scores_help"),
                         new[] { "fest", "leaderboard" },
                         mainOnly: false,
                         multiplayerOnly: true,
@@ -202,7 +202,7 @@ namespace Pelican4Ever.Modules
                 return;
             }
 
-            chat.addMessage(I18n.Get("festival.leaderboard_header", new { date = seasonDay }), new Color(255, 215, 0));
+            chat.addMessage(I18n.Get("festival.leaderboard_header", new { date = $"{Utility.getSeasonNameFromNumber((int)Game1.season)} {Game1.dayOfMonth}" }), new Color(255, 215, 0));
             var formatted = FestivalScoreLogic.FormatLeaderboard(scores, seasonDay, today);
             foreach (string entry in formatted)
             {
