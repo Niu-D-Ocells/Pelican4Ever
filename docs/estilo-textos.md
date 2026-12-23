@@ -35,6 +35,7 @@ Los comandos (`/residencias`, `/aforo`…) se citan tal cual aunque contengan un
 | Quien la fundó / quien la comparte | owner / tenant | dueño / inquilino | 主人 / 房客 |
 | Granja del anfitrión | Main Farm | Granja principal | 主农场 |
 | Zona de las entradas | Central Plaza | Plaza Central | 中央广场 |
+| Tipos de granja | los nombres del juego: Riverland Farm, Beach Farm… | Granja fluvial, Granja en la playa… | 河边农场、海滩农场…… |
 | Ampliación comprada | annex | anexo | 附属地 |
 | Puesto entre jugadores | Community Market | Mercado Vecinal | 社区市场 |
 | Encargo por carta | order | encargo | 订单 |
@@ -54,6 +55,7 @@ Los puentes se citan por su nombre («Puente Oeste»), nunca por su número inte
 - **Opciones de menú:** empiezan por la acción y no llevan punto final. «Marcharse» cierra un diálogo, como en el juego.
 - **Cartas:** se conservan los saltos `^` y `^^` y la firma `-Marnie`.
 - **Español:** comillas «», signos de apertura y mayúscula solo inicial, salvo en nombres propios.
+- **Identificadores internos** como `FourCorners` o `spring13`: nunca se enseñan. El tipo de granja se muestra con `PlazaCatalogFormatter.GetFarmTypeName`.
 - **Tokens:** los mismos `{{…}}` en los tres idiomas. Si un valor puede llevar artículo o género, va tras dos puntos o entre paréntesis.
 
 ## 5. Inventario
@@ -79,20 +81,22 @@ Grupo de claves (`grupo.*`), dónde lo ve el jugador y qué módulo lo muestra. 
 | `furnace_unlock`, `recipe_fallback` | Aviso de receta aprendida | `FurnaceUnlockModule`, `RecipeFallbackModule` |
 | `chat`, `clock` | Ayuda y respuesta de `/l`, `/g` y `/time` | `ChatChannelModule`, `RealTimeClockModule` |
 | `bed_logout`, `rollover`, `checkpoint`, `idle` | Avisos al dormir, guardar, cambiar de día o quedarse quieto | `BedLogoutModule`, `DailyRolloverModule`, `CheckpointModule`, `IdleKickModule` |
-| `admission`, `concurrency` | Cola de entrada y lugares llenos | `ClientSecurityModule`, `FarmSlotModule.Concurrency` |
+| `admission`, `entry`, `farmhand`, `concurrency` | Cola, motivos para no entrar, granjeros de otros y lugares llenos | `ClientSecurityModule`, `FarmSlotModule.Concurrency` |
+| `restart` | Chat y aviso de una pausa del valle | `AdminApiModule` |
 | `security` | Código de invitación *(hoy sin uso en el código)* | — |
 | `mod_toggle` | Botón y avisos en la pantalla de título | `ModToggleModule` |
 
 \* Claves dinámicas.
 
-### Textos que aún no pasan por `i18n`
+### Textos que no pasan por `i18n` a propósito
 
-Están escritos en español dentro del código, así que los ven igual quienes juegan en inglés o chino. Moverlos exige cambiar código y no solo textos:
+- **Consola de SMAPI, comandos `p4e_*`, skins, logs y API REST:** son para quien administra. El anuncio completo de un reinicio (`WarningAnnouncement`) también; el jugador recibe el texto breve de `restart`.
+- **Motivo que escribe el administrador** en un reinicio: se muestra tal cual, entre paréntesis.
 
-- **Motivos de expulsión o rechazo al entrar:** `ClientSecurityModule`, `FarmhandAuthLogic`, `ClientModRequirements` y `ClientVersionPolicy`.
-- **Aviso de reinicio programado:** `SafeRestartCoordinator`.
-- **Nombres de ceremonias:** `CeremonyLogic.GetCeremonyFestivalName`.
-- **Abreviatura «pts»** de la carta de puntuaciones: `FestivalScoreLogic`.
+### Textos que viajan por la red
+
+- **Motivos para no dejar entrar (`entry`):** el anfitrión manda el texto y el juego de quien entra lo reconoce y lo muestra en su idioma ([`EntryReasonText`](../Pelican4Ever.Core/Networking/EntryReasonText.cs)). Una clave nueva de este tipo se añade también a su lista `Keys`.
+- **Reinicio (`restart`) y resultados de festival:** llegan en el idioma del anfitrión.
 
 ## 6. Al añadir o cambiar un texto
 

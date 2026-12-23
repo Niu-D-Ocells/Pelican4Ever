@@ -6,6 +6,8 @@ using System.Text;
 using System.Text.Json;
 using System.Text.RegularExpressions;
 using Pelican4Ever.Core.Localization;
+using Pelican4Ever.Core.Networking;
+using Pelican4Ever.Core.World;
 using Xunit;
 
 namespace Pelican4Ever.Tests
@@ -89,6 +91,51 @@ namespace Pelican4Ever.Tests
             Assert.Equal(64, expected.Count);
             foreach (string file in Banned.Keys)
                 Assert.Empty(expected.Except(Load(file).Keys));
+        }
+
+        /// <summary>Texto escrito a mano en una llamada que lo enseña en pantalla o lo manda a otro jugador.</summary>
+        private static readonly Regex HardCodedText = new(
+            @"(drawObjectDialogue|drawDialogueBox|showRedMessage|showGlobalMessage|new HUDMessage|QuestionDialog\.Ask|DisconnectConnectionById|BroadcastToAllPlayers|drawTextWithShadow|DrawDoorBadge)\((b, |e\.SpriteBatch, |connectionId, |kv\.Key, )?\$?""[^""]*\p{L}{3}"
+            + @"|new Response\(""\w+"", \$?"""
+            + @"|name => """,
+            RegexOptions.Compiled);
+
+        [Fact]
+        public void ModCode_HasNoHardCodedPlayerTexts()
+        {
+            string mod = Path.GetDirectoryName(RepoFile("Pelican4Ever", "manifest.json"))!;
+            var offenders = new[] { "Modules", "UI", "Framework" }
+                .SelectMany(folder => Directory.EnumerateFiles(Path.Combine(mod, folder), "*.cs", SearchOption.AllDirectories))
+                .SelectMany(file => File.ReadLines(file).Select((line, i) => (Where: $"{Path.GetFileName(file)}:{i + 1}", line)))
+                .Where(t => HardCodedText.IsMatch(t.line))
+                .Select(t => $"{t.Where} {t.line.Trim()}");
+
+            Assert.Empty(offenders);
+        }
+
+        [Theory]
+        [InlineData("Standard", "Granja estándar")]
+        [InlineData("FourCorners", "Granja de cuatro esquinas")]
+        [InlineData("Beach", "Granja en la playa")]
+        public void FarmType_IsShownByNameAndNeverByIdentifier(string farmType, string expected)
+            => Assert.Equal(expected, PlazaCatalogFormatter.GetFarmTypeName(farmType));
+
+        [Fact]
+        public void EntryReasons_AreRecognisedInEveryLanguage()
+        {
+            foreach (string file in Banned.Keys)
+            {
+                Dictionary<string, string> texts = Load(file);
+                foreach (string key in EntryReasonText.Keys)
+                {
+                    string sent = texts[key].Replace(EntryReasonText.CodeToken, "a1b2c3d4e5f6");
+                    Assert.True(EntryReasonText.TryMatch(texts[key], sent, out string code), $"{file}: {key}");
+                    Assert.Equal(texts[key].Contains(EntryReasonText.CodeToken) ? "a1b2c3d4e5f6" : "", code);
+                }
+            }
+
+            Assert.False(EntryReasonText.TryMatch("{{code}}: hola", ": hola", out _));
+            Assert.False(EntryReasonText.TryMatch("Hola.", "Otro motivo.", out _));
         }
 
         /// <summary>Emoji, dingbats y corchetes chinos: las fuentes del juego los dejan en blanco o como «?».</summary>

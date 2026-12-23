@@ -115,7 +115,7 @@ namespace Pelican4Ever.Core.Festivals
             for (int i = 0; i < ordered.Count; i++)
             {
                 var entry = ordered[i];
-                result.Add($"{i + 1}. {entry.PlayerName}: {entry.Score} pts");
+                result.Add($"{i + 1}. {entry.PlayerName}: {CoreI18n.Get("festival.points", new { score = entry.Score })}");
             }
             return result;
         }
@@ -140,7 +140,7 @@ namespace Pelican4Ever.Core.Festivals
 
             string title = !string.IsNullOrWhiteSpace(festivalTitle)
                 ? festivalTitle
-                : "Festival de Pelican Town";
+                : provider.Get("festival.default_title");
 
             if (ordered.Count == 0)
             {
@@ -162,7 +162,7 @@ namespace Pelican4Ever.Core.Festivals
                     2 => provider.Get("festival.rank_3"),
                     _ => $"{i + 1}."
                 };
-                lines.Add($"{medal} {entry.PlayerName} — {entry.Score} pts");
+                lines.Add($"{medal} {entry.PlayerName} — {provider.Get("festival.points", new { score = entry.Score })}");
             }
 
             lines.Add(provider.Get("festival.score_board_footer"));
