@@ -1529,6 +1529,22 @@ namespace Pelican4Ever.Modules
         }
 
         /// <summary>
+        /// Aplica los retoques a mano que correspondan a una ubicación de la plaza. Debe ser el último paso tanto al
+        /// componer el mapa como al refrescarlo en partida (<see cref="EnsureLocationPortals"/>);
+        /// <c>tools/MapRenderer exporttmx</c> comprueba que ambos caminos dejan el mismo dibujo.
+        /// </summary>
+        public static void ApplyPlazaHandRetouches(xTile.Map map, PlazaLocation plazaLoc)
+        {
+            if (MapCloneHelper.GetOutdoorsTileSheet(map) is not { } sheet)
+                return;
+
+            if (string.Equals(plazaLoc.Name, HostPlazaLayout.HostFarm, StringComparison.OrdinalIgnoreCase))
+                ApplyHostFarmHandRetouches(map, sheet, westPassageActive: plazaLoc.West != null);
+            else if (HostPlazaLayout.TryParseBridgeNumber(plazaLoc.Name, out _))
+                ApplyBridgeHandRetouches(map, sheet, eastPassageActive: plazaLoc.East != null);
+        }
+
+        /// <summary>
         /// Aplica los últimos ajustes de casillas hechos en Tiled sobre <c>Pelican4Ever_HostFarm.tmx</c>. El mapa se
         /// sigue generando en código; esta lista es el resultado de esos ajustes, no se lee el TMX. Los objetos,
         /// edificios y cultivos colocados se guardan con la partida por casilla y no se ven afectados.
@@ -1583,10 +1599,7 @@ namespace Pelican4Ever.Modules
                 }
             }
 
-            if (MapCloneHelper.GetOutdoorsTileSheet(bridgeMap) is { } outdoorsBridgeSheet)
-            {
-                ApplyBridgeHandRetouches(bridgeMap, outdoorsBridgeSheet, eastPassageActive: bridgeLoc.East != null);
-            }
+            ApplyPlazaHandRetouches(bridgeMap, bridgeLoc);
 
             return bridgeMap;
         }
@@ -3095,8 +3108,6 @@ namespace Pelican4Ever.Modules
                 {
                     var sheetOutdoors = MapCloneHelper.GetOutdoorsTileSheet(hostMap) ?? sampleTile?.TileSheet;
                     ApplyFarmWestPassageArtisanFinishes(hostMap, westPassage, sheetOutdoors);
-                    if (hostMap != null && sheetOutdoors != null)
-                        ApplyHostFarmHandRetouches(hostMap, sheetOutdoors, westPassageActive: true);
                 }
 
                 int maxWestX = string.Equals(locName, HostPlazaLayout.HostFarm, StringComparison.OrdinalIgnoreCase) ? 7 : 5;
@@ -3241,6 +3252,10 @@ namespace Pelican4Ever.Modules
                     RemoveWarpAt(location, door.TownTileX + 1, outerBorderY);
                 }
             }
+
+            // 4. Los retoques van siempre al final: ClearDoorAreaOnMap vuelve a poner los tiles sin retocar (issue #49)
+            if (hostMap != null && plazaLoc != null)
+                ApplyPlazaHandRetouches(hostMap, plazaLoc);
         }
 
         private static bool IsClumpOverTile(StardewValley.TerrainFeatures.ResourceClump clump, int x, int y)
