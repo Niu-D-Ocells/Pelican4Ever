@@ -142,11 +142,11 @@ namespace Pelican4Ever.Tests
 
                 CoreI18n.Current = en;
                 Assert.Equal("closed", CoreI18n.Get("residence.permission.closed"));
-                Assert.Equal("Offline rest: +25 energy recovered.", CoreI18n.Get("bed_logout.offline_rest", new { gained = 25 }));
+                Assert.Equal("You rested while you were away: +25 Energy.", CoreI18n.Get("bed_logout.offline_rest", new { gained = 25 }));
 
                 CoreI18n.Current = es;
                 Assert.Equal("cerrada", CoreI18n.Get("residence.permission.closed"));
-                Assert.Equal("Descanso offline: +25 energía recuperada.", CoreI18n.Get("bed_logout.offline_rest", new { gained = 25 }));
+                Assert.Equal("Has descansado mientras no estabas: +25 de energía.", CoreI18n.Get("bed_logout.offline_rest", new { gained = 25 }));
             }
             finally
             {
@@ -161,69 +161,69 @@ namespace Pelican4Ever.Tests
             var es = new DictionaryTranslationProvider(LoadJson("es.json"));
 
             // Festivals
-            Assert.Equal("Start now (3 signed up)", en.Get("festival.signup.start_choice", new { count = 3 }));
-            Assert.Equal("Empezar ahora (3 apuntados)", es.Get("festival.signup.start_choice", new { count = 3 }));
+            Assert.Equal("Let's begin! (ready: 3)", en.Get("festival.signup.start_choice", new { count = 3 }));
+            Assert.Equal("¡Empecemos! (apuntados: 3)", es.Get("festival.signup.start_choice", new { count = 3 }));
 
             // Chat
-            Assert.Equal("Usage: /l <message> or /local <message>", en.Get("chat.local_usage"));
-            Assert.Equal("Uso: /l <mensaje> o /local <mensaje>", es.Get("chat.local_usage"));
+            Assert.Equal("Type /l <message> or /local <message>", en.Get("chat.local_usage"));
+            Assert.Equal("Escribe /l <mensaje> o /local <mensaje>", es.Get("chat.local_usage"));
 
             // Clock
-            Assert.Equal("[Clock] Reset to real time. Game time: 12:00.", en.Get("clock.reset", new { time = "12:00" }));
-            Assert.Equal("[Reloj] Restablecido a hora real. Hora del juego: 12:00.", es.Get("clock.reset", new { time = "12:00" }));
+            Assert.Equal("The valley is back to real time. It's 12:00.", en.Get("clock.reset", new { time = "12:00" }));
+            Assert.Equal("El valle vuelve a la hora real. Son las 12:00.", es.Get("clock.reset", new { time = "12:00" }));
 
             // Bed Logout & Rollover
-            Assert.Equal("Notice: in 10 minutes the farm will be saved and connections closed for day rollover.", en.Get("rollover.warning_10min"));
-            Assert.Equal("Aviso: en 10 minutos se guardará la granja y se cerrarán las conexiones para el cambio de fecha.", es.Get("rollover.warning_10min"));
+            Assert.Equal("A new day begins in 10 minutes. The game will be saved and you'll return to the title screen.", en.Get("rollover.warning_10min"));
+            Assert.Equal("En 10 minutos empieza un nuevo día. Se guardará la partida y volverás a la pantalla de título.", es.Get("rollover.warning_10min"));
 
             // Security
-            Assert.Equal("Device paired successfully as 'Alex'!", en.Get("security.pairing_success", new { alias = "Alex" }));
-            Assert.Equal("¡Dispositivo emparejado correctamente como 'Alex'!", es.Get("security.pairing_success", new { alias = "Alex" }));
+            Assert.Equal("Welcome to the valley, Alex!", en.Get("security.pairing_success", new { alias = "Alex" }));
+            Assert.Equal("¡Te damos la bienvenida al valle, Alex!", es.Get("security.pairing_success", new { alias = "Alex" }));
 
             // Badges & World UI (TASK-1906)
-            Assert.Equal("[E / Click or Walk] Claim Farm Slot", en.Get("badge.claim_slot"));
-            Assert.Equal("[E / Clic o Caminar] Fundar Parcela", es.Get("badge.claim_slot"));
-            Assert.Equal("🏠 My Plot (Walk to enter)", en.Get("badge.my_slot"));
-            Assert.Equal("🏠 Mi Parcela (Caminar para entrar)", es.Get("badge.my_slot"));
-            Assert.Equal("🏠 Robin's Plot", en.Get("badge.neighbor_slot", new { owner = "Robin" }));
-            Assert.Equal("🏠 Parcela de Robin", es.Get("badge.neighbor_slot", new { owner = "Robin" }));
-            Assert.Equal("🌲 River Bend (Walk to enter)", en.Get("badge.annex_enter", new { name = "River Bend" }));
-            Assert.Equal("🌲 Remanso Fluvial (Caminar para entrar)", es.Get("badge.annex_enter", new { name = "Remanso Fluvial" }));
-            Assert.Equal("[E / Click or Walk] Purchase Annex", en.Get("badge.annex_purchase"));
-            Assert.Equal("[E / Clic o Caminar] Adquirir Anexo", es.Get("badge.annex_purchase"));
-            Assert.Equal("🚫 Expansion unavailable", en.Get("badge.annex_unavailable"));
-            Assert.Equal("🚫 Ampliación no disponible", es.Get("badge.annex_unavailable"));
+            Assert.Equal("Free farm (walk in to settle)", en.Get("badge.claim_slot"));
+            Assert.Equal("Granja libre (entra para instalarte)", es.Get("badge.claim_slot"));
+            Assert.Equal("My farm", en.Get("badge.my_slot"));
+            Assert.Equal("Mi granja", es.Get("badge.my_slot"));
+            Assert.Equal("Robin's farm", en.Get("badge.neighbor_slot", new { owner = "Robin" }));
+            Assert.Equal("Granja de Robin", es.Get("badge.neighbor_slot", new { owner = "Robin" }));
+            Assert.Equal("River Bend", en.Get("badge.annex_enter", new { name = "River Bend" }));
+            Assert.Equal("Remanso Fluvial", es.Get("badge.annex_enter", new { name = "Remanso Fluvial" }));
+            Assert.Equal("Annex for sale", en.Get("badge.annex_purchase"));
+            Assert.Equal("Anexo en venta", es.Get("badge.annex_purchase"));
+            Assert.Equal("No room for an annex", en.Get("badge.annex_unavailable"));
+            Assert.Equal("Sin sitio para un anexo", es.Get("badge.annex_unavailable"));
 
             // Annex Rejections & HUD (TASK-1906)
-            Assert.Equal("You don't have enough money to acquire this annex.", en.Get("annex.rejection.insufficient_funds"));
-            Assert.Equal("No dispones de suficiente dinero para adquirir este anexo.", es.Get("annex.rejection.insufficient_funds"));
-            Assert.Equal("Only the residence owner can acquire annexes.", en.Get("annex.rejection.not_residence_owner"));
-            Assert.Equal("Solo el propietario de la residencia puede adquirir anexos.", es.Get("annex.rejection.not_residence_owner"));
-            Assert.Equal("An annex has already been acquired at this entrance.", en.Get("annex.rejection.already_exists"));
-            Assert.Equal("Ya existe un anexo adquirido en este acceso.", es.Get("annex.rejection.already_exists"));
+            Assert.Equal("You don't have enough money.", en.Get("annex.rejection.insufficient_funds"));
+            Assert.Equal("No tienes suficiente dinero.", es.Get("annex.rejection.insufficient_funds"));
+            Assert.Equal("Only the farm's owner can buy an annex.", en.Get("annex.rejection.not_residence_owner"));
+            Assert.Equal("Solo el dueño de la granja puede comprar un anexo.", es.Get("annex.rejection.not_residence_owner"));
+            Assert.Equal("There's already an annex here.", en.Get("annex.rejection.already_exists"));
+            Assert.Equal("Aquí ya hay un anexo.", es.Get("annex.rejection.already_exists"));
 
             // Cave Selection (TASK-1906)
-            Assert.Equal("How would you like to prepare your private cave?", en.Get("cave.dialog_prompt"));
-            Assert.Equal("¿Cómo te gustaría preparar tu cueva privada?", es.Get("cave.dialog_prompt"));
+            Assert.Equal("What would you like to do with your cave?", en.Get("cave.dialog_prompt"));
+            Assert.Equal("¿Qué te gustaría hacer con tu cueva?", es.Get("cave.dialog_prompt"));
             Assert.Equal("Mushrooms", en.Get("cave.choice_mushrooms"));
-            Assert.Equal("Champiñones", es.Get("cave.choice_mushrooms"));
+            Assert.Equal("Setas", es.Get("cave.choice_mushrooms"));
             Assert.Equal("Fruit Bats", en.Get("cave.choice_bats"));
             Assert.Equal("Murciélagos de la fruta", es.Get("cave.choice_bats"));
-            Assert.Equal("Your cave has been prepared with mushroom boxes.", en.Get("cave.selected_mushrooms"));
-            Assert.Equal("Tu cueva ha sido preparada con cajas de champiñones.", es.Get("cave.selected_mushrooms"));
+            Assert.Equal("Your cave is ready to grow mushrooms.", en.Get("cave.selected_mushrooms"));
+            Assert.Equal("Tu cueva está lista para cultivar setas.", es.Get("cave.selected_mushrooms"));
 
             // Location Names (TASK-1906)
-            Assert.Equal("Host Farm", en.Get("location.host_farm"));
-            Assert.Equal("Granja Host", es.Get("location.host_farm"));
+            Assert.Equal("Main Farm", en.Get("location.host_farm"));
+            Assert.Equal("Granja principal", es.Get("location.host_farm"));
             Assert.Equal("Bridge 2", en.Get("location.bridge", new { number = 2 }));
             Assert.Equal("Puente 2", es.Get("location.bridge", new { number = 2 }));
-            Assert.Equal("Plot 01 Cave", en.Get("location.cave_slot", new { slot = "01" }));
-            Assert.Equal("Cueva Parcela 01", es.Get("location.cave_slot", new { slot = "01" }));
-            Assert.Equal("Plot 01 Cellar", en.Get("location.cellar_slot", new { slot = "01" }));
-            Assert.Equal("Bodega Parcela 01", es.Get("location.cellar_slot", new { slot = "01" }));
-            Assert.Equal("Plot 01 Greenhouse", en.Get("location.greenhouse_slot", new { slot = "01" }));
-            Assert.Equal("Invernadero Parcela 01", es.Get("location.greenhouse_slot", new { slot = "01" }));
-            Assert.Equal("Annex East (River Bend)", en.Get("location.annex_slot", new { side = "East", type = "River Bend" }));
+            Assert.Equal("Farm 01 Cave", en.Get("location.cave_slot", new { slot = "01" }));
+            Assert.Equal("Cueva de la granja 01", es.Get("location.cave_slot", new { slot = "01" }));
+            Assert.Equal("Farm 01 Cellar", en.Get("location.cellar_slot", new { slot = "01" }));
+            Assert.Equal("Bodega de la granja 01", es.Get("location.cellar_slot", new { slot = "01" }));
+            Assert.Equal("Farm 01 Greenhouse", en.Get("location.greenhouse_slot", new { slot = "01" }));
+            Assert.Equal("Invernadero de la granja 01", es.Get("location.greenhouse_slot", new { slot = "01" }));
+            Assert.Equal("East Annex (River Bend)", en.Get("location.annex_slot", new { side = "East", type = "River Bend" }));
             Assert.Equal("Anexo Este (Remanso Fluvial)", es.Get("location.annex_slot", new { side = "Este", type = "Remanso Fluvial" }));
         }
 
@@ -262,17 +262,17 @@ namespace Pelican4Ever.Tests
         {
             var zh = new DictionaryTranslationProvider(LoadJson("zh-CN.json"));
 
-            Assert.Equal("已关闭", zh.Get("residence.permission.closed"));
-            Assert.Equal("仅限好友", zh.Get("residence.permission.friends_only"));
-            Assert.Equal("开放", zh.Get("residence.permission.open"));
+            Assert.Equal("不接待访客", zh.Get("residence.permission.closed"));
+            Assert.Equal("只接待好友", zh.Get("residence.permission.friends_only"));
+            Assert.Equal("欢迎所有人", zh.Get("residence.permission.open"));
             Assert.Equal("蘑菇", zh.Get("cave.choice_mushrooms"));
-            Assert.Equal("水果蝙蝠", zh.Get("cave.choice_bats"));
-            Assert.Equal("主机农场", zh.Get("location.host_farm"));
+            Assert.Equal("果蝠", zh.Get("cave.choice_bats"));
+            Assert.Equal("主农场", zh.Get("location.host_farm"));
             Assert.Equal("2 号桥梁", zh.Get("location.bridge", new { number = 2 }));
-            Assert.Equal("用法：/l <消息> 或 /local <消息>", zh.Get("chat.local_usage"));
-            Assert.Equal("提示：10 分钟后农场将被保存，连接将关闭以进行日切。", zh.Get("rollover.warning_10min"));
-            Assert.Equal("设备已成功配对，别名为 'Alex'！", zh.Get("security.pairing_success", new { alias = "Alex" }));
-            Assert.Equal("离线休息：恢复 +25 精力。", zh.Get("bed_logout.offline_rest", new { gained = 25 }));
+            Assert.Equal("输入 /l <消息> 或 /local <消息>", zh.Get("chat.local_usage"));
+            Assert.Equal("10 分钟后新的一天就要开始了。游戏将会保存，你会回到标题画面。", zh.Get("rollover.warning_10min"));
+            Assert.Equal("欢迎来到山谷，Alex！", zh.Get("security.pairing_success", new { alias = "Alex" }));
+            Assert.Equal("你不在的时候得到了休息：+25 能量。", zh.Get("bed_logout.offline_rest", new { gained = 25 }));
         }
 
         [Fact]
@@ -285,24 +285,24 @@ namespace Pelican4Ever.Tests
                 var es = new DictionaryTranslationProvider(LoadJson("es.json"));
 
                 CoreI18n.Current = en;
-                Assert.Equal("Host Farm", PlazaCatalogFormatter.GetLocationDisplayName("Farm"));
+                Assert.Equal("Main Farm", PlazaCatalogFormatter.GetLocationDisplayName("Farm"));
                 Assert.Equal("West Bridge", PlazaCatalogFormatter.GetLocationDisplayName("Pelican4Ever_Bridge_1"));
                 Assert.Equal("Far West Bridge", PlazaCatalogFormatter.GetLocationDisplayName("Pelican4Ever_Bridge_2"));
                 Assert.Equal("East Bridge (Blacksmith)", PlazaCatalogFormatter.GetLocationDisplayName("Pelican4Ever_Bridge_4"));
                 Assert.Equal("East Bridge (Museum)", PlazaCatalogFormatter.GetLocationDisplayName("Pelican4Ever_Bridge_5"));
                 Assert.Equal("West Bridge", en.Get("minecart.plaza_destination"));
-                Assert.Equal("Plot 01 (Host Farm - North West)", PlazaCatalogFormatter.GetDoorDescription("Farm_Portal_01"));
-                Assert.Equal("Plot 05 (Bridge 1 - North Left)", PlazaCatalogFormatter.GetDoorDescription("Farm_Portal_05"));
+                Assert.Equal("Farm 1, northwest of the Main Farm", PlazaCatalogFormatter.GetDoorDescription("Farm_Portal_01"));
+                Assert.Equal("Farm 5, northwest of West Bridge", PlazaCatalogFormatter.GetDoorDescription("Farm_Portal_05"));
 
                 CoreI18n.Current = es;
-                Assert.Equal("Granja Host", PlazaCatalogFormatter.GetLocationDisplayName("Farm"));
+                Assert.Equal("Granja principal", PlazaCatalogFormatter.GetLocationDisplayName("Farm"));
                 Assert.Equal("Puente Oeste", PlazaCatalogFormatter.GetLocationDisplayName("Pelican4Ever_Bridge_1"));
                 Assert.Equal("Puente Oeste Lejano", PlazaCatalogFormatter.GetLocationDisplayName("Pelican4Ever_Bridge_2"));
                 Assert.Equal("Puente Este (Herrería)", PlazaCatalogFormatter.GetLocationDisplayName("Pelican4Ever_Bridge_4"));
                 Assert.Equal("Puente Este (Museo)", PlazaCatalogFormatter.GetLocationDisplayName("Pelican4Ever_Bridge_5"));
                 Assert.Equal("Puente Oeste", es.Get("minecart.plaza_destination"));
-                Assert.Equal("Parcela 01 (Granja Host - Norte Oeste)", PlazaCatalogFormatter.GetDoorDescription("Farm_Portal_01"));
-                Assert.Equal("Parcela 05 (Puente 1 - Norte Izquierda)", PlazaCatalogFormatter.GetDoorDescription("Farm_Portal_05"));
+                Assert.Equal("Granja 1, al noroeste de la Granja principal", PlazaCatalogFormatter.GetDoorDescription("Farm_Portal_01"));
+                Assert.Equal("Granja 5, al noroeste del Puente Oeste", PlazaCatalogFormatter.GetDoorDescription("Farm_Portal_05"));
             }
             finally
             {

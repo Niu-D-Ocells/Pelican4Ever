@@ -8,8 +8,8 @@ namespace Pelican4Ever.Tests
     public sealed class PlazaCatalogFormatterTests
     {
         [Theory]
-        [InlineData("Farm", "Granja Host")]
-        [InlineData("farm", "Granja Host")]
+        [InlineData("Farm", "Granja principal")]
+        [InlineData("farm", "Granja principal")]
         [InlineData("Pelican4Ever_Bridge_1", "Puente Oeste")]
         [InlineData("Pelican4Ever_Bridge_2", "Puente Oeste Lejano")]
         [InlineData("Pelican4Ever_Bridge_3", "Puente Oeste Exterior")]
@@ -18,8 +18,8 @@ namespace Pelican4Ever.Tests
         [InlineData("Pelican4Ever_Bridge_6", "Puente Este Lejano (Herrería)")]
         [InlineData("Pelican4Ever_Bridge_15", "Puente Este Extremo (Museo)")]
         [InlineData("Town", "Town")]
-        [InlineData("", "Granja Host")]
-        [InlineData(null, "Granja Host")]
+        [InlineData("", "Granja principal")]
+        [InlineData(null, "Granja principal")]
         public void GetLocationDisplayName_ReturnsFriendlyName(string? location, string expected)
         {
             string actual = PlazaCatalogFormatter.GetLocationDisplayName(location);
@@ -82,34 +82,34 @@ namespace Pelican4Ever.Tests
             var freeEntry = new CatalogEntry(
                 DoorId: "Farm_Portal_05",
                 LocationName: "Pelican4Ever_Bridge_1",
-                LocationDisplayName: "Puente 1",
+                LocationDisplayName: "Puente Oeste",
                 TileX: 8,
                 TileY: 1,
                 DefaultSlotId: "Pelican4Ever_Farm_05",
-                Description: "Parcela 05 (Puente 1 - Norte Izquierda)",
+                Description: "Granja 5, al noroeste del Puente Oeste",
                 IsClaimed: false,
                 OwnerName: null,
                 FarmType: null
             );
 
             string freeText = PlazaCatalogFormatter.FormatChatLine(freeEntry);
-            Assert.Equal("[Libre] Farm_Portal_05: Puente 1 (8,1) - Parcela 05 (Puente 1 - Norte Izquierda)", freeText);
+            Assert.Equal("Libre: Granja 5, al noroeste del Puente Oeste", freeText);
 
             var claimedEntry = new CatalogEntry(
                 DoorId: "Farm_Portal_01",
                 LocationName: "Farm",
-                LocationDisplayName: "Granja Host",
+                LocationDisplayName: "Granja principal",
                 TileX: 18,
                 TileY: 1,
                 DefaultSlotId: "Pelican4Ever_Farm_01",
-                Description: "Parcela 01 (Granja Host - Norte Oeste)",
+                Description: "Granja 1, al noroeste de la Granja principal",
                 IsClaimed: true,
                 OwnerName: "Alex",
                 FarmType: "Standard"
             );
 
             string claimedText = PlazaCatalogFormatter.FormatChatLine(claimedEntry);
-            Assert.Equal("[Ocupada] Farm_Portal_01 (Alex): Granja Host (18,1)", claimedText);
+            Assert.Equal("Granja de Alex: Granja principal", claimedText);
         }
 
         [Fact]
@@ -118,34 +118,34 @@ namespace Pelican4Ever.Tests
             var freeEntry = new CatalogEntry(
                 DoorId: "Farm_Portal_05",
                 LocationName: "Pelican4Ever_Bridge_1",
-                LocationDisplayName: "Puente 1",
+                LocationDisplayName: "Puente Oeste",
                 TileX: 8,
                 TileY: 1,
                 DefaultSlotId: "Pelican4Ever_Farm_05",
-                Description: "Parcela 05 (Puente 1 - Norte Izquierda)",
+                Description: "Granja 5, al noroeste del Puente Oeste",
                 IsClaimed: false,
                 OwnerName: null,
                 FarmType: null
             );
 
             string freeConsole = PlazaCatalogFormatter.FormatConsoleLine(freeEntry);
-            Assert.Equal("  Farm_Portal_05 [LIBRE] en Puente 1 (8,1) - Parcela 05 (Puente 1 - Norte Izquierda)", freeConsole);
+            Assert.Equal("  Farm_Portal_05 [LIBRE] en Puente Oeste (8,1) - Granja 5, al noroeste del Puente Oeste", freeConsole);
 
             var claimedEntry = new CatalogEntry(
                 DoorId: "Farm_Portal_01",
                 LocationName: "Farm",
-                LocationDisplayName: "Granja Host",
+                LocationDisplayName: "Granja principal",
                 TileX: 18,
                 TileY: 1,
                 DefaultSlotId: "Pelican4Ever_Farm_01",
-                Description: "Parcela 01 (Granja Host - Norte Oeste)",
+                Description: "Granja 1, al noroeste de la Granja principal",
                 IsClaimed: true,
                 OwnerName: "Alex",
                 FarmType: "Standard"
             );
 
             string claimedConsole = PlazaCatalogFormatter.FormatConsoleLine(claimedEntry);
-            Assert.Equal("  Farm_Portal_01 [Ocupada por Alex (Standard)] en Granja Host (18,1) - Parcela 01 (Granja Host - Norte Oeste)", claimedConsole);
+            Assert.Equal("  Farm_Portal_01 [Ocupada por Alex (Standard)] en Granja principal (18,1) - Granja 1, al noroeste de la Granja principal", claimedConsole);
         }
     }
 }
