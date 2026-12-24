@@ -57,9 +57,9 @@ namespace Pelican4Ever.Tests
 
         [Theory]
         [InlineData(AccessPolicy.Locked, true, "cerrada")]
-        [InlineData(AccessPolicy.Public, false, "abierta a todos, las visitas solo miran")]
-        [InlineData(AccessPolicy.Public, true, "abierta a todos, las visitas pueden ayudar")]
-        [InlineData(AccessPolicy.Friends, false, "abierta a amigos, las visitas solo miran")]
+        [InlineData(AccessPolicy.Public, false, "abierta, visitas solo miran")]
+        [InlineData(AccessPolicy.Public, true, "abierta, visitas pueden editar")]
+        [InlineData(AccessPolicy.Friends, false, "solo amigos, visitas solo miran")]
         public void Describe_ReadsAccessAndEdit(AccessPolicy policy, bool canEdit, string expected)
         {
             Assert.Equal(expected, VisitorPermissionLogic.Describe(policy, canEdit));
@@ -101,16 +101,16 @@ namespace Pelican4Ever.Tests
         {
             var entries = new List<CatalogEntry>
             {
-                new("door_01", "Farm", "Granja principal", 1, 1, "Pelican4Ever_Farm_01", "", true, "Juan", "Beach"),
-                new("door_02", "Farm", "Granja principal", 2, 1, "Pelican4Ever_Farm_02", "", false, null, null),
-                new("door_03", "Farm", "Granja principal", 3, 1, "Pelican4Ever_Farm_03", "", false, null, null),
+                new("door_01", "Farm", "Granja Host", 1, 1, "Pelican4Ever_Farm_01", "", true, "Juan", "Beach"),
+                new("door_02", "Farm", "Granja Host", 2, 1, "Pelican4Ever_Farm_02", "", false, null, null),
+                new("door_03", "Farm", "Granja Host", 3, 1, "Pelican4Ever_Farm_03", "", false, null, null),
             };
 
             var lines = PlazaCatalogFormatter.FormatChatSummary(entries);
 
             Assert.Equal(3, lines.Count);
-            Assert.Equal("Juan, Beach - Granja principal", lines[1]);
-            Assert.StartsWith("Granjas ocupadas: 1. Libres: 2.", lines[2]);
+            Assert.Equal("door_01: Juan, Beach - Granja Host", lines[1]);
+            Assert.StartsWith("1 ocupadas, 2 libres.", lines[2]);
             Assert.DoesNotContain(lines, l => l.Contains("door_02"));
         }
 

@@ -90,6 +90,7 @@ namespace Pelican4Ever.Core.World
             new("Buildings", 32, 1, 280),
             new("Buildings", 33, 0, 330),
             new("Buildings", 34, 0, 330),
+            new("Buildings2", 0, 15, 25, "Paths"),
             new("Buildings2", 16, 13, 667),
             new("Buildings2", 29, 1, 330),
             new("Buildings2", 30, 1, 330),

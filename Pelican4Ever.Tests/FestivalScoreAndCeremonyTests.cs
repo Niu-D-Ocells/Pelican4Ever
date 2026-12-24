@@ -92,8 +92,8 @@ namespace Pelican4Ever.Tests
         public void BuildLeaderboardLetterText_WithNoEntries_ShowsEmptyStandingsMessage()
         {
             var text = FestivalScoreLogic.BuildLeaderboardLetterText(new List<FestivalScoreEntry>(), "spring13", 13, "Fiesta del Huevo");
-            Assert.Contains("Fiesta del Huevo^^", text);
-            Assert.Contains("Hoy todavía no ha jugado nadie", text);
+            Assert.Contains("=== Tablón Oficial: Fiesta del Huevo ===", text);
+            Assert.Contains("Todavía no hay marcas registradas", text);
         }
 
         [Fact]
@@ -104,9 +104,9 @@ namespace Pelican4Ever.Tests
             FestivalScoreLogic.RecordScore(list, "spring13", 13, 200L, "Bob", 14);
 
             var text = FestivalScoreLogic.BuildLeaderboardLetterText(list, "spring13", 13, "Fiesta del Huevo");
-            Assert.Contains("Fiesta del Huevo: mejores puntuaciones", text);
-            Assert.Contains("1.º puesto: Bob — 14 pts", text);
-            Assert.Contains("2.º puesto: Alice — 9 pts", text);
+            Assert.Contains("=== Clasificación Oficial: Fiesta del Huevo ===", text);
+            Assert.Contains("1. [1er Puesto] Bob — 14 pts", text);
+            Assert.Contains("2. [2º Puesto] Alice — 9 pts", text);
             Assert.Contains("23:50", text);
         }
 

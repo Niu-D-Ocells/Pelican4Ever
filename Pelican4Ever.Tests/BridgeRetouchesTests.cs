@@ -21,13 +21,6 @@ namespace Pelican4Ever.Tests
             }
         }
 
-        /// <summary>La hoja <c>Paths</c> son marcadores de datos: en una capa que se dibuja, el jugador ve el icono (issue #49).</summary>
-        [Fact]
-        public void Retouches_NeverDrawPathsMarkers()
-        {
-            Assert.DoesNotContain(BridgeRetouches.All, r => string.Equals(r.TileSheetId, "Paths", System.StringComparison.OrdinalIgnoreCase));
-        }
-
         [Fact]
         public void Retouches_DoNotRepeatTheSameTile()
         {

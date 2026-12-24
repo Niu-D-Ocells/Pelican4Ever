@@ -49,7 +49,7 @@ namespace Pelican4Ever.Tests
         {
             var result = TownMailboxLogic.EvaluateAccess(100L, null, null, 0);
             Assert.Equal(MailboxAccessStatus.Unassigned, result.Status);
-            Assert.Contains("no vive nadie", result.Message);
+            Assert.Contains("desocupada", result.Message);
         }
 
         [Fact]
@@ -74,7 +74,7 @@ namespace Pelican4Ever.Tests
             var result = TownMailboxLogic.EvaluateAccess(100L, 200L, "Bob", 5);
             Assert.Equal(MailboxAccessStatus.OtherPlayer, result.Status);
             Assert.Contains("Bob", result.Message);
-            Assert.Contains("Este no es tu buzón", result.Message);
+            Assert.Contains("Solo su propietario", result.Message);
         }
     }
 }

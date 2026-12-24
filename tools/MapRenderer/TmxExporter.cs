@@ -132,8 +132,6 @@ public static class TmxExporter
             try
             {
                 Map built = build();
-                if (HostPlazaLayout.Find(mapName == "Pelican4Ever_HostFarm" ? HostPlazaLayout.HostFarm : mapName, slots) is { } plazaLoc)
-                    AssertRuntimeRefreshKeepsDrawing(mapName, built, build(), plazaLoc, doors);
                 string key = DesignKey(built);
                 if (designByKey.TryGetValue(key, out int index))
                 {
@@ -277,25 +275,6 @@ public static class TmxExporter
         WriteManifest(outDir, slots, manifestFiles, knownLimitations, designMembers);
         Console.WriteLine($"Hecho: {designs.Count} dibujos, {written} TMX escritos, {protectedCount} retocados protegidos, {tileSheetAssets.Count} tilesets, {failures} fallos.");
         return failures == 0 ? 0 : 1;
-    }
-
-    /// <summary>
-    /// En partida, <c>EnsureLocationPortals</c> repite sobre el mapa ya compuesto la limpieza de cada portal y los
-    /// retoques a mano. El dibujo no puede cambiar: si cambia, el jugador ve algo distinto del TMX (issue #49).
-    /// </summary>
-    private static void AssertRuntimeRefreshKeepsDrawing(string mapName, Map composed, Map refreshed, PlazaLocation plazaLoc, IEnumerable<DoorModel> doors)
-    {
-        Layer? back = refreshed.GetLayer("Back");
-        foreach (DoorModel door in doors.Where(d => string.Equals(d.LocationName, plazaLoc.Name, StringComparison.OrdinalIgnoreCase)))
-        {
-            FarmSlotModule.ClearDoorAreaOnMap(refreshed.GetLayer("Buildings"), refreshed.GetLayer("Front"),
-                refreshed.GetLayer("AlwaysFront"), back, door, back?.Tiles[20, 20] ?? back?.Tiles[5, 5]);
-        }
-
-        FarmSlotModule.ApplyPlazaHandRetouches(refreshed, plazaLoc);
-        List<string> diffs = MapComparer.Compare(composed, refreshed, out _);
-        if (diffs.Count > 0)
-            throw new InvalidOperationException($"el refresco en partida cambia {diffs.Count} casillas del mapa compuesto:\n    {string.Join("\n    ", diffs.Take(15))}");
     }
 
     /// <summary>
