@@ -29,7 +29,7 @@ Stardew Valley **has no dedicated server mode**: there is always a local player 
 
 - Stardew Valley **1.6.15** (Steam or GOG).
 - **SMAPI 4.1 or newer** (installed in the game; the mod declares `MinimumApiVersion: 4.1.0`).
-- The mod **Pelican 4Ever 0.7.1** and the full modpack, at the same versions the server uses
+- The mod **Pelican 4Ever 0.7.2** and the full modpack, at the same versions the server uses
   (see [../servidor-preview.md](../servidor-preview.en.md)).
 
 Common `Mods/` paths:
@@ -44,7 +44,7 @@ Common `Mods/` paths:
 ## 3. Install the mod
 
 1. Build it on your development machine (`dotnet build Pelican4Ever.sln -c Release`) or use the
-   ZIP `Pelican4Ever.0.7.1.zip` the team gives you.
+   ZIP `Pelican4Ever.0.7.2.zip` the team gives you.
 2. Unzip the ZIP **inside** the `Mods/` folder, so that you end up with
    `Mods/Pelican4Ever/manifest.json`.
 3. Also install the modpack (Content Patcher, SpaceCore, Fashion Sense, Dr4co Dragon Body,

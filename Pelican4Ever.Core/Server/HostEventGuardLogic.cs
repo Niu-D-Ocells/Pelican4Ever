@@ -150,6 +150,20 @@ namespace Pelican4Ever.Core.Server
                 && mailTitle.StartsWith(CorazonPelicanProrrogaMailPrefix, StringComparison.Ordinal);
         }
 
+        /// <summary>
+        /// Plazo que el rastreador debe esperar antes de declarar vencido un intento. Con un préstamo de render
+        /// autorizado, <see cref="Decide"/> exige el plazo largo para el <c>ShippingMenu</c>: si el rastreador
+        /// declarase el intento antes, la negativa dejaría la espera protegida y no habría un segundo intento.
+        /// </summary>
+        public static int ResolveAttemptDelayMs(
+            int baseDelayMs,
+            HostBlockingMenuKind menuKind,
+            bool hasAuthorizedRenderLease,
+            int renderLeaseTimeoutMs)
+            => hasAuthorizedRenderLease && menuKind == HostBlockingMenuKind.ShippingMenu
+                ? Math.Max(baseDelayMs, renderLeaseTimeoutMs)
+                : baseDelayMs;
+
         public static HostEventGuardDecision Decide(HostEventGuardInput input)
         {
             if (input == null)

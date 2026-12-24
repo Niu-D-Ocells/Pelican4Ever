@@ -95,6 +95,7 @@
   "HeadlessRendering": true,
   "AutoResolveHostEvents": true,
   "HostEventAutoResolveDelaySeconds": 5,
+  "HostEventFadeEscalationSeconds": 120,
   "HostMode": "auto",
   "EventDispositionSheetPath": "",
   "EventDispositionRuntimePath": "",

@@ -18,7 +18,7 @@
 | --- | --- |
 | Stardew Valley | 1.6.15（PC）· **1.6.15.3**（Android，仅限客户端） |
 | SMAPI | PC：4.1 或更高 · Android（NRTnarathip，仅限客户端）：**SMAPI v4.3.2.1**（搭配 **SMAPI Launcher v1.1.7**） |
-| Pelican 4Ever | PC 端 **0.7.0+** · Android 端 **0.7.1+**（当前版本 `0.7.1`，最低兼容版本见 [ADR-0012](adr/0012-client-version-compatibility-and-branching.md)） |
+| Pelican 4Ever | PC 与 Android 端 **0.7.2+**（当前版本 `0.7.2`，最低兼容版本见 [ADR-0012](adr/0012-client-version-compatibility-and-branching.md)） |
 | 模组包 | **精确版本**（见下表；Android 端请查看 [despliegue/cliente-android.zh-CN.md](despliegue/cliente-android.zh-CN.md) 中的 `SpaceCore` 说明） |
 | 设备批准 | 是，需要配对 |
 
@@ -50,7 +50,7 @@
 
 ### 第 2 步 · 安装模组和模组包
 
-把 [`Pelican4Ever.0.7.1.zip`](https://github.com/Niu-D-Ocells/Pelican4Ever/releases/tag/0.7.1) 解压到你的 `Mods/` 文件夹内部，并按上面表格中的
+把 [`Pelican4Ever.0.7.2.zip`](https://github.com/Niu-D-Ocells/Pelican4Ever/releases/tag/0.7.2) 解压到你的 `Mods/` 文件夹内部，并按上面表格中的
 **精确版本**安装模组包的其余部分。路径与权限的细节见
 [despliegue/cliente.zh-CN.md](despliegue/cliente.zh-CN.md)。
 

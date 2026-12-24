@@ -146,8 +146,13 @@ namespace Pelican4Ever.Core.Networking
         /// nuevos assets, modelos de red (<c>JunimoEchoModels</c>, <c>MuseumModels</c>, <c>JojaContractModels</c>) y
         /// migración <c>ServerWorldState v10 → v13</c>. <see cref="ProtocolRevision"/> no cambia.
         /// </para>
+        /// <para>
+        /// <b>Release v0.7.2 (base 0.7.1, ADR-0022):</b> elevada a <c>0.7.2</c>. Los 24 anexos se rehacen y cambian los
+        /// retoques de la Granja Host y de los puentes; cada cliente compone esos mapas en local, así que un cliente
+        /// <c>0.7.1</c> caminaría sobre mapas distintos a los del host. <see cref="ProtocolRevision"/> no cambia.
+        /// </para>
         /// </summary>
-        public static readonly SemVer MinCompatibleClientVersion = new(0, 7, 0);
+        public static readonly SemVer MinCompatibleClientVersion = new(0, 7, 2);
 
         private static readonly HashSet<string> HostOnlyFiles = new(StringComparer.OrdinalIgnoreCase)
         {

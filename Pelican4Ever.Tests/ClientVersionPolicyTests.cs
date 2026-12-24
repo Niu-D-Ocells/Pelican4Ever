@@ -172,7 +172,8 @@ namespace Pelican4Ever.Tests
         public void ExtendedConcurrencyPolicy_MatchesV06FloorProtocolRevisionAndFileClassifications()
         {
             // 0.7.0: Mercado Local (ADR-0018), Ecos Junimos (ADR-0019), Gunther (ADR-0020) y Contratos Joja (ADR-0021)
-            Assert.Equal(new SemVer(0, 7, 0), ClientVersionPolicy.MinCompatibleClientVersion);
+            // 0.7.2: anexos rehechos y retoques de mapas compuestos en cada cliente (ADR-0022)
+            Assert.Equal(new SemVer(0, 7, 2), ClientVersionPolicy.MinCompatibleClientVersion);
             Assert.Equal("2", ClientVersionPolicy.ProtocolRevision);
 
             PathImpact metricsImpact = ClientVersionPolicy.EvaluatePathImpact("Pelican4Ever/Framework/ConcurrencyMetricsTracker.cs");

@@ -40,6 +40,10 @@ namespace Pelican4Ever.Framework
             return ShippingCanReceiveInputMethod.Invoke(menu, null) is bool value ? value : true;
         }
 
+        /// <summary>Lee <c>LevelUpMenu.isProfessionChooser</c> por reflexión; sin el campo se asume que hay que elegir.</summary>
+        public static bool IsProfessionChooser(IClickableMenu? menu) =>
+            ReadMember((object?)menu, "isProfessionChooser", fallback: true);
+
         /// <summary>
         /// Lee <c>ShopMenu.inventoryVisible</c> en Android. Cuando el jugador está en la pestaña de compra
         /// (<c>false</c>), la rejilla de inventario está oculta y no debe interceptar pulsaciones. En PC el
