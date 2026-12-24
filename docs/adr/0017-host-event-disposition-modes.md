@@ -127,6 +127,8 @@ No existe un timeout universal que pulse o cierre cualquier cosa. Sería precisa
 
 Un bloqueo desconocido nunca se convierte en una acción destructiva por el mero paso del tiempo.
 
+**Fundidos (TASK-2709).** Un `ShippingMenu` que admite entrada es una espera de entrada aunque siga activo `globalFade`: ese fundido es su estado nativo. Cualquier otro `Fade` o `Animation` sin progreso durante `HostEventFadeEscalationSeconds` se diagnostica (`Escalated`, `host.event.diagnosed`) sin actuar. Con un préstamo de render autorizado, el intento sobre el `ShippingMenu` vence a los 20 s, no antes, para que una negativa temprana no deje la espera protegida.
+
 ### 5. Orden de decisión
 
 En cada tick del hilo del juego:
@@ -197,7 +199,7 @@ En cada tick del hilo del juego:
 
 - **A favor:** el comportamiento deja de ser uno para todos; las decisiones se protegen donde hay alguien que pueda tomarlas, y el headless obtiene una vía automática, declarativa y auditable sin depender de un timeout ciego.
 - **En contra:** más configuración y más superficie de error (una hoja mal escrita debe fallar cerrada); el operador de headless tiene que mantener su hoja si quiere cubrir casos nuevos.
-- **Cifras normativas:** `HostMode` por defecto `auto`; `FormatVersion = 1`; `TimeoutMs = 0` usa `HostEventAutoResolveDelaySeconds`; `OnTimeout` por defecto `Protect`; `AcknowledgeRisk = true` obligatorio para `ForceExitEvent`; un máximo de una acción por estado de espera.
+- **Cifras normativas:** `HostMode` por defecto `auto`; `FormatVersion = 1`; `TimeoutMs = 0` usa `HostEventAutoResolveDelaySeconds`; `HostEventFadeEscalationSeconds` por defecto `120` (30–600, por debajo de los 12 min del mantenimiento); `OnTimeout` por defecto `Protect`; `AcknowledgeRisk = true` obligatorio para `ForceExitEvent`; un máximo de una acción por estado de espera.
 
 ## Criterios de aceptación
 

@@ -110,6 +110,11 @@ namespace Pelican4Ever.Core.Server
         public int NightEventBehavior { get; init; } = -1;
         public bool IsPreMessageDelay { get; init; }
         public bool WaitingForInput { get; init; }
+        /// <summary>
+        /// El <c>ShippingMenu</c> del fin de día admite entrada. Vanilla lo muestra sobre la pantalla en negro, con
+        /// <c>globalFade</c> activo hasta que se confirma: ese fundido es su estado normal, no una transición.
+        /// </summary>
+        public bool ShippingMenuAcceptsInput { get; init; }
         public bool IsAnimating { get; init; }
         public bool IsFading { get; init; }
         public bool IsSaving { get; init; }
@@ -152,6 +157,12 @@ namespace Pelican4Ever.Core.Server
     /// </summary>
     public sealed class HostEpisodeTracker
     {
+        /// <summary>
+        /// Plazo por defecto para diagnosticar un <c>Fade</c> o una <c>Animation</c> sin progreso. Ningún fundido
+        /// nativo dura minutos, y el aviso debe llegar antes de que venza la espera de 12 min del mantenimiento.
+        /// </summary>
+        public const int DefaultFadeEscalationMs = 120_000;
+
         private bool active;
         private string episodeKey = string.Empty;
         private string phaseKey = string.Empty;
@@ -206,12 +217,19 @@ namespace Pelican4Ever.Core.Server
             escalated = true;
         }
 
-        public HostEpisodeDiagnostic Observe(HostEpisodeObservation observation, int delayMs)
+        /// <param name="observation">Estado nativo leído en este tick.</param>
+        /// <param name="delayMs">Plazo sin progreso tras el que una espera de entrada admite un intento.</param>
+        /// <param name="fadeEscalationMs">Plazo largo tras el que un fundido o una animación sin progreso se diagnostica.</param>
+        public HostEpisodeDiagnostic Observe(
+            HostEpisodeObservation observation,
+            int delayMs,
+            int fadeEscalationMs = DefaultFadeEscalationMs)
         {
             if (observation == null)
                 throw new ArgumentNullException(nameof(observation));
 
             delayMs = Math.Max(1, delayMs);
+            fadeEscalationMs = Math.Max(delayMs, fadeEscalationMs);
 
             if (!observation.Active)
             {
@@ -281,6 +299,11 @@ namespace Pelican4Ever.Core.Server
                 {
                     escalated = true;
                 }
+                else if (waitKind is HostEpisodeWaitKind.Fade or HostEpisodeWaitKind.Animation
+                    && progressAgeMs >= fadeEscalationMs)
+                {
+                    escalated = true;
+                }
             }
 
             HostEpisodeStatus status = progressAgeMs < delayMs
@@ -337,6 +360,8 @@ namespace Pelican4Ever.Core.Server
                 return HostEpisodeWaitKind.Rollover;
             if (observation.HasActiveRenderLease)
                 return HostEpisodeWaitKind.RenderLease;
+            if (observation.MenuKind == HostBlockingMenuKind.ShippingMenu && observation.ShippingMenuAcceptsInput)
+                return HostEpisodeWaitKind.InputWait;
             if (observation.IsFading)
                 return HostEpisodeWaitKind.Fade;
             if (observation.IsPreMessageDelay)

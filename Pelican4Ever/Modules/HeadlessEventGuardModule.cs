@@ -288,7 +288,11 @@ namespace Pelican4Ever.Modules
                 : HostEventDisposition.Protect;
 
             int baseDelayMs = Math.Max(1, context.Config.HostEventAutoResolveDelaySeconds) * 1000;
-            int delayMs = rule != null && rule.TimeoutMs > 0 ? rule.TimeoutMs : baseDelayMs;
+            int delayMs = HostEventGuardLogic.ResolveAttemptDelayMs(
+                rule != null && rule.TimeoutMs > 0 ? rule.TimeoutMs : baseDelayMs,
+                menuKind,
+                context.Config.AgentHost && HeadlessRenderModule.Leases.HasActive(DateTime.UtcNow),
+                HardEventTimeoutSeconds * 1000);
             timeoutMsSnapshot = delayMs;
 
             if (hostMode == HostMode.Headless)
@@ -302,7 +306,10 @@ namespace Pelican4Ever.Modules
                 ruleIdSnapshot = string.Empty;
             }
 
-            HostEpisodeDiagnostic diagnostic = episodeTracker.Observe(state.Observation, delayMs);
+            HostEpisodeDiagnostic diagnostic = episodeTracker.Observe(
+                state.Observation,
+                delayMs,
+                context.Config.HostEventFadeEscalationSeconds * 1000);
             episodeSnapshot = diagnostic;
 
             if (hostMode == HostMode.Headless)
@@ -665,6 +672,7 @@ namespace Pelican4Ever.Modules
                     NightEventBehavior = nightBehavior,
                     IsPreMessageDelay = farmEventPreMessage,
                     WaitingForInput = farmEventWaitingForInput || currentEventWaitingForInput || menuWaitingForInput,
+                    ShippingMenuAcceptsInput = menuKind == HostBlockingMenuKind.ShippingMenu && menuWaitingForInput,
                     IsAnimating = dialogueBox?.transitioning == true,
                     IsFading = isFading,
                     IsSaving = isSaving,

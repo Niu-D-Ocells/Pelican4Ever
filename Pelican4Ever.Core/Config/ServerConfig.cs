@@ -394,6 +394,13 @@ namespace Pelican4Ever.Core.Config
         public int HostEventAutoResolveDelaySeconds { get; set; } = 5;
 
         /// <summary>
+        /// Segundos sin progreso tras los que un fundido o una animación bloqueante del host se diagnostica como
+        /// atascado (<c>host.event.diagnosed</c>), sin actuar (30..600, por defecto 120). El máximo queda por debajo
+        /// de los 12 minutos que el mantenimiento nocturno espera al rollover.
+        /// </summary>
+        public int HostEventFadeEscalationSeconds { get; set; } = 120;
+
+        /// <summary>
         /// Modo de anfitrión (ADR-0017): <c>auto</c> (por defecto), <c>human</c>, <c>agent</c> o <c>headless</c>.
         /// <c>auto</c> conserva el comportamiento histórico: sin <see cref="AutoHostSaveName"/> es humano; con ella,
         /// agente si <see cref="AgentHost"/> y headless si no. En <c>human</c> el guardia nunca decide; en
@@ -653,6 +660,8 @@ namespace Pelican4Ever.Core.Config
                 errors.Add($"{nameof(RestartExitsProcess)} requiere {nameof(AutoHostSaveName)}: si no, el servidor relanzado se queda en la pantalla de título.");
             if (HostEventAutoResolveDelaySeconds is < 1 or > 120)
                 errors.Add($"{nameof(HostEventAutoResolveDelaySeconds)} debe estar entre 1 y 120 segundos. Valor: {HostEventAutoResolveDelaySeconds}.");
+            if (HostEventFadeEscalationSeconds is < 30 or > 600)
+                errors.Add($"{nameof(HostEventFadeEscalationSeconds)} debe estar entre 30 y 600 segundos. Valor: {HostEventFadeEscalationSeconds}.");
             if (!HostModeResolver.TryParse(HostMode, out string normalizedHostMode))
                 errors.Add($"{nameof(HostMode)} debe ser 'auto', 'human', 'agent' o 'headless'. Valor: '{HostMode}'.");
             else if (HostModeResolver.RequiresAutoHostSaveName(normalizedHostMode) && string.IsNullOrEmpty(AutoHostSaveName))
