@@ -998,12 +998,9 @@ namespace Pelican4Ever.Modules
             Game1.player.faceGeneralDirection(marnieTile * 64f);
             Game1.player.freezePause = 1000;
 
-            string petDisplay = petType switch
-            {
-                "Cat" => I18n.Get("marnie.pet_type.cat"),
-                "Dog" => I18n.Get("marnie.pet_type.dog"),
-                _ => I18n.Get("marnie.pet_type.other")
-            };
+            string petDisplay = petType == "Cat"
+                ? (LocalizedContentManager.CurrentLanguageCode == LocalizedContentManager.LanguageCode.es ? "gato" : "cat")
+                : (LocalizedContentManager.CurrentLanguageCode == LocalizedContentManager.LanguageCode.es ? "perro" : "dog");
 
             // Diálogo de introducción de Marnie
             marnie.CurrentDialogue.Push(new Dialogue(marnie, null, I18n.Get("marnie.pet_event.intro", new { player = Game1.player.Name })));

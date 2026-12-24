@@ -84,7 +84,7 @@ namespace Pelican4Ever.Modules
                     ChatCommands.Register(
                         "ecos",
                         (command, chat) => OpenShrineMenu(),
-                        _ => I18n.Get("junimo_echo.cmd.help"),
+                        name => "Abre el Relicario de los Junimos (/ecos o /junimo)",
                         new[] { "junimo" },
                         mainOnly: false,
                         multiplayerOnly: false,

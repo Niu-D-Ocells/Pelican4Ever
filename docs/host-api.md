@@ -304,7 +304,6 @@ Programa o cancela un reinicio controlado del servidor (`TASK-804` / `TASK-1608`
 - `ProgressAtRisk.PendingShippingBinUnits` cuenta los objetos que hay ahora en los cajones de envío personales (carteras separadas). Cada guardado los copia aparte y la carga del mismo día los repone (`TASK-1609`); si el checkpoint previo a un `immediate` se omite o falla, lo enviado desde el último guardado se pierde sin cobrarse.
 - Por defecto (`immediate: false`, `restartAfterCheckpoint: false`), espera hasta justo después del siguiente guardado/Rollover (`WaitingForNextSave: true`).
 - Con `restartAfterCheckpoint: true`, reinicia justo después del siguiente checkpoint intradía completado (o tras el rollover si llega antes).
-- `WarningAnnouncement` es el anuncio técnico para la API y el registro de sucesos. Los jugadores reciben por chat y aviso un texto breve (`restart.*` en `i18n`) con `reason` entre paréntesis si se indicó.
 - Si se solicita `immediate: true` por causa mayor, intenta lanzar un checkpoint tras los minutos de preaviso y ejecuta el reinicio al terminar (o aunque el checkpoint se omita/falle).
 
 **Cuerpo de petición (`HostRestartRequestDto`):**

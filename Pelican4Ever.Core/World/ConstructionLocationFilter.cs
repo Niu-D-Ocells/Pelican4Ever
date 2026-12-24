@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using Pelican4Ever.Core.Localization;
 
 namespace Pelican4Ever.Core.World
 {
@@ -37,7 +36,7 @@ namespace Pelican4Ever.Core.World
                 return results; // No tiene residencia reclamada ni es el host
             }
 
-            results.Add(new KeyValuePair<string, string>(primarySlot, CoreI18n.Get("badge.my_slot")));
+            results.Add(new KeyValuePair<string, string>(primarySlot, "Mi Granja Principal"));
 
             if (playerAnnexes != null)
             {
@@ -45,11 +44,7 @@ namespace Pelican4Ever.Core.World
                 {
                     if (!string.IsNullOrWhiteSpace(annex.AnnexId))
                     {
-                        results.Add(new KeyValuePair<string, string>(annex.AnnexId, CoreI18n.Get("location.annex_slot", new
-                        {
-                            side = CoreI18n.Get($"side.{annex.Side.ToString().ToLowerInvariant()}"),
-                            type = CoreI18n.Get($"annex_template.{AnnexTemplateCatalog.GetTemplate(annex.TemplateId).Id}")
-                        })));
+                        results.Add(new KeyValuePair<string, string>(annex.AnnexId, $"Anexo ({annex.Side})"));
                     }
                 }
             }

@@ -89,7 +89,7 @@ abrirá el **selector de peones**:
 
 - **Tester nuevo:** elige cualquier ranura libre. Queda vinculada de forma permanente y exclusiva a
   tu dispositivo.
-- **Ranuras de otros jugadores:** aparecen atenuadas con la etiqueta `De otro jugador` y el clic
+- **Ranuras de otros jugadores:** aparecen atenuadas con la etiqueta `[De otro jugador]` y el clic
   está desactivado.
 
 Si tienes un personaje que ya usabas antes (por ejemplo, porque venías de la beta cerrada),
@@ -131,7 +131,7 @@ inicial. El log del servidor dice el motivo exacto (`player.rejected`):
 - `no usa SMAPI.` → estás arrancando el juego sin SMAPI.
 - `versión incompatible (…)` → tu versión del mod no coincide (se compara por *major.minor*).
 
-### «`<huella>`: escribe este código en #pelican-gate…»
+### «`<huella>`: Pairing Code, write this in the #pelican-gate channel…»
 
 Tu dispositivo todavía no está en la lista blanca. Copia la huella de 12 caracteres que aparece al
 principio del mensaje y pégala en `#pelican-gate` en Discord dentro de los 15 minutos siguientes. Si el cupo inicial

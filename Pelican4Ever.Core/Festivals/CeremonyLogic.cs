@@ -1,5 +1,4 @@
 using System;
-using Pelican4Ever.Core.Localization;
 
 namespace Pelican4Ever.Core.Festivals
 {
@@ -77,16 +76,16 @@ namespace Pelican4Ever.Core.Festivals
         public static string GetCeremonyFestivalName(string? season, int dayOfMonth)
         {
             if (string.IsNullOrWhiteSpace(season))
-                return CoreI18n.Get("festival.ceremony_name.other");
+                return "Ceremonia";
 
             string s = season.Trim().ToLowerInvariant();
             if (s == "summer")
             {
-                if (dayOfMonth == 11) return CoreI18n.Get("festival.ceremony_name.luau");
-                if (dayOfMonth == 28) return CoreI18n.Get("festival.ceremony_name.jellies");
+                if (dayOfMonth == 11) return "Luau";
+                if (dayOfMonth == 28) return "Danza de las Medusas Lunares";
             }
 
-            return CoreI18n.Get("festival.ceremony_name.other");
+            return "Ceremonia Comunitaria";
         }
     }
 }

@@ -3745,7 +3745,7 @@ namespace Pelican4Ever.Modules
                     ChatCommands.Register(
                         "doors",
                         HandleDoorsChatCommand,
-                        _ => I18n.Get("catalog.command_help"),
+                        name => "Muestra el catálogo de residencias de la Plaza Central y su estado (/doors o /residencias)",
                         new[] { "residencias" },
                         mainOnly: false,
                         multiplayerOnly: false,
@@ -4896,7 +4896,7 @@ namespace Pelican4Ever.Modules
                         };
 
                         QuestionDialog.Ask(
-                            I18n.Get("residence.claim.confirm_full", new { farmType = PlazaCatalogFormatter.GetFarmTypeName(resolvedType) }),
+                            I18n.Get("residence.claim.confirm_full", new { farmType = resolvedType }),
                             confirmChoices,
                             (w, confirmation) =>
                             {
@@ -4937,7 +4937,7 @@ namespace Pelican4Ever.Modules
                                     Game1.player.homeLocation.Value = $"{door.DefaultSlotId}_Home";
                                 }
 
-                                Game1.addHUDMessage(new HUDMessage(I18n.Get("residence.claim.success"), HUDMessage.newQuest_type));
+                                Game1.addHUDMessage(new HUDMessage(I18n.Get("residence.claim.success", new { farmType = resolvedType }), HUDMessage.newQuest_type));
                                 WarpToFarm(door.DefaultSlotId);
                             }
                         );
@@ -4955,7 +4955,7 @@ namespace Pelican4Ever.Modules
                 };
 
                 QuestionDialog.Ask(
-                    I18n.Get("residence.owner_menu_prompt", new { location = GetPlazaLocationLabel(door.LocationName), type = PlazaCatalogFormatter.GetFarmTypeName(assignment.FarmType) }),
+                    I18n.Get("residence.owner_menu_prompt", new { location = GetPlazaLocationLabel(door.LocationName), type = assignment.FarmType }),
                     choices,
                     (who, whichAnswer) =>
                     {
@@ -5013,7 +5013,7 @@ namespace Pelican4Ever.Modules
                 };
 
                 QuestionDialog.Ask(
-                    I18n.Get("residence.door.info", new { owner = ownerName, type = PlazaCatalogFormatter.GetFarmTypeName(assignment.FarmType), access = VisitorPermissionLogic.Describe(assignment.Policy, assignment.VisitorsCanEdit) }),
+                    I18n.Get("residence.door.info", new { owner = ownerName, type = assignment.FarmType, access = VisitorPermissionLogic.Describe(assignment.Policy, assignment.VisitorsCanEdit) }),
                     choices,
                     (who, whichAnswer) =>
                     {
@@ -7168,23 +7168,6 @@ namespace Pelican4Ever.Modules
             );
         }
 
-        /// <summary>El letrero guarda el texto en el idioma del host: aquí se recompone en el de quien lo lee.</summary>
-        private static string GetAnnexSignText(Sign sign)
-        {
-            if (sign.modData.ContainsKey(ResidenceAnnexSignLogic.ReturnSignModDataKey))
-                return ResidenceAnnexSignLogic.ReturnText;
-
-            string? slotId = sign.Location?.NameOrUniqueName;
-            if (context != null && slotId != null
-                && sign.modData.TryGetValue(ResidenceAnnexSignLogic.ModDataKey, out string? sideText)
-                && Enum.TryParse(sideText, ignoreCase: true, out AnnexSide side))
-            {
-                return ResidenceAnnexSignLogic.GetResidenceSignText(context.WorldState.FindAnnex(slotId, side));
-            }
-
-            return sign.signText.Value;
-        }
-
         public static bool Prefix_SignCheckForAction(Sign __instance, Farmer who, bool justCheckingForActivity, ref bool __result)
         {
             if (__instance != null
@@ -7197,10 +7180,9 @@ namespace Pelican4Ever.Modules
                     return false;
                 }
 
-                string text = GetAnnexSignText(__instance);
-                if (!string.IsNullOrWhiteSpace(text))
+                if (!string.IsNullOrWhiteSpace(__instance.signText.Value))
                 {
-                    Game1.drawObjectDialogue(text);
+                    Game1.drawObjectDialogue(__instance.signText.Value);
                 }
                 __result = true;
                 return false;

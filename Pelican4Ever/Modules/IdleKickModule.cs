@@ -134,7 +134,9 @@ namespace Pelican4Ever.Modules
             {
                 var payload = e.ReadAs<WarningPayload>();
                 int minutes = payload?.WarningMinutes ?? context.Config.IdleKickWarningMinutes;
-                string msg = I18n.Get("idle.warning_hud", new { minutes });
+                string fallback = $"Aviso de inactividad: serás desconectado en {minutes} min si no realizas ninguna acción.";
+                var trans = context.Helper.Translation.Get("idle.warning_hud", new { minutes });
+                string msg = trans.HasValue() ? trans.ToString() : fallback;
                 Game1.addHUDMessage(new HUDMessage(msg, HUDMessage.error_type));
                 Game1.chatBox?.addInfoMessage(msg);
             }

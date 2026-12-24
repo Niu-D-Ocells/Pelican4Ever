@@ -96,7 +96,7 @@ p4e_time season winter
 Cada caso debe revisarse verificando:
 1. **Entrada y Retorno:** Tránsito fluido desde la residencia al anexo y vuelta con `AnnexEntrance.For`.
 2. **Bordes:** Perímetro sellado sin paredes invisibles en medio del terreno ni tiles partidos; borde natural vanilla o franja del catálogo encajada.
-3. **Señalización:** Letrero vanilla ("Anexo en venta" antes de comprar, el nombre del anexo tras comprar, y "Volver a la granja" en el interior).
+3. **Señalización:** Letrero vanilla ("Terreno en venta" antes de comprar, "Anexo: [Tipo]" tras comprar, y "Volver a la residencia" en el interior).
 4. **Bonificaciones:** Superficie transitable y área de bonificación accesible y funcional.
 5. **Estaciones:** Aspecto correcto en las 4 estaciones (`spring`, `summer`, `fall`, `winter`).
 

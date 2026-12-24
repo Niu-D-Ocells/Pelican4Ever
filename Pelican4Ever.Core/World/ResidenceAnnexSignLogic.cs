@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using Pelican4Ever.Core.Localization;
 
 namespace Pelican4Ever.Core.World
 {
@@ -12,8 +11,8 @@ namespace Pelican4Ever.Core.World
         public const string ModDataKey = "Pelican4Ever.AnnexSign";
         public const string ReturnSignModDataKey = "Pelican4Ever.AnnexReturnSign";
 
-        public static string ForSaleText => CoreI18n.Get("badge.annex_purchase");
-        public static string ReturnText => CoreI18n.Get("badge.annex_return");
+        public const string ForSaleText = "Terreno en venta";
+        public const string ReturnText = "Volver a la residencia";
 
         /// <summary>
         /// Genera el texto visible del letrero según el estado de compra del anexo.
@@ -24,7 +23,7 @@ namespace Pelican4Ever.Core.World
                 return ForSaleText;
 
             AnnexTemplate template = AnnexTemplateCatalog.GetTemplate(annex.TemplateId);
-            return CoreI18n.Get($"annex_template.{template.Id}");
+            return $"Anexo: {template.DisplayName}";
         }
 
         /// <summary>

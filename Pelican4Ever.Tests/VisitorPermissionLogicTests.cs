@@ -109,7 +109,7 @@ namespace Pelican4Ever.Tests
             var lines = PlazaCatalogFormatter.FormatChatSummary(entries);
 
             Assert.Equal(3, lines.Count);
-            Assert.Equal("Juan, Granja en la playa - Granja principal", lines[1]);
+            Assert.Equal("Juan, Beach - Granja principal", lines[1]);
             Assert.StartsWith("Granjas ocupadas: 1. Libres: 2.", lines[2]);
             Assert.DoesNotContain(lines, l => l.Contains("door_02"));
         }

@@ -38,10 +38,6 @@ namespace Pelican4Ever.Core.World
             return locationName;
         }
 
-        /// <summary>Nombre visible del tipo de granja; el identificador interno ("FourCorners") nunca se enseña.</summary>
-        public static string GetFarmTypeName(string? farmType)
-            => CoreI18n.Get($"farm_template.{FarmTemplateCatalog.GetTemplate(farmType).Id}.name");
-
         public static string GetDoorDescription(string doorId, string? fallbackDescription = null)
         {
             string key = $"door.{doorId}.description";
@@ -147,7 +143,7 @@ namespace Pelican4Ever.Core.World
             foreach (CatalogEntry entry in entries.Where(e => e.IsClaimed))
             {
                 string owner = !string.IsNullOrWhiteSpace(entry.OwnerName) ? entry.OwnerName : CoreI18n.Get("common.neighbor");
-                string type = string.IsNullOrWhiteSpace(entry.FarmType) ? string.Empty : $", {GetFarmTypeName(entry.FarmType)}";
+                string type = string.IsNullOrWhiteSpace(entry.FarmType) ? string.Empty : $", {entry.FarmType}";
                 lines.Add(CoreI18n.Get("catalog.summary_line", new
                 {
                     door = entry.DoorId,

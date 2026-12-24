@@ -528,7 +528,7 @@ namespace Pelican4Ever.Modules
             foreach (PendingAnimalOrder aOrder in GetAnimalOrdersSnapshot().Where(o => o.PlayerId == myId || IsSharedOrderTarget(o.TargetLocationName, myId)))
             {
                 string dateText = FormatGameDay(aOrder.DeliveryGameDay);
-                lines.Add(I18n.Get("mailbox.orders.pending_animal_line", new { name = aOrder.AnimalName, type = new FarmAnimal(aOrder.AnimalType, aOrder.AnimalEntityId, aOrder.PlayerId).displayType ?? aOrder.AnimalType, date = dateText }));
+                lines.Add(I18n.Get("mailbox.orders.pending_animal_line", new { name = aOrder.AnimalName, type = aOrder.AnimalType, date = dateText }));
             }
 
             if (Game1.player != null && Game1.player.daysUntilHouseUpgrade.Value >= 0)
