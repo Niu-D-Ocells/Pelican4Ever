@@ -2856,7 +2856,7 @@ El terremoto tiene una incidencia confirmada en Pelican4Ever. Para los demás ca
 - [ ] **TASK-2712: Ningún menú retiene el cambio de día de un host desatendido**
   * **Prioridad:** Crítica (P0). Decisión del propietario del 25-dic-2026 tras cinco rollovers atascados en diciembre: disponibilidad antes que proteger el menú. [ADR-0017 §4](docs/adr/0017-host-event-disposition-modes.md). **Componentes:** `Pelican4Ever.Core/Server/RolloverStallBreaker.cs`, `Pelican4Ever/Modules/HeadlessEventGuardModule.cs`.
   * **Arreglo:** en `AdvancingDay`, una subida de nivel informativa se cierra a los 5 s y cualquier otro menú a los 60 s; el resumen de envíos se vuelve a confirmar. Solo se respeta el guardado nativo.
-  * **Estado (25-dic-2026):** implementado con pruebas en `RolloverStallBreakerTests`; sale en la 0.7.2.
+  * **Estado (25-dic-2026):** implementado con pruebas en `RolloverStallBreakerTests`; sale en la 0.7.2. Laboratorio con copia de la partida real: 53 objetos enviados y cuatro subidas de nivel de Agricultura (la última, con elección de profesión) terminan en día nuevo y copia verificada en 98 s, sin intervención. En la misma partida, `p4e_annex_validate` da 24/24 anexos y 24/24 residencias. Pendiente: verificación en producción y con un cliente conectado.
 
 <a id="incidencia-2026-12-22-hospital"></a>
 
