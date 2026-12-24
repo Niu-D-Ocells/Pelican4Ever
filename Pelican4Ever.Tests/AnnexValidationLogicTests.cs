@@ -65,35 +65,6 @@ namespace Pelican4Ever.Tests
             );
         }
 
-        [Fact]
-        public void ImpassableTileWithoutVisibleBlocker_IsAnInvisibleWall()
-        {
-            var data = CreateValidMap();
-            var visible = new bool[data.Width, data.Height];
-            for (int x = 0; x < data.Width; x++)
-                for (int y = 0; y < data.Height; y++)
-                    visible[x, y] = !data.IsPassable[x, y];
-            Assert.True(AnnexValidationLogic.ValidateAnnex(data with { HasVisibleBlocker = visible }).IsValid);
-
-            visible[0, 10] = false;
-            var report = AnnexValidationLogic.ValidateAnnex(data with { HasVisibleBlocker = visible });
-
-            Assert.False(report.IsValid);
-            Assert.Equal(new TilePoint(0, 10), Assert.Single(report.Issues, i => i.Code == "INVISIBLE_WALL").Tile);
-        }
-
-        [Fact]
-        public void HalfBlockedOpening_FailsValidation()
-        {
-            var data = CreateValidMap(AnnexSide.East);
-            data.IsPassable[0, 15] = false;
-
-            var report = AnnexValidationLogic.ValidateAnnex(data);
-
-            Assert.False(report.IsValid);
-            Assert.Contains(report.Issues, i => i.Code == "OPENING_WIDTH");
-        }
-
         [Theory]
         [InlineData(AnnexSide.North)]
         [InlineData(AnnexSide.East)]

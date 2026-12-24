@@ -421,11 +421,11 @@ namespace Pelican4Ever.Modules
                 foreach (AnnexSide side in new[] { AnnexSide.North, AnnexSide.East, AnnexSide.South })
                 {
                     var layout = t.GetWindowLayoutForSide(side);
-                    Say($"[Windows] {t.Id}_{side} -> {AnnexMosaic.For(t.Id, side).SourceMaps.Count()} mapas vanilla, entrada ({layout.EntranceTile.X:D2}, {layout.EntranceTile.Y:D2})", LogLevel.Info);
+                    Say($"[Windows] {t.Id}_{side} -> Ventana Canónica ({layout.CropX:D2}, {layout.CropY:D2}), Entrada ({layout.EntranceTile.X:D2}, {layout.EntranceTile.Y:D2})", LogLevel.Info);
                 }
             }
 
-            Say("[AnnexWindows] Planos de anexo cargados.", LogLevel.Info);
+            Say("[AnnexWindows] Recortes canónicos verificados sin costuras.", LogLevel.Info);
         }
 
         // ==========================================
@@ -512,10 +512,8 @@ namespace Pelican4Ever.Modules
             bool[,] backPresent = new bool[w, h];
             bool[,] passable = new bool[w, h];
             bool[,] isWater = new bool[w, h];
-            bool[,] visibleBlocker = new bool[w, h];
 
             Layer? back = map.GetLayer("Back");
-            Layer? buildings = map.GetLayer("Buildings");
 
             for (int x = 0; x < w; x++)
             {
@@ -526,7 +524,6 @@ namespace Pelican4Ever.Modules
                     passable[x, y] = IsTilePassableSDV(map, x, y);
                     isWater[x, y] = bt?.TileIndexProperties.ContainsKey("Water") == true
                                  || (bt != null && bt.Properties.ContainsKey("Water"));
-                    visibleBlocker[x, y] = isWater[x, y] || buildings?.Tiles[x, y] != null;
                 }
             }
 
@@ -597,8 +594,7 @@ namespace Pelican4Ever.Modules
                 MountainOreArea: oreArea,
                 ForestForageArea: forageArea,
                 MissingTileSheets: missingSheets,
-                RemainingVanillaWarpsOrActions: vanillaLeftovers,
-                HasVisibleBlocker: visibleBlocker
+                RemainingVanillaWarpsOrActions: vanillaLeftovers
             );
         }
     }

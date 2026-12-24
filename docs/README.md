@@ -31,7 +31,7 @@ simplificado** (`*.zh-CN.md`).
 | ADR | [índice](adr/) · [EN](adr/README.en.md) · [中文](adr/README.zh-CN.md) | Registros de decisiones de arquitectura (fuente única en español) |
 | Arquitectura | [ES](../architecture.md) · [EN](../architecture.en.md) · [中文](../architecture.zh-CN.md) | Arquitectura técnica del sistema |
 | Especificación del sistema (GSS) / Diseño | [ES](../design.md) · [EN](../design.en.md) · [中文](../design.zh-CN.md) | Especificación general del sistema (`RF`/`RNF`), subsistemas y reglas del mundo |
-| Planos de anexos | [ES](anexos-ventanas-recorte.md) | Entradas, casillas alcanzables y borde de los 8 tipos × 3 orientaciones (`North`/`East`/`South`), y cómo cambiarlos (**solo en español**) |
+| Recortes canónicos de anexos | [ES](anexos-ventanas-recorte.md) | Tabla oficial 40×32 de los 8 tipos × 3 orientaciones (`North`/`East`/`South`) (**solo en español**) |
 | Mapas TMX paralelos | [ES](mapas-tmx-paralelos.md) | Exportación a `.tmx` (Tiled) de la Granja Host, `Town`, puentes y anexos que el mod genera en memoria (**solo en español**) |
 | Minas, Caverna y Volcán | [ES](minas-progreso-y-validacion.md) | Reglas multijugador del ascensor, cofres personales y reinicio cada 12 h (**solo en español**) |
 | Pruebas de residencias y anexos | [ES](pruebas-residencias.md) | Comandos `p4e_farm_*` y guía de validación en vivo (**solo en español**) |

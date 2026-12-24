@@ -542,8 +542,18 @@ namespace Pelican4Ever.Modules
             }
             else if (AnnexTemplateCatalog.TryParseAnnexMapAsset(e.NameWithoutLocale.BaseName, out AnnexTemplate annexTemplate, out AnnexSide annexSide))
             {
-                // Monta el anexo (40×32) según su plano vanilla para el lado de entrada (ADR-0009)
-                e.LoadFrom(() => AnnexMapComposer.Compose(annexTemplate, annexSide, asset => context!.Helper.GameContent.Load<xTile.Map>(asset)), AssetLoadPriority.Medium);
+                // TASK-902: Genera el mapa temático de un cuarto de tamaño (40×32) para el anexo y su lado de entrada
+                e.LoadFrom(() =>
+                {
+                    var baseMap = context?.Helper.GameContent.Load<xTile.Map>(annexTemplate.SourceVanillaMap)
+                               ?? context?.Helper.GameContent.Load<xTile.Map>("Maps/Farm");
+                    if (baseMap == null)
+                    {
+                        return new xTile.Map($"Pelican4Ever_Annex_{annexTemplate.Id}_{annexSide}");
+                    }
+
+                    return MapCloneHelper.CreateAnnexMap(baseMap, annexTemplate, annexSide, asset => context?.Helper.GameContent.Load<xTile.Map>(asset));
+                }, AssetLoadPriority.Medium);
             }
             else if (e.NameWithoutLocale.IsEquivalentTo("Maps/Pelican4Ever_HostFarm"))
             {

@@ -96,7 +96,7 @@ ROUTING_RULES: list[tuple[str, tuple[str, ...], tuple[str, ...]]] = [
         (
             "Pelican4Ever/Framework/MapCloneHelper.cs",
             "Pelican4Ever/Framework/AnnexBorderArtist.cs",
-            "Pelican4Ever/Framework/AnnexMapComposer.cs",
+            "Pelican4Ever/Framework/ForagingAnnexLayout.cs",
             "Pelican4Ever.Core/World/TerrainTileClassifier.cs",
             "Pelican4Ever.Core/World/VerticalMultiTileClassifier.cs",
             "Pelican4Ever.Core/World/Annex",
@@ -104,12 +104,10 @@ ROUTING_RULES: list[tuple[str, tuple[str, ...], tuple[str, ...]]] = [
             "Pelican4Ever/Modules/AnnexReviewModule.cs",
             "Pelican4Ever/assets/anexo-",
             "tools/MapRenderer/",
-            "tools/TileAdvisor/",
             "maps/tmx/",
         ),
         (
             "docs/adr/0009-annex-vanilla-composition.md",
-            "docs/adr/0022-annex-vanilla-mosaics.md",
             "docs/anexos-ventanas-recorte.md",
             "docs/mapas-tmx-paralelos.md",
         ),

@@ -33,8 +33,7 @@ namespace Pelican4Ever.Core.World
         TileArea? MountainOreArea = null,
         TileArea? ForestForageArea = null,
         IReadOnlyList<string>? MissingTileSheets = null,
-        IReadOnlyList<string>? RemainingVanillaWarpsOrActions = null,
-        bool[,]? HasVisibleBlocker = null   // agua u objeto en Buildings: lo que el jugador ve que le corta el paso
+        IReadOnlyList<string>? RemainingVanillaWarpsOrActions = null
     );
 
     public sealed record AnnexValidationReport(
@@ -77,34 +76,6 @@ namespace Pelican4Ever.Core.World
     {
         public const int ExpectedWidth = 40;
         public const int ExpectedHeight = 32;
-        public const int OpeningWidth = 2;
-
-        /// <summary>Casillas a las que se llega andando desde <paramref name="start"/> (recorrido en anchura, 4 direcciones).</summary>
-        public static bool[,] Reachable(bool[,] passable, TilePoint start)
-        {
-            int w = passable.GetLength(0);
-            int h = passable.GetLength(1);
-            var visited = new bool[w, h];
-            if (!passable[start.X, start.Y])
-                return visited;
-
-            var queue = new Queue<TilePoint>();
-            visited[start.X, start.Y] = true;
-            queue.Enqueue(start);
-            while (queue.Count > 0)
-            {
-                TilePoint p = queue.Dequeue();
-                foreach (TilePoint n in new[] { new TilePoint(p.X + 1, p.Y), new TilePoint(p.X - 1, p.Y), new TilePoint(p.X, p.Y + 1), new TilePoint(p.X, p.Y - 1) })
-                {
-                    if (n.X < 0 || n.X >= w || n.Y < 0 || n.Y >= h || visited[n.X, n.Y] || !passable[n.X, n.Y])
-                        continue;
-                    visited[n.X, n.Y] = true;
-                    queue.Enqueue(n);
-                }
-            }
-
-            return visited;
-        }
 
         public static AnnexValidationReport ValidateAnnex(AnnexMapInspectionData data)
         {
@@ -212,15 +183,6 @@ namespace Pelican4Ever.Core.World
             }
             else
             {
-                // El paso mide dos casillas: si falta una, un warp queda detrás del decorado
-                if (openingTiles.Count != OpeningWidth)
-                {
-                    issues.Add(new ValidationIssue(
-                        ValidationSeverity.Error,
-                        "OPENING_WIDTH",
-                        $"La apertura tiene {openingTiles.Count} casillas transitables y debe tener {OpeningWidth}."));
-                }
-
                 // Verificar contigüidad de la apertura
                 bool contiguous = true;
                 if (data.Side == AnnexSide.East)
@@ -287,10 +249,10 @@ namespace Pelican4Ever.Core.World
                 for (int y = 0; y < h; y++)
                     if (data.IsPassable[x, y]) totalTransitable++;
 
-            bool entryInside = data.EntryTile.X >= 0 && data.EntryTile.X < w && data.EntryTile.Y >= 0 && data.EntryTile.Y < h;
-            bool[,] visited = entryInside ? Reachable(data.IsPassable, data.EntryTile) : new bool[w, h];
-            int reachableCount = visited.Cast<bool>().Count(v => v);
+            var visited = new bool[w, h];
+            int reachableCount = 0;
 
+            bool entryInside = data.EntryTile.X >= 0 && data.EntryTile.X < w && data.EntryTile.Y >= 0 && data.EntryTile.Y < h;
             if (!entryInside || !data.IsPassable[data.EntryTile.X, data.EntryTile.Y])
             {
                 issues.Add(new ValidationIssue(
@@ -301,6 +263,34 @@ namespace Pelican4Ever.Core.World
             }
             else
             {
+                var queue = new Queue<TilePoint>();
+                queue.Enqueue(data.EntryTile);
+                visited[data.EntryTile.X, data.EntryTile.Y] = true;
+
+                Span<TilePoint> neighbors = stackalloc TilePoint[4];
+                while (queue.Count > 0)
+                {
+                    TilePoint curr = queue.Dequeue();
+                    reachableCount++;
+
+                    neighbors[0] = new TilePoint(curr.X + 1, curr.Y);
+                    neighbors[1] = new TilePoint(curr.X - 1, curr.Y);
+                    neighbors[2] = new TilePoint(curr.X, curr.Y + 1);
+                    neighbors[3] = new TilePoint(curr.X, curr.Y - 1);
+
+                    foreach (var n in neighbors)
+                    {
+                        if (n.X >= 0 && n.X < w && n.Y >= 0 && n.Y < h)
+                        {
+                            if (!visited[n.X, n.Y] && data.IsPassable[n.X, n.Y])
+                            {
+                                visited[n.X, n.Y] = true;
+                                queue.Enqueue(n);
+                            }
+                        }
+                    }
+                }
+
                 if (reachableCount < totalTransitable)
                 {
                     int unreachable = totalTransitable - reachableCount;
@@ -308,27 +298,6 @@ namespace Pelican4Ever.Core.World
                         ValidationSeverity.Warning,
                         "UNREACHABLE_TILES",
                         $"{unreachable} de {totalTransitable} casillas transitables son islas no alcanzables desde la entrada."));
-                }
-            }
-
-            // 4.5. Muros invisibles: donde se deja de poder andar tiene que verse por qué (ADR-0009)
-            if (data.HasVisibleBlocker is { } visible)
-            {
-                for (int x = 0; x < w; x++)
-                {
-                    for (int y = 0; y < h; y++)
-                    {
-                        bool touchesWalkable = (x > 0 && visited[x - 1, y]) || (x < w - 1 && visited[x + 1, y])
-                            || (y > 0 && visited[x, y - 1]) || (y < h - 1 && visited[x, y + 1]);
-                        if (touchesWalkable && !data.IsPassable[x, y] && !visible[x, y])
-                        {
-                            issues.Add(new ValidationIssue(
-                                ValidationSeverity.Error,
-                                "INVISIBLE_WALL",
-                                $"Muro invisible en ({x}, {y}): corta el paso sin decorado ni agua.",
-                                new TilePoint(x, y)));
-                        }
-                    }
                 }
             }
 

@@ -15,7 +15,7 @@ por otro ADR. La tabla es el índice; el detalle está en cada fichero.
 | [0006](0006-session-energy-satiety-wellfed-spa.md) · [EN](0006-session-energy-satiety-wellfed-spa.en.md) · [中文](0006-session-energy-satiety-wellfed-spa.zh-CN.md) | Energía por sesiones: saciedad con vaciado continuo, «Bien comido» sentado y buff del spa | Aceptado (sustituye el punto 3 de 0004) | 2026-11-06 |
 | [0007](0007-dispositivo-identidad-y-acceso-seguro.md) · [EN](0007-dispositivo-identidad-y-acceso-seguro.en.md) · [中文](0007-dispositivo-identidad-y-acceso-seguro.zh-CN.md) | Identidad asimétrica por dispositivo (ECDSA P-256) y desafío `P4E\x02` en Lidgren | Aceptado | 2026-11-11 |
 | [0008](0008-skill-economy-rebalance.md) · [EN](0008-skill-economy-rebalance.en.md) · [中文](0008-skill-economy-rebalance.zh-CN.md) | Rebalanceo para el 1:1: curva diaria de experiencia, pesca más lenta, menos escaleras y coste de energía en la Caverna Calavera | Propuesto | 2026-11-14 |
-| [0009](0009-annex-vanilla-composition.md) | Generación de anexos con el flujo «Mapas Puente» (`MapStudio` + recorte canónico + clasificadores verificados) | Aceptado; puntos 2 y 3 sustituidos por 0022 | 2026-11-08 |
+| [0009](0009-annex-vanilla-composition.md) | Generación de anexos con el flujo «Mapas Puente» (`MapStudio` + recorte canónico + clasificadores verificados) | Aceptado | 2026-11-08 |
 | [0010](0010-scalable-residences-admission-queue.md) | Residencias escalables (16/32/64) con 16 simultáneos, cola de admisión, expulsión por inactividad y gates al este de `Town` | Aceptado (`64` experimental) | 2026-11-15 |
 | [0011](0011-extended-concurrency-interest-management.md) | Concurrencia ampliada (24–64), aforo por mapa previo al fundido, replicación residencial por receptor e instrumentación de laboratorio | Propuesto | 2026-11-15 (ampliado 2026-12-06) |
 | [0012](0012-client-version-compatibility-and-branching.md) | Mod único con suelo `MinCompatibleClientVersion` desacoplado, regla normativa de subida y flujo de ramas cortas sobre `main` | Aceptado (amplía el punto 1 de 0004) | 2026-11-23 |
@@ -28,7 +28,6 @@ por otro ADR. La tabla es el índice; el detalle está en cada fichero.
 | [0019](0019-junimo-echo-cc-rewards-for-all.md) | Cadena paralela «Ecos de los Junimos» (`#18–#20`): recompensas `×2` por jugador, contador por misión y Relicario `1×2` en el Centro Comunitario | Aceptado | 2026-12-21 |
 | [0020](0020-gunther-personal-museum-collection.md) | Colección personal de Gunther / Museo: vitrina compartida + 1 ítem por jugador de cada y recompensas individuales | Aceptado | 2026-12-21 |
 | [0021](0021-joja-development-contracts-for-all.md) | Contratos de Desarrollo Joja: contraparte de `ADR-0019` para ruta Joja, recompensas `×2` por jugador, contador por misión y Terminal Joja `1×2` | Aceptado | 2026-12-21 |
-| [0022](0022-annex-vanilla-mosaics.md) | Anexos como mosaico de casillas vanilla con pila de capas completa, planos en datos y borde siempre visible (sin muros invisibles) | Aceptado (sustituye los puntos 2 y 3 de 0009) | 2026-12-23 |
 
 ## Cómo leerlos
 

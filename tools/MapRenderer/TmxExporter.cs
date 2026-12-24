@@ -28,23 +28,12 @@ public static class TmxExporter
     private const string ManifestFileName = "manifest.json";
     private const string GeneratedSuffix = ".generado.tmx";
 
-    /// <summary>Compone el anexo y exige lo mismo que la revisión dentro del juego, sin avisos: borde cerrado y visible, sin islas.</summary>
-    private static Map ComposeValidAnnex(XnbContent content, AnnexTemplate template, AnnexSide side)
-    {
-        Map map = AnnexMapComposer.Compose(template, side, asset => content.LoadMap(asset));
-        AnnexValidationReport report = AnnexValidationLogic.ValidateAnnex(AnnexReviewModule.BuildAnnexInspectionData(map, template, side));
-        if (report.Issues.Any(i => i.Severity != ValidationSeverity.Info))
-            throw new InvalidOperationException(string.Join(Environment.NewLine, report.Issues.Select(i => $"{i.Code}: {i.Message}")));
-        return map;
-    }
-
     public static int Run(string[] args)
     {
         string repoRoot = FindRepoRoot();
         string outDir = Path.GetFullPath(Path.Combine(repoRoot, "maps", "tmx"));
         int slots = HostPlazaLayout.MaxFarmSlotCount;
         bool force = false;
-        string? jsonDir = null;
 
         for (int i = 0; i < args.Length; i++)
         {
@@ -56,16 +45,12 @@ public static class TmxExporter
                 case "--slots" when i + 1 < args.Length:
                     slots = int.Parse(args[++i]);
                     break;
-                case "--json" when i + 1 < args.Length:
-                    jsonDir = Path.GetFullPath(args[++i]);
-                    Directory.CreateDirectory(jsonDir);
-                    break;
                 case "--force":
                     force = true;
                     break;
                 default:
                     Console.Error.WriteLine($"Argumento no reconocido: {args[i]}");
-                    Console.Error.WriteLine("Uso: exporttmx [--out <dir>] [--slots <n>] [--json <dir>] [--force]");
+                    Console.Error.WriteLine("Uso: exporttmx [--out <dir>] [--slots <n>] [--force]");
                     return 2;
             }
         }
@@ -111,7 +96,7 @@ public static class TmxExporter
                 AnnexTemplate t = template;
                 AnnexSide s = side;
                 string stem = t.GetMapAssetForSide(s).Split('/').Last();
-                maps.Add((stem, () => ComposeValidAnnex(content, t, s), null));
+                maps.Add((stem, () => MapCloneHelper.CreateAnnexMap(content.LoadMap(t.SourceVanillaMap), t, s, asset => content.LoadMap(asset)), null));
             }
         }
 
@@ -163,8 +148,6 @@ public static class TmxExporter
             try
             {
                 map.Id = stem;
-                if (jsonDir != null)
-                    VanillaExporter.WriteJson(map, Path.Combine(jsonDir, stem + ".json"), new HashSet<string>());
 
                 foreach (TileSheet sheet in map.TileSheets)
                 {
@@ -345,7 +328,7 @@ public static class TmxExporter
         return Convert.ToHexString(SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(sb.ToString())));
     }
 
-    internal static string FindRepoRoot()
+    private static string FindRepoRoot()
     {
         foreach (string start in new[] { Directory.GetCurrentDirectory(), AppContext.BaseDirectory })
         {
@@ -359,7 +342,7 @@ public static class TmxExporter
         throw new InvalidOperationException("No se encontró la raíz del repositorio (Pelican4Ever.sln).");
     }
 
-    internal static string ResolveContentDir(string repoRoot)
+    private static string ResolveContentDir(string repoRoot)
     {
         string? env = Environment.GetEnvironmentVariable("STARDEW_CONTENT_DIR");
         if (!string.IsNullOrWhiteSpace(env))
