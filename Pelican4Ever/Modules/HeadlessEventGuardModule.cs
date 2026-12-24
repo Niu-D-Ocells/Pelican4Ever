@@ -61,6 +61,7 @@ namespace Pelican4Ever.Modules
         private int stuckTicks;
         private int cooldownTicks;
         private bool escalationLogged;
+        private readonly RolloverStallBreaker stallBreaker = new();
 
         public string Name => "HeadlessEventGuard";
 
@@ -260,6 +261,10 @@ namespace Pelican4Ever.Modules
             bool blocking = HostEventGuardLogic.IsBlockingState(hasCurrentEvent, isEventUp, menuKind, farmEvent != null);
             bool farmEventFinished = farmEvent is SoundInTheNightEvent && ReadBool(NightFinishedField, farmEvent);
             long nowMs = MonotonicClock.ElapsedMilliseconds;
+
+            BreakRolloverStall(menu, menuKind, autoResolve, nowMs);
+            if (!ReferenceEquals(menu, Game1.activeClickableMenu))
+                return;
 
             if (!blocking || farmEventFinished)
             {
@@ -462,6 +467,66 @@ namespace Pelican4Ever.Modules
             ExecuteDecision(decision, dialogueBox, responseKeys);
             episodeTracker.MarkAttemptIssued();
             cooldownTicks = ActionCooldownTicks;
+        }
+
+        /// <summary>Último recurso (TASK-2712): ningún menú retiene el cambio de día de un host desatendido.</summary>
+        private void BreakRolloverStall(IClickableMenu? menu, HostBlockingMenuKind menuKind, bool autoResolve, long nowMs)
+        {
+            var shippingMenu = menu as ShippingMenu;
+            RolloverStallAction action = stallBreaker.Observe(
+                new RolloverStallObservation
+                {
+                    Eligible = autoResolve && DailyRolloverModule.IsAdvancingDay,
+                    IsSaving = menuKind == HostBlockingMenuKind.SaveGameMenu
+                        || Game1.game1?.IsSaving == true
+                        || SaveGame.IsProcessing,
+                    MenuInstanceId = menu == null ? 0 : RuntimeHelpers.GetHashCode(menu),
+                    IsInformationalLevelUp = menu is LevelUpMenu && !AndroidMenuCompat.IsProfessionChooser(menu),
+                    IsShippingMenu = shippingMenu != null,
+                    ShippingAcceptsInput = AndroidMenuCompat.ShippingCanReceiveInput(shippingMenu),
+                    MonotonicNowMs = nowMs
+                },
+                Math.Max(1, context!.Config.HostEventAutoResolveDelaySeconds) * 1000);
+            if (action == RolloverStallAction.None || menu == null)
+                return;
+
+            string menuName = menu.GetType().Name;
+            if (action == RolloverStallAction.ConfirmShipping)
+            {
+                if (shippingMenu?.okButton == null)
+                    return;
+                var okBounds = shippingMenu.okButton.bounds;
+                shippingMenu.currentPage = -1;
+                shippingMenu.receiveLeftClick(okBounds.Center.X, okBounds.Center.Y, playSound: false);
+            }
+            else if (menu is DialogueBox dialogue)
+            {
+                dialogue.closeDialogue();
+            }
+            else
+            {
+                // exitThisMenu pasa por cleanupBeforeExit: LevelUpMenu aplica ahí la mejora del nivel.
+                menu.exitThisMenu(playSound: false);
+            }
+
+            // Si la salida nativa no lo ha soltado, se quita: Game1 abre el siguiente menú nocturno o guarda.
+            if (action == RolloverStallAction.ExitMenu && ReferenceEquals(menu, Game1.activeClickableMenu))
+                Game1.exitActiveMenu();
+
+            context.Monitor.Log(
+                $"[HeadlessEventGuard] Cambio de día retenido por {menuName}: se resuelve ({action}).",
+                LogLevel.Warn);
+            AdminApiModule.EventLog.Append(
+                HostEventTypes.HostEventResolved,
+                Game1.Date?.TotalDays ?? 0,
+                Game1.timeOfDay,
+                $"Host desatendido desatascó el cambio de día: {menuName} ({action}).",
+                new Dictionary<string, object?>
+                {
+                    ["action"] = "RolloverStall:" + action,
+                    ["menu"] = menuName,
+                    ["hostMode"] = hostModeSnapshot
+                });
         }
 
         private static HostEventGuardDecision DecideHeadless(

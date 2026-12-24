@@ -106,7 +106,7 @@ dotnet build Pelican4Ever.sln -c Release
 La compilación deja:
 
 - el mod desplegado en `<GamePath>/Mods/Pelican4Ever/` (propiedad `EnableModDeploy`),
-- el paquete `Pelican4Ever/bin/Release/net6.0/Pelican4Ever 0.7.1.zip` (propiedad `EnableModZip`).
+- el paquete `Pelican4Ever/bin/Release/net6.0/Pelican4Ever 0.7.2.zip` (propiedad `EnableModZip`).
 
 > `global.json` fija el SDK **8.0.427** con `rollForward: disable`: usa exactamente esa versión
 > para compilar, o la build falla con CS9057.
@@ -114,7 +114,7 @@ La compilación deja:
 ### 4.2 Subir al servidor
 
 ```bash
-scp "Pelican4Ever/bin/Release/net6.0/Pelican4Ever 0.7.1.zip" usuario@tu-vps:/tmp/
+scp "Pelican4Ever/bin/Release/net6.0/Pelican4Ever 0.7.2.zip" usuario@tu-vps:/tmp/
 scp deploy/modpack/Pelican4Ever.NITVCompat usuario@tu-vps:/tmp/
 ```
 
@@ -122,7 +122,7 @@ En el VPS:
 
 ```bash
 sudo -u pelican4ever mkdir -p /opt/pelican4ever/game/Mods
-sudo -u pelican4ever unzip -o -q /tmp/'Pelican4Ever 0.7.1.zip' -d /opt/pelican4ever/game/Mods/
+sudo -u pelican4ever unzip -o -q /tmp/'Pelican4Ever 0.7.2.zip' -d /opt/pelican4ever/game/Mods/
 sudo -u pelican4ever cp -r /tmp/Pelican4Ever.NITVCompat /opt/pelican4ever/game/Mods/
 ```
 

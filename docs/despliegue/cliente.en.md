@@ -14,7 +14,7 @@ server) · [host-local.md](host-local.en.md) · [host-vps.md](host-vps.en.md)
 | --- | --- |
 | Stardew Valley | 1.6.15 on PC (Steam or GOG) · **1.6.15.3** on Android (client only) |
 | SMAPI | PC: 4.1 or newer (`4.1.10+` recommended) · Android (NRTnarathip, client only): **SMAPI v4.3.2.1** with **SMAPI Launcher v1.1.7** |
-| Pelican 4Ever | **0.7.0+** on PC · **0.7.1+** on Android (current series `0.7.x`, same *major.minor* and `>= MinCompatibleClientVersion`; see [ADR-0012](../adr/0012-client-version-compatibility-and-branching.md)) |
+| Pelican 4Ever | **0.7.2+** on PC and Android (current series `0.7.x`, same *major.minor* and `>= MinCompatibleClientVersion`; see [ADR-0012](../adr/0012-client-version-compatibility-and-branching.md)) |
 | Modpack | The same modpack and **the same versions** the server runs |
 
 Always launch the game through **SMAPI**, never through the plain game executable.

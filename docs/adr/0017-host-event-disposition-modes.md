@@ -119,13 +119,15 @@ La hoja de ejecución se conserva como evidencia para que el operador pueda prom
 
 ### 4. Timeout y bloqueo muerto
 
-No existe un timeout universal que pulse o cierre cualquier cosa. Sería precisamente el mecanismo que perdería decisiones y progreso.
+Fuera del cambio de día no existe un timeout universal que pulse o cierre cualquier cosa: perdería decisiones y progreso.
+
+**Cambio de día (TASK-2712): la disponibilidad manda.** Mientras el rollover está en `AdvancingDay` no puede entrar ningún jugador, así que en `agent` y `headless` ningún menú lo retiene: una subida de nivel informativa se cierra al vencer `HostEventAutoResolveDelaySeconds` y cualquier otro menú, reconocido o no, a los 60 s de estar abierto (`RolloverStallBreaker`), con aviso en el log y `host.event.resolved`. Solo se respeta el guardado nativo en curso (`SaveGameMenu`, `IsSaving`). En ese punto la partida ya está guardada y respaldada. Si se cierra una elección de profesión, vanilla la vuelve a ofrecer al cargar la partida (`LevelUpMenu.AddMissedProfessionChoices`). Decisión del propietario del 25-dic-2026: es preferible perder una decisión del host que dejar el servidor cerrado.
 
 - `human`: no hay timeout automático; la persona decide.
 - `agent`: el plazo `HostEventAutoResolveDelaySeconds` solo habilita acciones ya autorizadas. Si vence sin acción autorizada, el episodio pasa a **espera protegida** (`Protected`) y se diagnostica; no se fuerza nada por defecto. La vía de salida es el diagnóstico en `/health`, el aviso de `TASK-2704` y, si el hilo se cuelga de verdad, el watchdog de systemd de `ADR-0013`.
 - `headless`: cada regla puede declarar `TimeoutMs` y `OnTimeout`. El valor por defecto es `Protect`. Una regla que declare `ForceExitEvent` como `OnTimeout` debe llevar `AcknowledgeRisk: true`, queda registrada en la hoja de ejecución y en `HostEventLog` antes de ejecutarse.
 
-Un bloqueo desconocido nunca se convierte en una acción destructiva por el mero paso del tiempo.
+Fuera de `AdvancingDay`, un bloqueo desconocido nunca se convierte en una acción destructiva por el mero paso del tiempo.
 
 **Fundidos (TASK-2709).** Un `ShippingMenu` que admite entrada es una espera de entrada aunque siga activo `globalFade`: ese fundido es su estado nativo. Cualquier otro `Fade` o `Animation` sin progreso durante `HostEventFadeEscalationSeconds` se diagnostica (`Escalated`, `host.event.diagnosed`) sin actuar. Con un préstamo de render autorizado, el intento sobre el `ShippingMenu` vence a los 20 s, no antes, para que una negativa temprana no deje la espera protegida.
 
@@ -211,5 +213,5 @@ En cada tick del hilo del juego:
 6. **Invariantes:** una regla que intente responder a un diálogo externo, un festival, un relevo, un `SaveGameMenu`, una pregunta con consecuencias o un `NamingMenu` no lo consigue.
 7. **Relleno:** un episodio sin regla deja una entrada `Protect` en la hoja de ejecución; promoverla a mano cambia la decisión en el siguiente episodio, nunca en el actual.
 8. **Timeout:** una regla con `TimeoutMs` y `OnTimeout: Protect` no actúa al vencer; una con `ForceExitEvent` y `AcknowledgeRisk` registra el motivo antes de actuar.
-9. **No hay timeout universal:** un bloqueo protegido permanece bloqueado pero diagnosticado; nunca se convierte en salida forzada por el paso del tiempo.
+9. **No hay timeout universal fuera del cambio de día:** en `AdvancingDay` ningún menú pasa de 60 s salvo el guardado nativo; en el resto, un bloqueo protegido permanece bloqueado pero diagnosticado; nunca se convierte en salida forzada por el paso del tiempo.
 10. **Sin regresiones:** la suite completa sigue en verde y `docs/host-api.md` documenta los campos nuevos.

@@ -106,7 +106,7 @@ dotnet build Pelican4Ever.sln -c Release
 编译后会得到：
 
 - 部署好的模组，位于 `<GamePath>/Mods/Pelican4Ever/`（属性 `EnableModDeploy`），
-- 安装包 `Pelican4Ever/bin/Release/net6.0/Pelican4Ever 0.7.1.zip`（属性 `EnableModZip`）。
+- 安装包 `Pelican4Ever/bin/Release/net6.0/Pelican4Ever 0.7.2.zip`（属性 `EnableModZip`）。
 
 > `global.json` 将 SDK 固定为 **8.0.427** 并设置 `rollForward: disable`：请严格使用该版本
 > 进行编译，否则构建会以 CS9057 失败。
@@ -114,7 +114,7 @@ dotnet build Pelican4Ever.sln -c Release
 ### 4.2 上传到服务器
 
 ```bash
-scp "Pelican4Ever/bin/Release/net6.0/Pelican4Ever 0.7.1.zip" usuario@tu-vps:/tmp/
+scp "Pelican4Ever/bin/Release/net6.0/Pelican4Ever 0.7.2.zip" usuario@tu-vps:/tmp/
 scp deploy/modpack/Pelican4Ever.NITVCompat usuario@tu-vps:/tmp/
 ```
 
@@ -122,7 +122,7 @@ scp deploy/modpack/Pelican4Ever.NITVCompat usuario@tu-vps:/tmp/
 
 ```bash
 sudo -u pelican4ever mkdir -p /opt/pelican4ever/game/Mods
-sudo -u pelican4ever unzip -o -q /tmp/'Pelican4Ever 0.7.1.zip' -d /opt/pelican4ever/game/Mods/
+sudo -u pelican4ever unzip -o -q /tmp/'Pelican4Ever 0.7.2.zip' -d /opt/pelican4ever/game/Mods/
 sudo -u pelican4ever cp -r /tmp/Pelican4Ever.NITVCompat /opt/pelican4ever/game/Mods/
 ```
 

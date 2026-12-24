@@ -13,7 +13,7 @@ Guía breve para instalar y conectar Pelican 4Ever en Android. Para el flujo gen
 | Stardew Valley (Android) | **1.6.15.3** (`com.chucklefish.stardewvalley`, `arm64-v8a`) |
 | Lanzador SMAPI Android (NRTnarathip) | **SMAPI Launcher v1.1.7** (`abc.smapi.gameloader`, build `1782643058`) |
 | Núcleo SMAPI Android (NRTnarathip) | **SMAPI v4.3.2.1** (build `1762834431`) |
-| Pelican 4Ever | **0.7.1+** (serie vigente en `Pelican4Ever/manifest.json`; mínimo compatible en [ADR-0012](../adr/0012-client-version-compatibility-and-branching.md)) |
+| Pelican 4Ever | **0.7.2+** (serie vigente en `Pelican4Ever/manifest.json`; mínimo compatible en [ADR-0012](../adr/0012-client-version-compatibility-and-branching.md)) |
 | Modpack | Las mismas versiones exactas que tenga el servidor |
 
 ---
