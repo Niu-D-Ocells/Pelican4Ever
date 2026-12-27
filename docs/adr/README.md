@@ -29,6 +29,7 @@ por otro ADR. La tabla es el índice; el detalle está en cada fichero.
 | [0020](0020-gunther-personal-museum-collection.md) | Colección personal de Gunther / Museo: vitrina compartida + 1 ítem por jugador de cada y recompensas individuales | Aceptado | 2026-12-21 |
 | [0021](0021-joja-development-contracts-for-all.md) | Contratos de Desarrollo Joja: contraparte de `ADR-0019` para ruta Joja, recompensas `×2` por jugador, contador por misión y Terminal Joja `1×2` | Aceptado | 2026-12-21 |
 | [0022](0022-annex-vanilla-mosaics.md) | Anexos como mosaico de casillas vanilla con pila de capas completa, planos en datos y borde siempre visible (sin muros invisibles) | Aceptado (sustituye los puntos 2 y 3 de 0009) | 2026-12-23 |
+| [0023](0023-exact-minute-hud-clock.md) | Reloj visible del HUD con minutos reales exactos (`06:38`) sin cambiar los ticks de 10 minutos del motor | Aceptado (amplía 0002) | 2026-12-27 |
 
 ## Cómo leerlos
 

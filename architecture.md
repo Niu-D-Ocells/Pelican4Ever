@@ -105,6 +105,7 @@ Solo las ubicaciones (controladas por el Host) exponen metadatos en `location.mo
 * **Sincronización 1:1 dirigida por el Host:**
   * Se fija `Game1.realMilliSecondsPerGameTenMinutes = 600_000` (10 minutos reales) para que la interpolación de luz ambiental de `UpdateGameClock` (líneas 6059 y 6065) use el divisor real y `gameTimeInterval = clockReading.MillisecondsIntoSlot`.
   * En `UpdateTicked` (Host), se bloquea el acumulador libre y se calcula `GameClock.TicksToReach(Game1.timeOfDay, clockReading.TimeOfDay)`: cuando el reloj real cruza un múltiplo de 10 minutos (y no estamos en `IsNightHold`), el Host invoca `Game1.performTenMinuteClockUpdate()` el número exacto de pasos necesarios. Los clientes reciben el cambio por `NetWorldState` y ejecutan su tick automáticamente.
+  * El reloj visible del HUD (`DayTimeMoneyBox.draw`) usa `GameClock.GetDisplayTimeOfDay` con minutos reales exactos (`06:38`) sin alterar `Game1.timeOfDay`, que sigue avanzando en tramos de 10 minutos (issue #75).
 * **Tiempo continuo sin pausas:**
   * Se parchea `Game1.shouldTimePass` (y en modo servidor dedicado se impide que `DedicatedServer.Tick` fije `Game1.netWorldState.Value.IsPaused = true` cuando no hay jugadores conectados y que los menús/eventos individuales pausen `IsTimePaused`).
 

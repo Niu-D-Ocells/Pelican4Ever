@@ -1,6 +1,6 @@
 # ADR-0002: Reloj 1:1 (`0600–2550`) con `NightHold` y Calendario Derivado de `CalendarEpoch`
 
-* **Estado:** Aceptado
+* **Estado:** Aceptado (ampliado por [ADR-0023](0023-exact-minute-hud-clock.md))
 * **Fecha:** 2026-10-29
 * **Ámbito:** `Pelican4Ever.Core/Time/{GameClock,ServerCalendar,ServerTime}.cs`, `Modules/RealTimeClockModule.cs`, `Framework/NightHoldWorldSimulator.cs`
 
@@ -20,3 +20,4 @@ Por otro lado, si el calendario del servidor simplemente incrementa un día en c
 
 * **Positivas:** Cero parches invasivos sobre `passOutFromTired`; las máquinas procesan exactamente 1440 minutos por día real; el Día 1 de cada estación es siempre lunes aunque el servidor haya estado caído.
 * **Negativas:** Entre las `01:50 AM` y las `06:00 AM` el reloj visual del HUD permanece en `01:50 AM` (`2550`); la fecha ya es la nueva desde las 02:00.
+* **Ampliado por [ADR-0023](0023-exact-minute-hud-clock.md):** el reloj visible del HUD pasa a mostrar minutos reales exactos sin cambiar los ticks de 10 minutos del motor.
