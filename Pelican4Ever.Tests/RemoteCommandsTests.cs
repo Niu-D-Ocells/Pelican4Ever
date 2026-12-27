@@ -2,6 +2,7 @@ using System.Text.RegularExpressions;
 using Pelican4Ever.Core.Admin;
 using Pelican4Ever.Core.Players;
 using Pelican4Ever.Core.Security;
+using Pelican4Ever.Core.Time;
 using Pelican4Ever.Core.World;
 using Xunit;
 
@@ -424,6 +425,73 @@ public class RemoteCommandsTests
                 $"{handler.Groups[1].Value} avisa y sale sin FailCommand: la API devolvería Ok: true.");
             Assert.Contains("FailCommand(", body);
         }
+    }
+
+    /// <summary>
+    /// Un <c>p4e_time</c> sin confirmar se rechaza con <c>Ok: false</c>, pero la petición queda pendiente: repetirla
+    /// dentro de la ventana la aplica, igual que en la consola.
+    /// </summary>
+    [Fact]
+    public void UnconfirmedTime_IsRejected_AndRepeatingItWithinTheWindowApplies()
+    {
+        var now = new DateTimeOffset(2026, 1, 1, 12, 0, 0, TimeSpan.Zero);
+        var gate = new TimeCommandConfirmationGate(() => now);
+        int applied = 0;
+
+        bool RunTime(string input, out string? error) => RemoteCommandRunner.Run(
+            () =>
+            {
+                TimeCommandParser.Parsed parsed = TimeCommandParser.ParseWithConfirmation(input, out bool confirmed);
+                if (!gate.Evaluate(parsed, confirmed, TimeCommandSafetyContext.Empty).Allowed)
+                    RemoteCommandRunner.Reject("falta confirmar");
+                applied++;
+            },
+            out _,
+            out error);
+
+        Assert.False(RunTime("+2", out string? error));
+        Assert.Equal("falta confirmar", error);
+        Assert.Equal(0, applied);
+
+        now += TimeSpan.FromSeconds(10);
+        Assert.True(RunTime("+2", out error));
+        Assert.Null(error);
+        Assert.Equal(1, applied);
+
+        Assert.True(RunTime("reset confirmar", out _));
+        Assert.Equal(2, applied);
+    }
+
+    [Fact]
+    public void TimeHandler_RejectsWhatItDoesNotApply_OnlyFromTheConsoleCommand()
+    {
+        string source = ReadModule("RealTimeClockModule.cs");
+
+        Assert.Matches(@"LogLevel\.Warn\);\s*RemoteCommandRunner\.Reject\(message\);\s*\z", MethodBody(source, "OnConsoleTime"));
+        // AdjustTime también lo usa el chat (/time), que muestra el mensaje y no debe lanzar.
+        Assert.Single(Regex.Matches(source, @"RemoteCommandRunner\.Reject\("));
+    }
+
+    [Fact]
+    public void CheckpointHandler_NeverWarnsAndReturnsWithoutRejecting()
+    {
+        string source = ReadModule("CheckpointModule.cs");
+        string body = MethodBody(source, "RequestManual");
+
+        Assert.DoesNotContain("Monitor.Log(", body);
+        Assert.Equal(3, Regex.Matches(body, @"\breturn;").Count);
+        Assert.Equal(3, Regex.Matches(body, @"RejectManual\([^\n]*\);\s*return;").Count);
+        Assert.Matches(@"LogLevel\.Warn\);\s*RemoteCommandRunner\.Reject\(reason\);", MethodBody(source, "RejectManual"));
+    }
+
+    private static string ReadModule(string file) =>
+        File.ReadAllText(Path.Combine(FindRepoRoot(), "Pelican4Ever", "Modules", file)).Replace("\r\n", "\n");
+
+    private static string MethodBody(string source, string method)
+    {
+        Match match = Regex.Match(source, $@"\n        private void {method}\([^\n]*\)\n        \{{(.*?)\n        \}}", RegexOptions.Singleline);
+        Assert.True(match.Success, $"No se encontró {method}.");
+        return match.Groups[1].Value;
     }
 
     private static string FindRepoRoot()

@@ -463,6 +463,11 @@ Un comando no permitido o con argumentos no válidos devuelve `Ok: false` con el
 
 Los comandos de emparejamiento, posesión y admisión (`p4e_pair_*`, `p4e_device_*`, `p4e_claim_*`, `p4e_migrate_player`, `p4e_probation_*`, `p4e_blacklist_remove`) devuelven también `Ok: false`, con el motivo en `Message`, cuando se ejecutan pero el juego no aplica lo pedido: por ejemplo, un `p4e_pair_approve` sin una conexión ECDSA de esa huella en los últimos 15 minutos o un `p4e_pair_revoke` que no encuentra a nadie. En ese caso no cambian nada del emparejamiento.
 
+Lo mismo hacen estos dos comandos:
+
+- **`p4e_time`** devuelve `Ok: false` si falta la confirmación, y el reloj no cambia. `Message` trae el aviso con lo que se puede perder. Para aplicarlo, añade `confirmar` (o `confirm`) como último argumento, o repite la misma petición antes de 45 segundos.
+- **`p4e_checkpoint_now`** devuelve `Ok: false` si ya hay un checkpoint en marcha o si `CheckpointPolicy` lo impide (festival, rollover cercano o en curso, otro guardado…). `Ok: true` solo significa que ha quedado programado: el guardado empieza unos segundos después y su resultado llega como suceso `checkpoint.created`, `checkpoint.skipped` o `checkpoint.failed`. Hay una excepción: si la XP de los farmhands no se sincroniza en 10 segundos, se cancela con un aviso en el registro y sin suceso, así que quien espere el resultado necesita un tiempo límite. Un rechazo porque ya hay otro checkpoint en marcha no interrumpe ese otro.
+
 ### `GET /api/v1/host/render`
 
 Estado del **servidor sin dibujado** (`HeadlessRendering`). En un servidor desatendido (`AutoHostSaveName` configurado) el host deja de dibujar con el mundo cargado: la simulación sigue a 60 Hz, la red funciona igual y cada cliente dibuja lo suyo. Sin GPU, dibujar por CPU ocupa núcleos enteros aunque nadie mire la pantalla del host. Se dibuja igualmente en el título y la carga, con la pantalla de guardado o resumen de envíos abierta (`SaveGameMenu` no empieza a guardar hasta haberse dibujado, y `ShippingMenu` aloja su `SaveGameMenu` privado en el `outro`) y mientras haya un préstamo de dibujado.
