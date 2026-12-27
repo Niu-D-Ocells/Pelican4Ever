@@ -221,6 +221,7 @@ namespace Pelican4Ever.Core.Localization
             ["farm_template.Ranching.name"] = "Granja de la Pradera",
             ["farm_template.Beach.name"] = "Granja en la playa",
 
+            ["door.remapped_alias"] = "{{description}} (lleva a la Granja {{number}})",
             ["door.Farm_Portal_01.description"] = "Granja 1, al noroeste de la Granja principal",
             ["door.Farm_Portal_02.description"] = "Granja 2, al noreste de la Granja principal",
             ["door.Farm_Portal_03.description"] = "Granja 3, al suroeste de la Granja principal",

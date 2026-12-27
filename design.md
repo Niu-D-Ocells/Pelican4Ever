@@ -72,8 +72,8 @@
 
 ### 4.1. Sistema Temporal, Calendario y Rollover ([ADR-0001](docs/adr/0001-native-daily-rollover.md), [ADR-0002](docs/adr/0002-realtime-clock-and-epoch-calendar.md))
 
-* **Reloj 1:1 (`06:00`–`01:50` → `0600`–`2550`):** Cada 10 minutos reales el reloj avanza 10 minutos de juego (`600.000 ms` por tramo), con interpolación continua de luz ambiental y bloqueo de pausas individuales en el servidor.
-* **Madrugada (`NightHold`, `01:50`–`06:00`):** El reloj queda congelado en `2550` (sin llegar nunca a `2600`), permitiendo actividad nocturna sin desmayo por horario mientras hornos y máquinas procesan los minutos restantes al llegar el cambio de día.
+* **Reloj 1:1 (`06:00`–`01:50` → `0600`–`2550`):** Cada 10 minutos reales el reloj avanza 10 minutos de juego (`600.000 ms` por tramo), con interpolación continua de luz ambiental y bloqueo de pausas individuales en el servidor. El reloj visible del HUD muestra además los minutos reales exactos (`06:38`) sin cambiar los tramos de 10 minutos del motor.
+* **Madrugada (`NightHold`, `01:50`–`06:00`):** El reloj del motor queda congelado en `2550` (sin llegar nunca a `2600`), permitiendo actividad nocturna sin desmayo por horario mientras hornos y máquinas procesan los minutos restantes al llegar el cambio de día; el reloj visible del HUD sigue mostrando la hora real de la madrugada.
 * **Calendario perpetuo (`CalendarEpoch`):** Meses de 28 días reales (112 días por año); el Día 1 de cada estación es siempre lunes real y el Día 7 domingo real. Al arrancar tras una caída, `CatchUpPlan` ejecuta hasta `MaxCatchUpRollovers` (`3` por defecto) o salta a la fecha real.
 * **Rollover nativo (`02:00 AM`):** Avisa con `RolloverWarningMinutes` (`10` min antes), genera copia verificada con SHA-256, cierra pares de forma ordenada y ejecuta `Game1.NewDay` + `SaveGame.Save`. Si falla la copia o el cierre ordenado, el día no avanza. El amanecer y las rutinas diurnas arrancan a las `06:00 AM`.
 

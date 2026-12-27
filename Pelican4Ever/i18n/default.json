@@ -482,6 +482,7 @@
   "farm_template.FourCorners.name": "Four Corners Farm",
   "farm_template.Ranching.name": "Meadowlands Farm",
   "farm_template.Beach.name": "Beach Farm",
+  "door.remapped_alias": "{{description}} (leads to Farm {{number}})",
   "door.Farm_Portal_01.description": "Farm 1, northwest of the Main Farm",
   "door.Farm_Portal_02.description": "Farm 2, northeast of the Main Farm",
   "door.Farm_Portal_03.description": "Farm 3, southwest of the Main Farm",

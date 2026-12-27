@@ -724,20 +724,32 @@ namespace Pelican4Ever.Modules
 
         /// <summary>
         /// Obtiene la hora efectiva a mostrar en el reloj del HUD (DayTimeMoneyBox).
-        /// Entre 06:00 y 01:50 coincide con la hora nativa del juego; durante la Madrugada
-        /// (01:50 a 06:00), avanza según la hora real (02:00, 02:10, 03:30...) en vez de quedarse fija en 1:50.
+        /// Usa la hora real con minutos exactos (p. ej. 06:38) sin alterar el reloj del motor,
+        /// que sigue avanzando en tramos de 10 minutos; durante la Madrugada también muestra
+        /// la hora real en vez de quedarse fija en 01:50.
         /// </summary>
         public static int GetEffectiveDisplayTimeOfDay()
         {
             if (!Context.IsWorldReady || context == null)
                 return Game1.timeOfDay;
 
-            if (Game1.timeOfDay < GameClock.MaxTimeOfDay && !IsNightHold)
-                return Game1.timeOfDay;
-
             var cfg = context.Config;
             DateTime now = ServerTime.LocalNow(cfg.TimeZoneId).Add(ManualTimeOffset);
             return GameClock.GetDisplayTimeOfDay(now.TimeOfDay, cfg.ParsedDayStart);
+        }
+
+        /// <summary>Garantiza dos cifras en los minutos del reloj nativo tras mostrar minutos exactos (#75).</summary>
+        public static void NormalizeClockMinutes(System.Text.StringBuilder timeText)
+        {
+            if (timeText == null || timeText.Length == 0)
+                return;
+
+            string normalized = GameClock.NormalizeClockMinutes(timeText.ToString());
+            if (normalized.Length == timeText.Length)
+                return;
+
+            timeText.Clear();
+            timeText.Append(normalized);
         }
 
         public static void Prefix_DayTimeMoneyBox_draw(DayTimeMoneyBox __instance)
@@ -749,7 +761,9 @@ namespace Pelican4Ever.Modules
         public static IEnumerable<CodeInstruction> Transpiler_DayTimeMoneyBox_draw(IEnumerable<CodeInstruction> instructions)
         {
             var methodGetEffectiveTime = AccessTools.Method(typeof(RealTimeClockModule), nameof(GetEffectiveDisplayTimeOfDay));
+            var methodNormalizeMinutes = AccessTools.Method(typeof(RealTimeClockModule), nameof(NormalizeClockMinutes));
             var fieldTimeOfDay = AccessTools.Field(typeof(Game1), nameof(Game1.timeOfDay));
+            var fieldTimeText = AccessTools.Field(typeof(DayTimeMoneyBox), "_timeText");
 
             var list = new List<CodeInstruction>(instructions);
             for (int i = 0; i < list.Count; i++)
@@ -768,6 +782,26 @@ namespace Pelican4Ever.Modules
                     {
                         list[i].operand = int.MaxValue;
                     }
+                }
+            }
+
+            // 3. Antes de medir/dibujar _timeText, dar formato de dos cifras a los minutos exactos (06:5 -> 06:05).
+            for (int i = 1; i + 1 < list.Count; i++)
+            {
+                if (list[i].LoadsField(fieldTimeText)
+                    && list[i + 1].opcode == OpCodes.Callvirt
+                    && list[i + 1].operand is System.Reflection.MethodInfo measure
+                    && measure.Name == nameof(SpriteFont.MeasureString)
+                    && list[i - 1].opcode == OpCodes.Ldarg_0)
+                {
+                    var injection = new[]
+                    {
+                        new CodeInstruction(OpCodes.Ldarg_0),
+                        new CodeInstruction(OpCodes.Ldfld, fieldTimeText),
+                        new CodeInstruction(OpCodes.Call, methodNormalizeMinutes)
+                    };
+                    list.InsertRange(i - 1, injection);
+                    break;
                 }
             }
             return list;

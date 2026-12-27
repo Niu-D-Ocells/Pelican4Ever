@@ -102,8 +102,8 @@ namespace Pelican4Ever.Core.Time
         }
 
         /// <summary>
-        /// Devuelve la hora real en formato motor de Stardew Valley (0600..2950),
-        /// sin truncar en Madrugada (para visualización en HUD).
+        /// Devuelve la hora real con minutos exactos en formato motor de Stardew Valley (0600..2959),
+        /// sin truncar a tramos de 10 minutos ni congelar en Madrugada (para el reloj visible del HUD).
         /// </summary>
         public static int GetDisplayTimeOfDay(TimeSpan realTimeOfDay, TimeSpan dayStart)
         {
@@ -115,9 +115,30 @@ namespace Pelican4Ever.Core.Time
                 sinceStart += TimeSpan.FromDays(1);
 
             int elapsedMinutes = (int)sinceStart.TotalMinutes;
-            int slotMinutes = elapsedMinutes - elapsedMinutes % 10;
-            int totalGameMinutes = ToMinutes(DayStartTimeOfDay) + slotMinutes;
+            int totalGameMinutes = ToMinutes(DayStartTimeOfDay) + elapsedMinutes;
             return FromMinutes(totalGameMinutes);
+        }
+
+        /// <summary>
+        /// Completa con un cero inicial los minutos de una sola cifra que el reloj nativo dibuja tal cual
+        /// (por ejemplo «06:5» pasa a «06:05»), manteniendo intactos los minutos de dos cifras.
+        /// </summary>
+        public static string NormalizeClockMinutes(string text)
+        {
+            if (string.IsNullOrEmpty(text))
+                return text;
+
+            var result = new System.Text.StringBuilder(text.Length + 1);
+            for (int i = 0; i < text.Length; i++)
+            {
+                result.Append(text[i]);
+                if (text[i] == ':' && i + 1 < text.Length && char.IsDigit(text[i + 1])
+                    && (i + 2 >= text.Length || !char.IsDigit(text[i + 2])))
+                {
+                    result.Append('0');
+                }
+            }
+            return result.ToString();
         }
 
         /// <summary>Convierte una hora en formato motor (ej. 2430) a minutos desde 00:00 (ej. 1470).</summary>

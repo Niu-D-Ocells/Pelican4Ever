@@ -309,5 +309,37 @@ namespace Pelican4Ever.Tests
                 CoreI18n.Current = original;
             }
         }
+
+        [Fact]
+        public void PlazaCatalogFormatter_DoorDescriptionIncludesRemappedSlotAlias()
+        {
+            var original = CoreI18n.Current;
+            try
+            {
+                var en = new DictionaryTranslationProvider(LoadJson("default.json"));
+                var es = new DictionaryTranslationProvider(LoadJson("es.json"));
+                var zh = new DictionaryTranslationProvider(LoadJson("zh-CN.json"));
+
+                CoreI18n.Current = en;
+                Assert.Equal(
+                    "Farm 2, northeast of the Main Farm (leads to Farm 06)",
+                    PlazaCatalogFormatter.GetDoorDescription("Farm_Portal_02", defaultSlotId: "Pelican4Ever_Farm_06"));
+                Assert.Equal(
+                    "Farm 2, northeast of the Main Farm",
+                    PlazaCatalogFormatter.GetDoorDescription("Farm_Portal_02", defaultSlotId: "Pelican4Ever_Farm_02"));
+
+                CoreI18n.Current = es;
+                Assert.Equal(
+                    "Granja 2, al noreste de la Granja principal (lleva a la Granja 06)",
+                    PlazaCatalogFormatter.GetDoorDescription("Farm_Portal_02", defaultSlotId: "Pelican4Ever_Farm_06"));
+
+                CoreI18n.Current = zh;
+                Assert.Contains("06", PlazaCatalogFormatter.GetDoorDescription("Farm_Portal_02", defaultSlotId: "Pelican4Ever_Farm_06"));
+            }
+            finally
+            {
+                CoreI18n.Current = original;
+            }
+        }
     }
 }
