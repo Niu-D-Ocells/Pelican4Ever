@@ -55,6 +55,21 @@ namespace Pelican4Ever.Core.World
         public static readonly FurnitureTargetCoordinate PlantPlacement = new("Plant", 1, 10, 0);
         public static readonly FurnitureTargetCoordinate StarterChestPlacement = new("StarterChest", 2, 9, 0);
 
+        /// <summary>Id de <c>Data/BigCraftables</c> del cofre vanilla (<c>(BC)130</c>).</summary>
+        public const string VanillaChestBigCraftableId = "130";
+
+        /// <summary>
+        /// Stardew 1.6 crea las cajas regalo con <c>new Chest(items, tile, giftbox: true)</c>,
+        /// que no pasa por el constructor de objeto con <c>itemId</c>: quedan con
+        /// <c>parentSheetIndex = -1</c> e <c>itemId</c> sin asignar, de modo que al leerlas
+        /// migran a <c>(O)-1</c> y se publican como «Error Item (-1)» (#55 / P4-B03).
+        /// Devuelve true si una caja regalo de la residencia necesita recuperar la
+        /// identidad nativa de Cofre (<c>(BC)130</c>) sin tocar su contenido ni su
+        /// comportamiento de giftbox.
+        /// </summary>
+        public static bool NeedsGiftBoxChestIdentityFix(bool bigCraftable, string? itemId, int parentSheetIndex) =>
+            !bigCraftable || string.IsNullOrEmpty(itemId) || itemId == "-1" || parentSheetIndex < 0;
+
         /// <summary>
         /// Comprueba si un mueble está en una posición inicial comprimida, bugueada o errónea
         /// (como la TV girada lateralmente, la mesa apretada al norte o la cama/planta encajadas en la esquina superior izquierda).

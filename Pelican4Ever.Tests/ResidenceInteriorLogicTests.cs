@@ -113,6 +113,27 @@ namespace Pelican4Ever.Tests
             }
         }
 
+        [Theory]
+        [InlineData(false, null, -1, true)]   // giftbox vanilla recién creada: sin ItemId ni bigCraftable
+        [InlineData(false, "-1", -1, true)]   // giftbox ya leída/migrada a (O)-1
+        [InlineData(true, "-1", -1, true)]    // identidad heredada incoherente
+        [InlineData(true, null, 130, true)]   // bigCraftable sin ItemId
+        [InlineData(true, "130", 130, false)] // Chest nativo válido: no se toca
+        [InlineData(true, "130", -1, true)]   // falta sprite index
+        public void NeedsGiftBoxChestIdentityFix_DetectsBrokenGiftBoxIdentity(
+            bool bigCraftable, string? itemId, int parentSheetIndex, bool expected)
+        {
+            Assert.Equal(
+                expected,
+                ResidenceInteriorLogic.NeedsGiftBoxChestIdentityFix(bigCraftable, itemId, parentSheetIndex));
+        }
+
+        [Fact]
+        public void VanillaChestBigCraftableId_IsTheNativeChestBigCraftable()
+        {
+            Assert.Equal("130", ResidenceInteriorLogic.VanillaChestBigCraftableId);
+        }
+
         [Fact]
         public void ResolveHostAgentWakeTile_NeverLandsOnBedOrExitDoor()
         {

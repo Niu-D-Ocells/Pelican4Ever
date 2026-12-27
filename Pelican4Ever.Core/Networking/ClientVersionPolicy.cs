@@ -168,6 +168,13 @@ namespace Pelican4Ever.Core.Networking
         /// <c>FarmSlotModule.cs</c> y <c>FallbackTranslationProvider.cs</c> solo añaden el alias de texto de una granja
         /// reasignada. <see cref="ProtocolRevision"/> sigue en <c>"2"</c>.
         /// </para>
+        /// <para>
+        /// <b>Actualización v0.7.3 (identidad de caja regalo, #55 / P4-B03):</b> se mantiene en <c>0.7.2</c>.
+        /// Exenciones auditadas (<c>--audit-safe</c>): <c>ResidenceInteriorLogic.cs</c> y <c>FarmSlotModule.cs</c>
+        /// solo normalizan en el host la identidad de las <c>Chest</c> giftbox de la residencia de <c>(O)-1</c> a
+        /// <c>(BC)130</c>, sin cambiar protocolo, mapas, warps ni <c>ServerWorldState</c>; el cliente <c>0.7.2</c>
+        /// recibe el campo de red estándar de un Cofre vanilla. <see cref="ProtocolRevision"/> sigue en <c>"2"</c>.
+        /// </para>
         /// </summary>
         public static readonly SemVer MinCompatibleClientVersion = new(0, 7, 2);
 

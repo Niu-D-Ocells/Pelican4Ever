@@ -7750,8 +7750,32 @@ namespace Pelican4Ever.Modules
                 RepositionStarterChests(cabin);
                 cabin.modData[ResidenceInteriorLogic.StarterArrangedModDataKey] = "1";
             }
+            NormalizeGiftBoxChestIdentities(cabin);
             EnsureTenantBed(cabin);
             RefreshResidenceFurnitureDrawPositions(cabin);
+        }
+
+        /// <summary>
+        /// #55 / P4-B03: la caja regalo que crea la FarmHouse vanilla nace con identidad
+        /// <c>(O)-1</c> («Error Item (-1)») porque el constructor de giftbox no fija
+        /// <c>ItemId</c> ni <c>bigCraftable</c>. Se normaliza en el host a la identidad
+        /// nativa del Cofre <c>(BC)130</c>, conservando `giftbox`, `giftboxIndex`,
+        /// `giftboxIsStarterGift` y su contenido. Es idempotente y repara también
+        /// residencias ya guardadas al entrar/cargar.
+        /// </summary>
+        private static void NormalizeGiftBoxChestIdentities(Cabin cabin)
+        {
+            if (!Context.IsMainPlayer || cabin?.objects == null) return;
+            foreach (var value in cabin.objects.Values)
+            {
+                if (value is not Chest chest || !chest.giftbox.Value) continue;
+                if (!ResidenceInteriorLogic.NeedsGiftBoxChestIdentityFix(
+                        chest.bigCraftable.Value, chest.itemId.Value, chest.ParentSheetIndex))
+                    continue;
+                chest.bigCraftable.Value = true;
+                chest.ItemId = ResidenceInteriorLogic.VanillaChestBigCraftableId;
+                chest.ResetParentSheetIndex();
+            }
         }
 
         /// <summary>
