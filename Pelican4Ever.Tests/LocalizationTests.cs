@@ -311,6 +311,19 @@ namespace Pelican4Ever.Tests
         }
 
         [Fact]
+        public void CatalogSharedOwners_ResolvesInEnEsZh()
+        {
+            var en = new DictionaryTranslationProvider(LoadJson("default.json"));
+            var es = new DictionaryTranslationProvider(LoadJson("es.json"));
+            var zh = new DictionaryTranslationProvider(LoadJson("zh-CN.json"));
+            var tokens = new { owner = "Polvorón", tenant = "Aion" };
+
+            Assert.Equal("Polvorón + Aion (tenant)", en.Get("catalog.shared_owners", tokens));
+            Assert.Equal("Polvorón + Aion (inquilino)", es.Get("catalog.shared_owners", tokens));
+            Assert.Equal("Polvorón + Aion（房客）", zh.Get("catalog.shared_owners", tokens));
+        }
+
+        [Fact]
         public void PlazaCatalogFormatter_DoorDescriptionIncludesRemappedSlotAlias()
         {
             var original = CoreI18n.Current;

@@ -175,6 +175,7 @@
   "catalog.prompt_walk": "Granjas ocupadas: {{occupied}}. Libres: {{free}}. Camina hasta una entrada libre para fundar la tuya.",
   "catalog.free": "Libre: {{desc}}",
   "catalog.occupied": "Granja de {{owner}}: {{location}}",
+  "catalog.shared_owners": "{{owner}} + {{tenant}} (inquilino)",
   "catalog.summary_line": "{{owner}}{{type}} - {{location}}",
   "catalog.summary_count": "Granjas ocupadas: {{occupied}}. Libres: {{free}}.",
   "catalog.none_occupied": "Todavía no se ha instalado nadie.",

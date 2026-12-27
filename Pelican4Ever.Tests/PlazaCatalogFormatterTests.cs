@@ -110,6 +110,60 @@ namespace Pelican4Ever.Tests
 
             string claimedText = PlazaCatalogFormatter.FormatChatLine(claimedEntry);
             Assert.Equal("Granja de Alex: Granja principal", claimedText);
+
+            CatalogEntry sharedEntry = claimedEntry with { OwnerName = "Polvorón", TenantName = "Aion" };
+            Assert.Equal("Granja de Polvorón + Aion (inquilino): Granja principal", PlazaCatalogFormatter.FormatChatLine(sharedEntry));
+        }
+
+        [Fact]
+        public void FormatChatSummary_ShowsTenantOnSharedFarmAndLeavesSoloFarmsUnchanged()
+        {
+            var shared = new CatalogEntry(
+                DoorId: "Farm_Portal_06",
+                LocationName: "Pelican4Ever_Bridge_1",
+                LocationDisplayName: "Granja principal",
+                TileX: 62,
+                TileY: 1,
+                DefaultSlotId: "Pelican4Ever_Farm_06",
+                Description: "Granja 6",
+                IsClaimed: true,
+                OwnerName: "Polvorón",
+                FarmType: "Foraging")
+            {
+                TenantName = "Aion"
+            };
+            var solo = new CatalogEntry(
+                DoorId: "Farm_Portal_01",
+                LocationName: "Farm",
+                LocationDisplayName: "Puente Oeste",
+                TileX: 18,
+                TileY: 1,
+                DefaultSlotId: "Pelican4Ever_Farm_01",
+                Description: "Granja 1",
+                IsClaimed: true,
+                OwnerName: "Alex",
+                FarmType: null);
+
+            IReadOnlyList<string> lines = PlazaCatalogFormatter.FormatChatSummary(new[] { shared, solo });
+
+            Assert.Contains("Polvorón + Aion (inquilino), Granja forestal - Granja principal", lines);
+            Assert.Contains("Alex - Puente Oeste", lines);
+            Assert.DoesNotContain(lines, l => l.Contains("Alex (inquilino)"));
+        }
+
+        [Fact]
+        public void BuildCatalogEntries_CarriesTenantNameFromLookup()
+        {
+            DoorSpec door = PlazaCatalogFormatter.FilterActiveDoors(DoorCatalogFixture.LoadDoorSpecs(), 4).First();
+            IReadOnlyList<CatalogEntry> entries = PlazaCatalogFormatter.BuildCatalogEntries(
+                new[] { door },
+                4,
+                _ => (true, "Polvorón", "Aion", "Foraging", "Granja"));
+
+            Assert.Single(entries);
+            Assert.Equal("Polvorón", entries[0].OwnerName);
+            Assert.Equal("Aion", entries[0].TenantName);
+            Assert.Equal("Foraging", entries[0].FarmType);
         }
 
         [Fact]
@@ -146,6 +200,11 @@ namespace Pelican4Ever.Tests
 
             string claimedConsole = PlazaCatalogFormatter.FormatConsoleLine(claimedEntry);
             Assert.Equal("  Farm_Portal_01 [Ocupada por Alex (Standard)] en Granja principal (18,1) - Granja 1, al noroeste de la Granja principal", claimedConsole);
+
+            CatalogEntry sharedEntry = claimedEntry with { OwnerName = "Polvorón", TenantName = "Aion" };
+            Assert.Equal(
+                "  Farm_Portal_01 [Ocupada por Polvorón + Aion (inquilino) (Standard)] en Granja principal (18,1) - Granja 1, al noroeste de la Granja principal",
+                PlazaCatalogFormatter.FormatConsoleLine(sharedEntry));
         }
     }
 }
