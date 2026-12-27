@@ -151,6 +151,15 @@ namespace Pelican4Ever.Core.Networking
         /// retoques de la Granja Host y de los puentes; cada cliente compone esos mapas en local, así que un cliente
         /// <c>0.7.1</c> caminaría sobre mapas distintos a los del host. <see cref="ProtocolRevision"/> no cambia.
         /// </para>
+        /// <para>
+        /// <b>Release v0.7.3 (base 0.7.2):</b> se mantiene en <c>0.7.2</c>. Exenciones auditadas (<c>--audit-safe</c>):
+        /// <c>FallbackTranslationProvider.cs</c>, <c>OnboardingQuestLogic.cs</c>, <c>PagedDialogueLogic.cs</c>,
+        /// <c>PlazaCatalogFormatter.cs</c>, <c>QuestionDialog.cs</c>, <c>BedLogoutModule.cs</c>,
+        /// <c>DailyRolloverModule.cs</c>, <c>FarmSlotModule.cs</c> y <c>SleepPolicy.cs</c>. No cambian protocolo
+        /// (<see cref="ProtocolRevision"/> sigue en <c>"2"</c>), mapas, warps ni <c>ServerWorldState</c>:
+        /// <c>BedLogoutResult.ReasonCode</c> es opcional y retrocompatible, la exención de rollover sin residencia solo
+        /// corre en el host y el resto son mejoras locales de UI/UX y consola (<c>#61</c>–<c>#64</c>, <c>#66</c>).
+        /// </para>
         /// </summary>
         public static readonly SemVer MinCompatibleClientVersion = new(0, 7, 2);
 
