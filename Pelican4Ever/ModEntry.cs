@@ -69,6 +69,7 @@ namespace Pelican4Ever
                 new TownMailboxModule(),
                 new MailOrderModule(),
                 new ChatChannelModule(),
+                new ChatInputLengthModule(),
                 new CommunityMarketModule(),
                 new JunimoEchoModule(),
                 new JojaContractModule(),

@@ -118,6 +118,7 @@ El anfitrión y cada cliente deben ejecutar la versión de Pelican 4Ever que inc
 * **NPCs y Festivales:** *Micro-wandering* ($\pm 2$ casillas cada 45–90 s a mitad de velocidad) y festivales desacoplados en ventana `18:00–23:50` (`FestivalWindowStart = 1800`, `FestivalWindowEnd = 2350`), con reprogramación (`p4e_festival_move`), entrada/salida libre, tandas por inscripción y ceremonias automáticas.
 * **Mascotas de clientes (Épica 20):** Comprar un `Pet Bowl` en Robin dispara la visita de adopción de Marnie al despertar en la residencia del cliente y vincula la mascota de forma autoritativa.
 * **Integración con `PelicanChat` y `Nature In The Valley` (Épica 24):** Canales `/l`, `/g`, `/w` y puente Discord vía `HostEventLog` + `/api/v1/host/chat`; exposición de códigos de bioma NITV (`"0"`/`"Outside"`, `"1"`/`"Forest"`, `"2"`/`"Beach"`, `"3"`/`"Underground"`) en `Pelican4Ever.NITVCompat`, exclusión del buff transitorio `"NatCSpeedN"` del escalado temporal `85.7x` y permiso de redes NITV para visitantes.
+* **Mensajes de chat largos:** el cuadro de escritura admite unas 200 letras, el triple que el juego (`ChatInputLengthModule`), y al llenarse muestra el final de lo escrito. No se quita el límite porque el puente con Discord recorta a 280 caracteres.
 * **Cosméticos y Anfitrión Agente (`AgentHost`):** Descanso automático del host sin cerrar red y pack visual *Fashion Sense* para `Dr4co` y `Putre`.
 
 ### 4.6. Seguridad, Identidad y Relación con `Putre`
