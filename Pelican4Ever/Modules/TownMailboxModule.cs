@@ -35,6 +35,16 @@ namespace Pelican4Ever.Modules
             ctx.Helper.Events.Input.ButtonPressed += OnButtonPressed;
             ctx.Helper.Events.Display.RenderedWorld += OnRenderedWorld;
 
+            if (Constants.TargetPlatform == GamePlatform.Android)
+            {
+                ctx.Helper.Events.Input.ButtonPressed += OnAndroidTap;
+                ctx.Helper.Events.GameLoop.UpdateTicked += OnAndroidTapTicked;
+                ctx.Helper.Events.GameLoop.ReturnedToTitle += (_, _) => ReleaseAndroidTap();
+
+                if (IgnoreWarpsField == null)
+                    ctx.Monitor.Log("[TownMailbox] GameLocation.ignoreWarps no existe en esta versión: tocar un buzón puede seguir cruzando la puerta contigua.", LogLevel.Warn);
+            }
+
             ctx.Patch(
                 "Farm.draw.MailboxIndicator",
                 Name,
@@ -155,6 +165,102 @@ namespace Pelican4Ever.Modules
                     break;
                 }
             }
+        }
+
+        private readonly MailboxTapLogic androidTap = new();
+        private DoorModel? androidTapDoor;
+        private GameLocation? androidTapLocation;
+
+        /// <summary>
+        /// <c>GameLocation.ignoreWarps</c>: el juego móvil lo consulta antes de cruzar un warp cercano a un toque.
+        /// Se accede por reflexión porque es <c>protected</c>.
+        /// </summary>
+        private static readonly System.Reflection.FieldInfo? IgnoreWarpsField = AccessTools.Field(typeof(GameLocation), "ignoreWarps");
+
+        /// <summary>
+        /// En Android un toque llega como botón izquierdo, que no es un botón de acción, y el juego cruza el warp que
+        /// quede a menos de dos casillas: tocar el buzón entraba en la granja sin abrir el menú. Aquí se reconoce el
+        /// toque sobre el buzón y se retienen los warps hasta que <see cref="OnAndroidTapTicked"/> abre el menú.
+        /// </summary>
+        private void OnAndroidTap(object? sender, ButtonPressedEventArgs e)
+        {
+            if (e.Button != SButton.MouseLeft || !Context.IsWorldReady || context == null || Game1.currentLocation == null)
+                return;
+
+            // Los toques con un menú abierto son para ese menú.
+            if (Game1.activeClickableMenu != null || Game1.dialogueUp || Game1.eventUp)
+                return;
+
+            // Un toque nuevo en el mundo sustituye al anterior.
+            ReleaseAndroidTap();
+
+            string currentLoc = Game1.currentLocation.NameOrUniqueName;
+            Vector2 pixel = e.Cursor.AbsolutePixels;
+            int tileX = (int)Math.Floor(pixel.X / MailboxTapLogic.TileSize);
+            int tileY = (int)Math.Floor(pixel.Y / MailboxTapLogic.TileSize);
+
+            foreach (DoorModel door in FarmSlotModule.RegisteredDoors)
+            {
+                string doorLoc = string.IsNullOrWhiteSpace(door.LocationName) ? HostPlazaLayout.HostFarm : door.LocationName;
+                if (!string.Equals(currentLoc, doorLoc, StringComparison.OrdinalIgnoreCase) || !FarmSlotModule.IsDoorActiveForCurrentConfig(door))
+                    continue;
+
+                var (mbX, mbY) = TownMailboxLogic.GetMailboxCoords(door.TownTileX, door.TownTileY, door.MailboxTileX, door.MailboxTileY);
+                if (!MailboxTapLogic.IsTapOnMailbox(pixel.X, pixel.Y, mbX, mbY) || FarmSlotModule.IsInOpeningOrBorder(door, tileX, tileY))
+                    continue;
+
+                androidTapDoor = door;
+                androidTapLocation = Game1.currentLocation;
+                androidTap.Begin(mbX, mbY);
+                IgnoreWarpsField?.SetValue(androidTapLocation, true);
+
+                // Junto al buzón no hace falta andar: el juego no llega a ver el toque.
+                Vector2 playerTile = Game1.player.Tile;
+                if (MailboxTapLogic.IsInReach((int)playerTile.X, (int)playerTile.Y, mbX, mbY))
+                    context.Helper.Input.Suppress(e.Button);
+                return;
+            }
+        }
+
+        private void OnAndroidTapTicked(object? sender, UpdateTickedEventArgs e)
+        {
+            if (!androidTap.HoldsWarps)
+                return;
+
+            if (!Context.IsWorldReady || context == null || androidTapDoor == null || Game1.eventUp || !ReferenceEquals(Game1.currentLocation, androidTapLocation))
+            {
+                ReleaseAndroidTap();
+                return;
+            }
+
+            Vector2 playerTile = Game1.player.Tile;
+            MailboxTapAction action = androidTap.Tick(
+                (int)playerTile.X,
+                (int)playerTile.Y,
+                isFingerDown: context.Helper.Input.IsDown(SButton.MouseLeft) || Game1.player.UsingTool,
+                isMoving: Game1.player.isMoving(),
+                isMenuOpen: Game1.activeClickableMenu != null || Game1.dialogueUp);
+
+            if (action == MailboxTapAction.OpenMenu)
+            {
+                Game1.player.Halt();
+                var (mbX, mbY) = TownMailboxLogic.GetMailboxCoords(androidTapDoor.TownTileX, androidTapDoor.TownTileY, androidTapDoor.MailboxTileX, androidTapDoor.MailboxTileY);
+                HandleMailboxInteraction(androidTapDoor, mbX, mbY);
+            }
+            else if (action == MailboxTapAction.Release)
+            {
+                ReleaseAndroidTap();
+            }
+        }
+
+        /// <summary>Olvida el toque en curso y devuelve los warps a la ubicación donde se retuvieron.</summary>
+        private void ReleaseAndroidTap()
+        {
+            androidTap.Cancel();
+            if (androidTapLocation != null)
+                IgnoreWarpsField?.SetValue(androidTapLocation, false);
+            androidTapLocation = null;
+            androidTapDoor = null;
         }
 
         private void HandleMailboxInteraction(DoorModel door, int mbX, int mbY)
