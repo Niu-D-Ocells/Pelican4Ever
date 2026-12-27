@@ -167,12 +167,25 @@ namespace Pelican4Ever.Core.World
             return lines;
         }
 
+        public static bool IsSlotRemapped(string? doorId, string? slotId)
+        {
+            if (string.IsNullOrWhiteSpace(doorId) || string.IsNullOrWhiteSpace(slotId))
+                return false;
+
+            int doorNum = ExtractSlotNumber(doorId);
+            int slotNum = ExtractSlotNumber(slotId);
+            return doorNum != int.MaxValue && slotNum != int.MaxValue && doorNum != slotNum;
+        }
+
         public static string FormatConsoleLine(CatalogEntry entry)
         {
             string status = entry.IsClaimed
                 ? $"Ocupada por {entry.OwnerName ?? "Vecino"}{(string.IsNullOrEmpty(entry.FarmType) ? "" : $" ({entry.FarmType})")}"
                 : "LIBRE";
-            return $"  {entry.DoorId} [{status}] en {entry.LocationDisplayName} ({entry.TileX},{entry.TileY}) - {entry.Description}";
+            string remapNote = IsSlotRemapped(entry.DoorId, entry.DefaultSlotId)
+                ? $" -> {entry.DefaultSlotId}"
+                : string.Empty;
+            return $"  {entry.DoorId}{remapNote} [{status}] en {entry.LocationDisplayName} ({entry.TileX},{entry.TileY}) - {entry.Description}";
         }
     }
 }

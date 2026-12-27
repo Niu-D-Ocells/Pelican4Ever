@@ -8,7 +8,7 @@
   "dialog.understood": "明白了",
   "furnace_unlock.learned": "你学会了制作熔炉！",
   "recipe_fallback.learned": "你学会了制作{{recipe}}。",
-  "plaza.welcome": "欢迎来到中央广场！走到空闲的入口，或沿西边的小路前往桥梁，就能建立你的农场。输入 /residencias 可查看哪些还空着。",
+  "plaza.welcome": "欢迎来到中央广场！走到空闲的入口，或沿西边的小路前往桥梁，就能建立你的农场。输入 /doors 或 /residencias 可查看哪些还空着。",
   "residence.claim.need_pairing": "请先输入邀请码，再建立农场。",
   "residence.claim.already_owner": "你已经有一座农场了：{{description}}。每位农夫只能拥有一座。",
   "residence.claim.confirm_question": "要在这里建立你的农场吗？\n农场类型：{{farmType}}。",
@@ -607,5 +607,14 @@
   "concurrency.occupancy_command_help": "查看各处有多少人（/aforo 或 /occupancy）",
   "concurrency.occupancy_disabled": "在这座山谷里，到处都容得下所有人。",
   "concurrency.occupancy_empty": "现在到处都很安静。",
-  "concurrency.occupancy_header": "各处的人数（山谷最多容纳 {{limit}} 位农夫）："
+  "concurrency.occupancy_header": "各处的人数（山谷最多容纳 {{limit}} 位农夫）：",
+  "dialog.more_options": "更多选项...",
+  "dialog.previous_options": "上一页选项",
+  "onboarding.quest.title": "建立你的农场",
+  "onboarding.quest.description": "欢迎来到鹈鹕镇 4Ever！步行前往中央广场北侧或南侧的空闲农场入口，或沿西边小路过桥，走入入口即可选择农场类型并安家。你也可以在聊天框输入 /doors 或 /residencias 查看空闲农场。",
+  "onboarding.quest.objective": "前往中央广场或桥梁处的空闲入口",
+  "onboarding.mail.title": "欢迎来到鹈鹕镇 4Ever！",
+  "onboarding.mail.body": "你好，{{player}}：^^欢迎来到山谷！每位邻居都可以建立属于自己的农场。^^步行前往中央广场北侧或南侧的空闲入口，或沿西边小路过桥，走入入口即可选择你的农场类型。^^你也可以在聊天框输入 /doors 或 /residencias 查看哪些农场还空着。^^  - Pelican 4Ever",
+  "bed_logout.rejected_no_residence": "你还没有自己的房子，无法在这里睡觉。请先前往中央广场或过桥寻找空闲入口，建立你的农场。",
+  "bed_logout.rejected_not_own_bed": "这不是你的床。你只能在自己家的床上休息。"
 }

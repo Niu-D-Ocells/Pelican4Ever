@@ -244,7 +244,16 @@ namespace Pelican4Ever.Core.Localization
             ["concurrency.occupancy_command_help"] = "Ver cuánta gente hay en cada lugar (/aforo o /occupancy)",
             ["concurrency.occupancy_disabled"] = "En este valle hay sitio para todos en todas partes.",
             ["concurrency.occupancy_empty"] = "Ahora mismo todo está tranquilo.",
-            ["concurrency.occupancy_header"] = "Cuánta gente hay en cada lugar (en el valle caben {{limit}} granjeros):"
+            ["concurrency.occupancy_header"] = "Cuánta gente hay en cada lugar (en el valle caben {{limit}} granjeros):",
+            ["dialog.more_options"] = "Más opciones...",
+            ["dialog.previous_options"] = "Opciones anteriores",
+            ["onboarding.quest.title"] = "Funda tu propia granja",
+            ["onboarding.quest.description"] = "¡Te damos la bienvenida a Pelican 4Ever! Camina hasta cualquier entrada libre en los bordes de la Plaza Central (norte o sur) o cruza el puente del oeste, y entra en el camino para elegir el tipo de granja e instalarte. También puedes escribir /residencias en el chat para ver las granjas libres.",
+            ["onboarding.quest.objective"] = "Visita una entrada libre en la Plaza Central o los puentes",
+            ["onboarding.mail.title"] = "¡Te damos la bienvenida a Pelican 4Ever!",
+            ["onboarding.mail.body"] = "Hola, {{player}}:^^¡Te damos la bienvenida al valle! Cada vecino puede fundar su propia granja.^^Camina hasta cualquier entrada libre en los bordes norte o sur de la Plaza Central, o sigue el camino del oeste cruzando los puentes, y entra en la abertura para elegir tu tipo de granja.^^También puedes escribir /residencias en el chat para ver cuáles quedan libres.^^  - Pelican 4Ever",
+            ["bed_logout.rejected_no_residence"] = "No puedes dormir aquí porque todavía no tienes casa propia. Busca una entrada libre en la Plaza Central o cruzando los puentes para fundar tu granja.",
+            ["bed_logout.rejected_not_own_bed"] = "Esta no es tu cama. Solo puedes descansar en la cama de tu propia casa."
         };
 
         public string Get(string key)

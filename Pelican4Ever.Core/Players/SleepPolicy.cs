@@ -78,6 +78,7 @@ namespace Pelican4Ever.Core.Players
         /// <list type="bullet">
         /// <item>Descansó ese día (o el anfitrión agente permanece dentro de su casa) → <see cref="RolloverOutcome.Rested"/>.</item>
         /// <item>Madrugador en ventana de gracia previa al rollover → <see cref="RolloverOutcome.Rested"/>.</item>
+        /// <item>Vecino nuevo sin residencia ni co-residencia todavía → <see cref="RolloverOutcome.Untouched"/> (no tiene cama propia donde descansar).</item>
         /// <item>Anfitrión agente sin actividad jugada ese día → <see cref="RolloverOutcome.Untouched"/>.</item>
         /// <item>Jugó ese día (o sigue conectado) sin descansar → <see cref="RolloverOutcome.Penalized"/>.</item>
         /// <item>No jugó ese día → <see cref="RolloverOutcome.Untouched"/> (nunca se penaliza dos veces).</item>
@@ -89,7 +90,8 @@ namespace Pelican4Ever.Core.Players
             bool isOnline,
             bool isEarlyRiser = false,
             bool isAgentHost = false,
-            bool isInHome = false)
+            bool isInHome = false,
+            bool hasResidence = true)
         {
             if (player.RestedOnGameDay == endingGameDay)
                 return RolloverOutcome.Rested;
@@ -99,6 +101,9 @@ namespace Pelican4Ever.Core.Players
 
             if (isEarlyRiser)
                 return RolloverOutcome.Rested;
+
+            if (!hasResidence && !isAgentHost)
+                return RolloverOutcome.Untouched;
 
             if (isAgentHost && player.LastActiveGameDay != endingGameDay)
                 return RolloverOutcome.Untouched;

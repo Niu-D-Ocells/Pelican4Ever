@@ -8,7 +8,7 @@
   "dialog.understood": "Understood",
   "furnace_unlock.learned": "You learned how to craft a Furnace!",
   "recipe_fallback.learned": "You learned how to craft {{recipe}}.",
-  "plaza.welcome": "Welcome to Central Plaza! Walk to a free entrance, or follow the western path to the bridges, to start your own farm. Type /residencias to see which ones are free.",
+  "plaza.welcome": "Welcome to Central Plaza! Walk to a free entrance, or follow the western path to the bridges, to start your own farm. Type /doors (or /residencias) to see which ones are free.",
   "residence.claim.need_pairing": "Enter your invitation code before starting a farm.",
   "residence.claim.already_owner": "You already have a farm: {{description}}. Each farmer can only own one.",
   "residence.claim.confirm_question": "Start your farm here?\nFarm type: {{farmType}}.",
@@ -607,5 +607,14 @@
   "concurrency.occupancy_command_help": "See how crowded each place is (/aforo or /occupancy)",
   "concurrency.occupancy_disabled": "There's room for everyone, everywhere in this valley.",
   "concurrency.occupancy_empty": "It's quiet everywhere right now.",
-  "concurrency.occupancy_header": "How crowded each place is (the valley fits {{limit}} farmers):"
+  "concurrency.occupancy_header": "How crowded each place is (the valley fits {{limit}} farmers):",
+  "dialog.more_options": "More options...",
+  "dialog.previous_options": "Previous options",
+  "onboarding.quest.title": "Start your own farm",
+  "onboarding.quest.description": "Welcome to Pelican 4Ever! Walk to any free farm entrance on the edges of Central Plaza (north/south) or west across the bridge, and step onto the entrance to choose your farm type and settle down. You can also type /doors in chat to see which farms are free.",
+  "onboarding.quest.objective": "Visit a free farm entrance in Central Plaza or the bridges",
+  "onboarding.mail.title": "Welcome to Pelican 4Ever!",
+  "onboarding.mail.body": "Hello {{player}},^^Welcome to the valley! Every neighbor can claim their own farm.^^Walk to any free farm entrance on the north or south edges of Central Plaza, or follow the western path across the bridges, and step into the entrance to choose your farm type.^^You can also type /doors (or /residencias) in chat to see which farms are free.^^  - Pelican 4Ever",
+  "bed_logout.rejected_no_residence": "You can't sleep here because you don't have your own house yet. Walk to a free farm entrance in Central Plaza or across the bridges to start your farm.",
+  "bed_logout.rejected_not_own_bed": "This isn't your bed. You can only rest in the bed at your own house."
 }

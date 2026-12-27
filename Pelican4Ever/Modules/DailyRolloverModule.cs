@@ -146,8 +146,10 @@ namespace Pelican4Ever.Modules
                 bool isOnline = Game1.getOnlineFarmers().Any(f => f.UniqueMultiplayerID == record.UniqueMultiplayerID);
                 bool isAgentHost = farmer != null && farmer.IsMainPlayer && cfg.AgentHost;
                 bool isInHome = isAgentHost && farmer!.currentLocation is FarmHouse;
+                bool isHostPlayer = farmer != null && farmer.IsMainPlayer;
+                bool hasResidence = isHostPlayer || worldState.FindResidenceOf(record.UniqueMultiplayerID) != null;
                 bool isEarlyRiser = isOnline && SleepPolicy.IsEarlyRiser(record, endedDay, localNow, cfg.ParsedCalendarDayChangeTime, cfg.EarlyMorningGraceMinutes);
-                RolloverOutcome outcome = SleepPolicy.Evaluate(record, endedDay, isOnline, isEarlyRiser, isAgentHost, isInHome);
+                RolloverOutcome outcome = SleepPolicy.Evaluate(record, endedDay, isOnline, isEarlyRiser, isAgentHost, isInHome, hasResidence);
                 if (isAgentHost && isInHome && outcome == RolloverOutcome.Rested && record.RestedOnGameDay < endedDay)
                 {
                     record.RestedOnGameDay = endedDay;

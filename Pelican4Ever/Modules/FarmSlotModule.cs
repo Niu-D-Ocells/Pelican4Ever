@@ -641,6 +641,16 @@ namespace Pelican4Ever.Modules
                     }
                 });
             }
+            else if (e.NameWithoutLocale.IsEquivalentTo("Data/Mail"))
+            {
+                e.Edit(asset =>
+                {
+                    var data = asset.AsDictionary<string, string>().Data;
+                    string title = I18n.Get("onboarding.mail.title");
+                    string body = I18n.Get("onboarding.mail.body", new { player = Game1.player?.Name ?? string.Empty });
+                    data[OnboardingQuestLogic.WelcomeMailKey] = $"{body}[#]{title}";
+                });
+            }
         }
 
         public static (Point tile1, Point tile2) GetOpeningTiles(DoorModel door)
@@ -2715,15 +2725,7 @@ namespace Pelican4Ever.Modules
 
                     RemoveHostCabins(hostFarm);
 
-                    if (!welcomeNotified)
-                    {
-                        bool hasResidence = context.WorldState.FindResidenceOf(Game1.player.UniqueMultiplayerID) != null;
-                        if (!hasResidence)
-                        {
-                            welcomeNotified = true;
-                            Game1.addHUDMessage(new HUDMessage(I18n.Get("plaza.welcome"), HUDMessage.newQuest_type));
-                        }
-                    }
+                    SyncNewNeighborOnboarding();
                 }
 
                 EnsureLocationPortals(e.NewLocation);
@@ -2846,6 +2848,76 @@ namespace Pelican4Ever.Modules
             }
         }
 
+        private static void SyncNewNeighborOnboarding()
+        {
+            if (!Context.IsWorldReady || context == null || Game1.player == null)
+                return;
+            if (Game1.isWarping || Game1.globalFade || Game1.fadeToBlack || Game1.eventUp || Game1.activeClickableMenu != null)
+                return;
+
+            bool hasResidence = context.WorldState.FindResidenceOf(Game1.player.UniqueMultiplayerID) != null;
+
+            if (!welcomeNotified && !hasResidence)
+            {
+                bool canShowOnClient = !Context.IsMainPlayer
+                    && hostPlazaLayoutSynced
+                    && (Game1.currentLocation is Farm || Game1.currentLocation is FarmHouse);
+                bool canShowOnHost = Context.IsMainPlayer && Game1.currentLocation is Farm;
+                if (canShowOnClient || canShowOnHost)
+                {
+                    welcomeNotified = true;
+                    QuestionDialog.ShowCornerNotice(I18n.Get("plaza.welcome"));
+                }
+            }
+
+            if (!OnboardingQuestLogic.ShouldOfferOnboarding(
+                Context.IsMainPlayer,
+                Context.IsWorldReady,
+                hostPlazaLayoutSynced,
+                hasResidence))
+            {
+                if (hasResidence)
+                {
+                    var existing = Game1.player.questLog.FirstOrDefault(q => q?.id.Value == OnboardingQuestLogic.ClaimFarmQuestId);
+                    if (existing != null && !existing.completed.Value)
+                        existing.questComplete();
+                }
+                return;
+            }
+
+            if (!Game1.player.mailReceived.Contains(OnboardingQuestLogic.WelcomeMailKey)
+                && !Game1.player.mailbox.Contains(OnboardingQuestLogic.WelcomeMailKey))
+            {
+                Game1.player.mailbox.Add(OnboardingQuestLogic.WelcomeMailKey);
+            }
+
+            var quest = Game1.player.questLog.FirstOrDefault(q => q?.id.Value == OnboardingQuestLogic.ClaimFarmQuestId);
+            string title = I18n.Get("onboarding.quest.title");
+            string desc = I18n.Get("onboarding.quest.description");
+            string obj = I18n.Get("onboarding.quest.objective");
+            if (quest == null)
+            {
+                quest = new StardewValley.Quests.Quest
+                {
+                    questType = { Value = StardewValley.Quests.Quest.type_basic },
+                    id = { Value = OnboardingQuestLogic.ClaimFarmQuestId },
+                    questTitle = title,
+                    questDescription = desc,
+                    currentObjective = obj,
+                    canBeCancelled = { Value = false },
+                    showNew = { Value = true }
+                };
+                Game1.player.questLog.Add(quest);
+                Game1.dayTimeMoneyBox.questsDirty = true;
+            }
+            else if (!string.Equals(quest.questTitle, title, StringComparison.Ordinal))
+            {
+                quest.questTitle = title;
+                quest.questDescription = desc;
+                quest.currentObjective = obj;
+            }
+        }
+
         private void OnUpdateTicked(object? sender, UpdateTickedEventArgs e)
         {
             if (!Context.IsWorldReady || context == null)
@@ -2860,6 +2932,7 @@ namespace Pelican4Ever.Modules
                 EvictLocalPlayerIfUnauthorized();
 
             TickConcurrencyHostState();
+            SyncNewNeighborOnboarding();
 
             if (unclaimedCheckCooldown > 0)
             {
@@ -4344,7 +4417,10 @@ namespace Pelican4Ever.Modules
                 ghLoc.PublishOwnership(playerId, AccessPolicy.Locked);
             }
 
-            context.Monitor.Log($"[FarmSlotModule] Puerta {doorId} asignada con éxito a {playerId} (Granja: {slotId}, Tipo: {resolvedType}).", LogLevel.Info);
+            string remapTag = PlazaCatalogFormatter.IsSlotRemapped(doorId, slotId)
+                ? $" [Portal {doorId} -> {slotId}]"
+                : string.Empty;
+            context.Monitor.Log($"[FarmSlotModule] Puerta {doorId}{remapTag} asignada con éxito a {playerId} (Granja: {slotId}, Tipo: {resolvedType}).", LogLevel.Info);
             RefreshSlotLocationData();
 
             // Actualizar warps físicos continuos en la plaza
@@ -4866,8 +4942,8 @@ namespace Pelican4Ever.Modules
                     return;
                 }
 
-                // Puerta libre: submenú de elección de tipo de granja (TASK-602)
-                Response[] choices = new[]
+                // Puerta libre: submenú paginado de elección de tipo de granja (TASK-602 / #64)
+                Response[] farmTypeChoices = new[]
                 {
                     new Response("Standard", I18n.Get("farm_template.Standard")),
                     new Response("Foraging", I18n.Get("farm_template.Foraging")),
@@ -4876,13 +4952,12 @@ namespace Pelican4Ever.Modules
                     new Response("Combat", I18n.Get("farm_template.Combat")),
                     new Response("FourCorners", I18n.Get("farm_template.FourCorners")),
                     new Response("Ranching", I18n.Get("farm_template.Ranching")),
-                    new Response("Beach", I18n.Get("farm_template.Beach")),
-                    new Response("Cancel", I18n.Get("dialog.cancel"))
+                    new Response("Beach", I18n.Get("farm_template.Beach"))
                 };
 
-                QuestionDialog.Ask(
+                QuestionDialog.AskPaged(
                     I18n.Get("residence.claim.choose_farm_type", new { description = GetDoorDescription(door) }),
-                    choices,
+                    farmTypeChoices,
                     (who, whichAnswer) =>
                     {
                         if (whichAnswer == "Cancel")
@@ -5112,16 +5187,11 @@ namespace Pelican4Ever.Modules
             foreach (Farmer online in Game1.getOnlineFarmers().Where(f => f.UniqueMultiplayerID != myId && !door.Friends.Contains(f.UniqueMultiplayerID)).OrderBy(f => f.Name))
                 choices.Add(new Response($"Add_{online.UniqueMultiplayerID}", I18n.Get("residence.friends.add", new { name = online.Name })));
 
-            // El cuadro de preguntas no tiene scroll
-            if (choices.Count > 8)
-                choices = choices.Take(8).ToList();
-            choices.Add(new Response("Cancel", I18n.Get("dialog.cancel")));
-
             string question = door.Friends.Count == 0
                 ? I18n.Get("residence.friends.no_friends")
                 : I18n.Get("residence.friends.has_friends", new { count = door.Friends.Count });
 
-            QuestionDialog.Ask(question, choices.ToArray(), (who, whichAnswer) =>
+            QuestionDialog.AskPaged(question, choices, (who, whichAnswer) =>
             {
                 bool add;
                 string idText;

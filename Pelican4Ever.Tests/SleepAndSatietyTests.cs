@@ -164,6 +164,28 @@ public class SleepPolicyTests
     }
 
     [Fact]
+    public void HomelessNewNeighbor_IsUntouchedAtRollover()
+    {
+        var neighbor = new PlayerRecord { LastActiveGameDay = Today, RestedOnGameDay = -1 };
+
+        RolloverOutcome outcome = SleepPolicy.Evaluate(
+            neighbor, Today, isOnline: false, isEarlyRiser: false, isAgentHost: false, isInHome: false, hasResidence: false);
+
+        Assert.Equal(RolloverOutcome.Untouched, outcome);
+    }
+
+    [Fact]
+    public void HomelessNewNeighbor_OnlineAtRollover_IsUntouched()
+    {
+        var neighbor = new PlayerRecord { LastActiveGameDay = Today, RestedOnGameDay = -1 };
+
+        RolloverOutcome outcome = SleepPolicy.Evaluate(
+            neighbor, Today, isOnline: true, isEarlyRiser: false, isAgentHost: false, isInHome: false, hasResidence: false);
+
+        Assert.Equal(RolloverOutcome.Untouched, outcome);
+    }
+
+    [Fact]
     public void AgentHost_ActiveOutsideHome_IsPenalizedOnEnergyWithoutGoldFee()
     {
         var host = new PlayerRecord { LastActiveGameDay = Today, RestedOnGameDay = Today - 1 };

@@ -490,8 +490,11 @@ namespace Pelican4Ever.Modules
                 BedFurniture? bed = BedFurniture.GetBedAtTile(home, tile.X, tile.Y);
                 if (!canSleepHere || bed == null || bed.bedType == BedFurniture.BedType.Child)
                 {
-                    context.Monitor.Log($"[BedLogoutModule] Descanso rechazado para {playerId}: cama no válida en su residencia.", LogLevel.Warn);
-                    SendBedLogoutResult(playerId, requestId!, false);
+                    string? reasonCode = !canSleepHere
+                        ? (residence == null ? "no_residence" : "not_own_bed")
+                        : null;
+                    context.Monitor.Log($"[BedLogoutModule] Descanso rechazado para {playerId}: {(reasonCode ?? "cama no válida en su residencia")}.", LogLevel.Warn);
+                    SendBedLogoutResult(playerId, requestId!, false, reasonCode);
                     return;
                 }
 
@@ -541,7 +544,7 @@ namespace Pelican4Ever.Modules
                 if (result.Accepted)
                     DisconnectAfterRest();
                 else
-                    ShowRestRejected();
+                    ShowRestRejected(result.ReasonCode);
             }
             else if (e.Type == OfflineRecoveryMessageType)
             {
@@ -869,15 +872,31 @@ namespace Pelican4Ever.Modules
             }, 5000);
         }
 
-        private static void SendBedLogoutResult(long playerId, string requestId, bool accepted)
+        private static void SendBedLogoutResult(long playerId, string requestId, bool accepted, string? reasonCode = null)
         {
             if (context != null)
-                context.Helper.Multiplayer.SendMessage(new BedLogoutResult { RequestId = requestId, Accepted = accepted },
+                context.Helper.Multiplayer.SendMessage(
+                    new BedLogoutResult { RequestId = requestId, Accepted = accepted, ReasonCode = reasonCode },
                     BedLogoutResultMessageType, new[] { context.Manifest.UniqueID }, new[] { playerId });
         }
 
-        private static void ShowRestRejected() =>
-            Game1.addHUDMessage(new HUDMessage(I18n.Get("bed_logout.rejected"), HUDMessage.error_type));
+        private static void ShowRestRejected(string? reasonCode = null)
+        {
+            string key = reasonCode switch
+            {
+                "no_residence" => "bed_logout.rejected_no_residence",
+                "not_own_bed" => "bed_logout.rejected_not_own_bed",
+                _ => "bed_logout.rejected"
+            };
+
+            if (reasonCode is "no_residence" or "not_own_bed")
+            {
+                QuestionDialog.ShowCornerNotice(I18n.Get(key), durationMs: 9000f);
+                return;
+            }
+
+            Game1.addHUDMessage(new HUDMessage(I18n.Get(key), HUDMessage.error_type));
+        }
 
         private static void DisconnectAfterRest()
         {
@@ -894,6 +913,7 @@ namespace Pelican4Ever.Modules
         {
             public string RequestId { get; set; } = string.Empty;
             public bool Accepted { get; set; }
+            public string? ReasonCode { get; set; }
         }
 
         public sealed class OfflineRecoveryPayload
