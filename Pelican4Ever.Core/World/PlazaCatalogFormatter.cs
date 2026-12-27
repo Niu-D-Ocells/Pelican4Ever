@@ -16,7 +16,11 @@ namespace Pelican4Ever.Core.World
         bool IsClaimed,
         string? OwnerName,
         string? FarmType
-    );
+    )
+    {
+        /// <summary>Nombre del inquilino activo cuando la granja está compartida, o null.</summary>
+        public string? TenantName { get; init; }
+    }
 
     /// <summary>
     /// Helper puro en Core para el filtrado, nombrado amigable y formateo de residencias
@@ -108,14 +112,14 @@ namespace Pelican4Ever.Core.World
         public static IReadOnlyList<CatalogEntry> BuildCatalogEntries(
             IEnumerable<DoorSpec> doors,
             int farmSlotCount,
-            Func<string, (bool isClaimed, string? ownerName, string? farmType, string? description)> statusLookup)
+            Func<string, (bool isClaimed, string? ownerName, string? tenantName, string? farmType, string? description)> statusLookup)
         {
             var activeDoors = FilterActiveDoors(doors, farmSlotCount);
             var entries = new List<CatalogEntry>(activeDoors.Count);
 
             foreach (var d in activeDoors)
             {
-                var (isClaimed, ownerName, farmType, desc) = statusLookup(d.DoorId);
+                var (isClaimed, ownerName, tenantName, farmType, desc) = statusLookup(d.DoorId);
                 string locDisp = GetLocationDisplayName(d.LocationName);
                 string resolvedDesc = GetDoorDescription(d.DoorId, desc, d.DefaultSlotId);
                 entries.Add(new CatalogEntry(
@@ -129,10 +133,21 @@ namespace Pelican4Ever.Core.World
                     isClaimed,
                     ownerName,
                     farmType
-                ));
+                )
+                {
+                    TenantName = tenantName
+                });
             }
 
             return entries;
+        }
+
+        private static string FormatSharedOwners(string owner, string? tenantName)
+        {
+            if (string.IsNullOrWhiteSpace(tenantName))
+                return owner;
+
+            return CoreI18n.Get("catalog.shared_owners", new { owner, tenant = tenantName });
         }
 
         public static string FormatChatLine(CatalogEntry entry)
@@ -152,7 +167,7 @@ namespace Pelican4Ever.Core.World
             return CoreI18n.Get("catalog.occupied", new
             {
                 door = entry.DoorId,
-                owner,
+                owner = FormatSharedOwners(owner, entry.TenantName),
                 location = entry.LocationDisplayName,
                 x = entry.TileX,
                 y = entry.TileY
@@ -172,7 +187,7 @@ namespace Pelican4Ever.Core.World
                 lines.Add(CoreI18n.Get("catalog.summary_line", new
                 {
                     door = entry.DoorId,
-                    owner,
+                    owner = FormatSharedOwners(owner, entry.TenantName),
                     type,
                     location = entry.LocationDisplayName
                 }));
@@ -200,8 +215,9 @@ namespace Pelican4Ever.Core.World
 
         public static string FormatConsoleLine(CatalogEntry entry)
         {
+            string ownerLabel = FormatSharedOwners(entry.OwnerName ?? "Vecino", entry.TenantName);
             string status = entry.IsClaimed
-                ? $"Ocupada por {entry.OwnerName ?? "Vecino"}{(string.IsNullOrEmpty(entry.FarmType) ? "" : $" ({entry.FarmType})")}"
+                ? $"Ocupada por {ownerLabel}{(string.IsNullOrEmpty(entry.FarmType) ? "" : $" ({entry.FarmType})")}"
                 : "LIBRE";
             string remapNote = IsSlotRemapped(entry.DoorId, entry.DefaultSlotId)
                 ? $" -> {entry.DefaultSlotId}"

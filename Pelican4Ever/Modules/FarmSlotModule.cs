@@ -197,6 +197,25 @@ namespace Pelican4Ever.Modules
         public static string GetDoorDescription(DoorModel door)
             => PlazaCatalogFormatter.GetDoorDescription(door.DoorId, door.Description, door.DefaultSlotId);
 
+        private static string? ResolveCatalogTenantName(DoorAssignment assignment, bool fallbackToId)
+        {
+            if (!assignment.TenantId.HasValue || assignment.TenantId.Value == 0)
+                return null;
+
+            long tenantId = assignment.TenantId.Value;
+            if (context != null && context.WorldState.Players.TryGetValue(tenantId, out PlayerRecord? rec)
+                && !string.IsNullOrWhiteSpace(rec.PlayerName))
+            {
+                return rec.PlayerName;
+            }
+
+            Farmer? farmer = Game1.GetPlayer(tenantId);
+            if (!string.IsNullOrWhiteSpace(farmer?.Name))
+                return farmer.Name;
+
+            return fallbackToId ? tenantId.ToString() : I18n.Get("common.neighbor");
+        }
+
         private void OnAssetRequested(object? sender, AssetRequestedEventArgs e)
         {
             // Inyectar huecos de granja en Data/Locations con su plantilla asignada
@@ -3861,6 +3880,7 @@ namespace Pelican4Ever.Modules
             {
                 bool isClaimed = context.WorldState.Doors.TryGetValue(doorId, out DoorAssignment? assignment);
                 string? owner = null;
+                string? tenant = null;
                 string? farmType = assignment?.FarmType;
                 if (isClaimed && assignment != null)
                 {
@@ -3868,9 +3888,10 @@ namespace Pelican4Ever.Modules
                         owner = rec.PlayerName;
                     else
                         owner = I18n.Get("common.neighbor");
+                    tenant = ResolveCatalogTenantName(assignment, fallbackToId: false);
                 }
                 var dModel = RegisteredDoors.FirstOrDefault(d => d.DoorId == doorId);
-                return (isClaimed, owner, farmType, dModel != null ? GetDoorDescription(dModel) : null);
+                return (isClaimed, owner, tenant, farmType, dModel != null ? GetDoorDescription(dModel) : null);
             });
 
             foreach (string line in PlazaCatalogFormatter.FormatChatSummary(entries))
@@ -3897,6 +3918,7 @@ namespace Pelican4Ever.Modules
             {
                 bool isClaimed = context.WorldState.Doors.TryGetValue(doorId, out DoorAssignment? assignment);
                 string? owner = null;
+                string? tenant = null;
                 string? farmType = assignment?.FarmType;
                 if (isClaimed && assignment != null)
                 {
@@ -3904,9 +3926,10 @@ namespace Pelican4Ever.Modules
                         owner = rec.PlayerName;
                     else
                         owner = assignment.OwnerId.ToString();
+                    tenant = ResolveCatalogTenantName(assignment, fallbackToId: true);
                 }
                 var dModel = RegisteredDoors.FirstOrDefault(d => d.DoorId == doorId);
-                return (isClaimed, owner, farmType, dModel != null ? GetDoorDescription(dModel) : null);
+                return (isClaimed, owner, tenant, farmType, dModel != null ? GetDoorDescription(dModel) : null);
             });
 
             context.Monitor.Log($"=== RESIDENCIAS EN LA PLAZA CENTRAL ({entries.Count} activas para FarmSlotCount={slotCount}) ===", LogLevel.Info);

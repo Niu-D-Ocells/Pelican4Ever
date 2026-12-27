@@ -175,6 +175,7 @@
   "catalog.prompt_walk": "已有主人：{{occupied}}。空闲：{{free}}。走到空闲的入口即可建立你的农场。",
   "catalog.free": "空闲：{{desc}}",
   "catalog.occupied": "{{owner}}的农场：{{location}}",
+  "catalog.shared_owners": "{{owner}} + {{tenant}}（房客）",
   "catalog.summary_line": "{{owner}}{{type}} - {{location}}",
   "catalog.summary_count": "已有主人：{{occupied}}。空闲：{{free}}。",
   "catalog.none_occupied": "还没有人在这里安家。",

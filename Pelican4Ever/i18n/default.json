@@ -175,6 +175,7 @@
   "catalog.prompt_walk": "Farms taken: {{occupied}}. Still free: {{free}}. Walk to a free entrance to start yours.",
   "catalog.free": "Free: {{desc}}",
   "catalog.occupied": "{{owner}}'s farm: {{location}}",
+  "catalog.shared_owners": "{{owner}} + {{tenant}} (tenant)",
   "catalog.summary_line": "{{owner}}{{type}} - {{location}}",
   "catalog.summary_count": "Farms taken: {{occupied}}. Still free: {{free}}.",
   "catalog.none_occupied": "No one has settled here yet.",
