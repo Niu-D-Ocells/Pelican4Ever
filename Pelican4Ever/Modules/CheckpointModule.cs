@@ -237,22 +237,32 @@ namespace Pelican4Ever.Modules
         {
             if (!Context.IsWorldReady || !Context.IsMainPlayer)
             {
-                context.Monitor.Log("[Checkpoint] Hace falta una partida cargada y ser el host.", LogLevel.Warn);
+                RejectManual("Hace falta una partida cargada y ser el host.");
                 return;
             }
             if (save != null || pendingStartUtc != null || skillSyncDeadlineUtc != null)
             {
-                context.Monitor.Log("[Checkpoint] Ya hay un checkpoint en marcha.", LogLevel.Warn);
+                RejectManual("Ya hay un checkpoint en marcha.");
                 return;
             }
 
             CheckpointDecision decision = Decide(manual: true);
             if (!decision.Run)
             {
-                context.Monitor.Log($"[Checkpoint] No se lanza: {Describe(decision.Reason)}.", LogLevel.Warn);
+                RejectManual($"No se lanza: {Describe(decision.Reason)}.");
                 return;
             }
             Schedule(manual: true);
+        }
+
+        /// <summary>
+        /// Rechaza un <c>p4e_checkpoint_now</c>: escribe el motivo en el registro y, si llegó por la API, lo devuelve como
+        /// fallo (<see cref="RemoteCommandRunner"/>).
+        /// </summary>
+        private void RejectManual(string reason)
+        {
+            context.Monitor.Log($"[Checkpoint] {reason}", LogLevel.Warn);
+            RemoteCommandRunner.Reject(reason);
         }
 
         private void OnOneSecondUpdateTicked(object? sender, OneSecondUpdateTickedEventArgs e)

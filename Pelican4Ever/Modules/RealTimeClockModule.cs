@@ -123,7 +123,14 @@ namespace Pelican4Ever.Modules
         {
             string arg = string.Join(" ", args);
             bool applied = AdjustTime(arg, out string message);
-            context?.Monitor.Log(message, applied || string.IsNullOrWhiteSpace(arg) ? LogLevel.Info : LogLevel.Warn);
+            if (applied || string.IsNullOrWhiteSpace(arg))
+            {
+                context?.Monitor.Log(message, LogLevel.Info);
+                return;
+            }
+
+            context?.Monitor.Log(message, LogLevel.Warn);
+            RemoteCommandRunner.Reject(message);
         }
 
         public static bool AdjustTime(string input, out string message)
