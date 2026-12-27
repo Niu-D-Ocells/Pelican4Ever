@@ -21,6 +21,19 @@ namespace Pelican4Ever.Core.World
     /// <summary>Clima que fija <c>p4e_weather</c>.</summary>
     public enum FarmTestWeather { Sun, Rain, Storm }
 
+    /// <summary>Fecha que fija <c>p4e_date</c>: índice de estación vanilla (0 primavera … 3 invierno), día y año.</summary>
+    public readonly record struct FarmTestDate(int SeasonIndex, string SeasonKey, int Day, int Year)
+    {
+        /// <summary>Días desde el día 1 de primavera del año 1 (0), como <c>WorldDate.TotalDays</c>.</summary>
+        public int TotalDays => (Year - 1) * 112 + SeasonIndex * 28 + (Day - 1);
+    }
+
+    /// <summary>Valor que fijan <c>p4e_energy</c>/<c>p4e_health</c>: un número o la barra llena.</summary>
+    public readonly record struct FarmTestVital(bool Full, int Value);
+
+    /// <summary>Fase que fija <c>p4e_crop</c>: una fase numérica o el cultivo listo para cosechar.</summary>
+    public readonly record struct FarmTestCropPhase(bool Ready, int Phase);
+
     /// <summary>Análisis de argumentos de los comandos de prueba de residencias (TASK-607).</summary>
     public static class FarmTestCommandLogic
     {
@@ -150,6 +163,162 @@ namespace Pelican4Ever.Core.World
             FarmTestWeather.Storm => "Storm",
             _ => "Sun",
         };
+
+        /// <summary>Claves de estación vanilla en orden (primavera … invierno).</summary>
+        public static readonly string[] SeasonKeys = { "spring", "summer", "fall", "winter" };
+
+        /// <summary>
+        /// Interpreta la fecha de <c>p4e_date &lt;season&gt; &lt;day&gt; [year]</c>. La estación admite la clave
+        /// vanilla y el nombre en español; sin año se conserva <paramref name="currentYear"/>.
+        /// </summary>
+        public static bool TryParseDate(string? seasonText, string? dayText, string? yearText, int currentYear, out FarmTestDate date)
+        {
+            date = default;
+            int seasonIndex = ParseSeasonIndex(seasonText);
+            if (seasonIndex < 0)
+                return false;
+            if (!TryParseCount(dayText, fallback: 0, min: 1, max: 28, out int day) || dayText == null)
+                return false;
+
+            int year = currentYear;
+            if (!string.IsNullOrWhiteSpace(yearText)
+                && (!int.TryParse(yearText.Trim(), NumberStyles.None, CultureInfo.InvariantCulture, out year) || year < 1 || year > 999))
+                return false;
+            if (year < 1)
+                return false;
+
+            date = new FarmTestDate(seasonIndex, SeasonKeys[seasonIndex], day, year);
+            return true;
+        }
+
+        /// <summary>Índice de estación (0–3) por clave vanilla o nombre en español; -1 si no se reconoce.</summary>
+        public static int ParseSeasonIndex(string? text)
+        {
+            if (string.IsNullOrWhiteSpace(text))
+                return -1;
+
+            return text.Trim().ToLowerInvariant() switch
+            {
+                "spring" or "primavera" => 0,
+                "summer" or "verano" => 1,
+                "fall" or "autumn" or "otoño" or "otono" => 2,
+                "winter" or "invierno" => 3,
+                _ => -1,
+            };
+        }
+
+        /// <summary>
+        /// Interpreta el valor de <c>p4e_energy</c>/<c>p4e_health</c>: <c>full</c> (o <c>lleno</c>/<c>llena</c>)
+        /// o un entero no negativo. El recorte al máximo del jugador lo hace el módulo.
+        /// </summary>
+        public static bool TryParseVital(string? text, out FarmTestVital vital)
+        {
+            vital = default;
+            if (string.IsNullOrWhiteSpace(text))
+                return false;
+
+            string value = text.Trim();
+            if (value.Equals("full", StringComparison.OrdinalIgnoreCase)
+                || value.Equals("lleno", StringComparison.OrdinalIgnoreCase)
+                || value.Equals("llena", StringComparison.OrdinalIgnoreCase))
+            {
+                vital = new FarmTestVital(Full: true, Value: 0);
+                return true;
+            }
+
+            if (!int.TryParse(value, NumberStyles.None, CultureInfo.InvariantCulture, out int number) || number > 100000)
+                return false;
+
+            vital = new FarmTestVital(Full: false, Value: number);
+            return true;
+        }
+
+        /// <summary>
+        /// Valida un id de correo para <c>p4e_mail</c>: un solo token de letras, dígitos, <c>_</c>, <c>-</c> o
+        /// <c>.</c> (ids vanilla y de mods), sin prefijos internos de difusión (<c>%</c>).
+        /// </summary>
+        public static bool TryParseMailId(string? text, out string mailId)
+        {
+            mailId = string.Empty;
+            if (string.IsNullOrWhiteSpace(text))
+                return false;
+
+            string value = text.Trim();
+            if (value.Length > 128 || value[0] is '.' or '-' or '_')
+                return false;
+            foreach (char c in value)
+            {
+                if (!char.IsLetterOrDigit(c) && c is not ('_' or '-' or '.'))
+                    return false;
+            }
+
+            mailId = value;
+            return true;
+        }
+
+        /// <summary>Lee una casilla <c>&lt;x&gt; &lt;y&gt;</c> no negativa; el módulo comprueba los límites del mapa.</summary>
+        public static bool TryParseTile(string? xText, string? yText, out int x, out int y)
+        {
+            x = 0;
+            y = 0;
+            return TryParseCoordinate(xText, out x) && TryParseCoordinate(yText, out y);
+        }
+
+        private static bool TryParseCoordinate(string? text, out int value)
+        {
+            value = 0;
+            return !string.IsNullOrWhiteSpace(text)
+                && int.TryParse(text.Trim(), NumberStyles.None, CultureInfo.InvariantCulture, out value)
+                && value <= 10000;
+        }
+
+        /// <summary>
+        /// Normaliza el id de semilla de <c>p4e_crop</c>: acepta <c>472</c> y <c>(O)472</c> y devuelve el id sin
+        /// cualificar que espera el constructor de <c>Crop</c>. No comprueba que la semilla exista.
+        /// </summary>
+        public static bool TryParseSeedId(string? text, out string seedId)
+        {
+            seedId = string.Empty;
+            if (string.IsNullOrWhiteSpace(text))
+                return false;
+
+            string value = text.Trim();
+            if (value.StartsWith("(O)", StringComparison.OrdinalIgnoreCase))
+                value = value.Substring(3);
+            if (value.Length == 0 || value.Length > 64)
+                return false;
+            foreach (char c in value)
+            {
+                if (!char.IsLetterOrDigit(c) && c is not ('_' or '-' or '.'))
+                    return false;
+            }
+
+            seedId = value;
+            return true;
+        }
+
+        /// <summary>Interpreta la fase de <c>p4e_crop</c>: un entero no negativo o <c>ready</c> (listo para cosechar).</summary>
+        public static bool TryParseCropPhase(string? text, out FarmTestCropPhase phase)
+        {
+            phase = default;
+            if (string.IsNullOrWhiteSpace(text))
+                return false;
+
+            string value = text.Trim();
+            if (value.Equals("ready", StringComparison.OrdinalIgnoreCase)
+                || value.Equals("full", StringComparison.OrdinalIgnoreCase)
+                || value.Equals("maduro", StringComparison.OrdinalIgnoreCase))
+            {
+                phase = new FarmTestCropPhase(Ready: true, Phase: 0);
+                return true;
+            }
+
+            if (!int.TryParse(value, NumberStyles.None, CultureInfo.InvariantCulture, out int number) || number > 100)
+                return false;
+
+            phase = new FarmTestCropPhase(Ready: false, Phase: number);
+            return true;
+        }
 
         private static bool TryParseEnum<T>(string? text, out T value) where T : struct, Enum
         {

@@ -28,15 +28,21 @@ namespace Pelican4Ever.Modules
     /// Comandos de prueba de residencias para el host (TASK-607): fundar con un tipo, teletransportar a sus entradas,
     /// inspeccionar, forzar apariciones, rayos y clima, y fijar niveles de habilidad. Solo funcionan con
     /// <c>EnableTestCommands</c> activado; cada uso queda en la consola y en el registro de sucesos.
+    /// Los comandos de escenario de la issue #68 (fecha, correo, energía/salud, teletransporte fino y cultivo)
+    /// viven aquí también para que el canal <c>p4e_test_cmd.txt</c> los acepte igual que el resto de la tabla.
     /// </summary>
     /// <remarks>
-    /// Como en <see cref="DebugGiveModule"/>, cada cliente es dueño de su <see cref="Farmer"/>: el teletransporte y el
-    /// nivel de un jugador conectado se envían a su cliente, que solo acepta órdenes del host.
+    /// Como en <see cref="DebugGiveModule"/>, cada cliente es dueño de su <see cref="Farmer"/>: el teletransporte, el
+    /// nivel, el correo y la energía/salud de un jugador conectado se envían a su cliente, que solo acepta órdenes
+    /// del host. Un cliente anterior a estos comandos ignorará el mensaje de correo/energía (sin confirmación);
+    /// son comandos de laboratorio del host, no protocolo de juego, y no elevan el suelo de cliente.
     /// </remarks>
     public sealed class FarmTestCommandsModule : IModule
     {
         private const string MsgWarp = "FarmTest.Warp";
         private const string MsgSkill = "FarmTest.Skill";
+        private const string MsgMail = "FarmTest.Mail";
+        private const string MsgVital = "FarmTest.Vital";
         private const string MsgResult = "FarmTest.Result";
 
         private static FarmTestCommandsModule? instance;
@@ -62,6 +68,12 @@ namespace Pelican4Ever.Modules
             ("p4e_play_event", "Inicia un evento vanilla por id saltando precondiciones y eventsSeen: p4e_play_event <eventId>", (m, a) => m.OnPlayEvent(a)),
             ("p4e_animal_probe", "Diagnostica la selección del ataque animal: edificios, puerta, vivos, animales y tirada del día.", (m, a) => m.OnAnimalProbe(a)),
             ("p4e_main_coop", "Construye un gallinero en la granja principal con gallinas y, opcionalmente, ids de más para el ataque animal: p4e_main_coop [exceso 0..50] [trim]", (m, a) => m.OnMainCoop(a)),
+            ("p4e_date", "Fija la fecha sin rollover (no crece cultivos ni entrega correo; el calendario real puede realinearla): p4e_date <spring|summer|fall|winter> <1-28> [año]", (m, a) => m.OnDate(a)),
+            ("p4e_mail", "Añade una carta al buzón ahora mismo (no mailForTomorrow): p4e_mail <mailId> [jugador]", (m, a) => m.OnMail(a)),
+            ("p4e_energy", "Fija la energía de un jugador: p4e_energy <n|full> [jugador]", (m, a) => m.OnVital(a, isHealth: false)),
+            ("p4e_health", "Fija la salud de un jugador: p4e_health <n|full> [jugador]", (m, a) => m.OnVital(a, isHealth: true)),
+            ("p4e_tp", "Teletransporte fino a una casilla: p4e_tp <location|host|hueco> <x> <y> [jugador]", (m, a) => m.OnTeleportTile(a)),
+            ("p4e_crop", "Arar, plantar y regar en una casilla libre de una granja: p4e_crop <location|host|hueco> <x> <y> <seedId> <fase|ready>", (m, a) => m.OnCrop(a)),
         };
 
         public void Register(ModContext ctx)
@@ -742,6 +754,205 @@ namespace Pelican4Ever.Modules
             Done("p4e_skill", ApplySkill(player, skill, level));
         }
 
+        /// <summary>
+        /// Fija la fecha del mundo sin ejecutar el rollover: no hay <c>DayStarted</c>, ni crecimiento, ni correo,
+        /// ni consecuencias de sueño. Es un atajo de escenario; en producción el calendario se deriva de la fecha
+        /// real (<c>CalendarEpoch</c>), así que el próximo rollover o catch-up puede realinear la partida.
+        /// </summary>
+        private void OnDate(string[] args)
+        {
+            if (args.Length < 2 || args.Length > 3
+                || !FarmTestCommandLogic.TryParseDate(args[0], args[1], args.ElementAtOrDefault(2), Game1.year, out FarmTestDate date))
+            {
+                Say("Uso: p4e_date <spring|summer|fall|winter> <1-28> [año]", LogLevel.Warn);
+                return;
+            }
+
+            string before = $"{Game1.Date} (TotalDays {Game1.Date.TotalDays})";
+            var season = (Season)date.SeasonIndex;
+            Game1.Date.Year = date.Year;
+            Game1.Date.Season = season;
+            Game1.Date.DayOfMonth = date.Day;
+            // Los estáticos de Game1 son la vista que leen clima, festivales y horarios; Date es la replicada.
+            Game1.year = date.Year;
+            Game1.season = season;
+            Game1.dayOfMonth = date.Day;
+            Game1.stats.DaysPlayed = (uint)(date.TotalDays + 1);
+            try { Game1.setGraphicsForSeason(onLoad: false); }
+            catch (Exception ex) { context.Monitor.Log($"[FarmTest] setGraphicsForSeason tras p4e_date: {ex.Message}", LogLevel.Warn); }
+
+            Done("p4e_date",
+                $"Fecha: {before} -> {Game1.Date} (TotalDays {Game1.Date.TotalDays}). Sin rollover: no crece nada ni se entrega correo; el calendario real puede realinearla en el próximo rollover.");
+        }
+
+        private void OnMail(string[] args)
+        {
+            if (args.Length < 1 || !FarmTestCommandLogic.TryParseMailId(args[0], out string mailId))
+            {
+                Say("Uso: p4e_mail <mailId> [jugador]  (p. ej. p4e_mail spring_2_1)", LogLevel.Warn);
+                return;
+            }
+
+            Farmer? player = ResolvePlayer(args.Skip(1).ToArray());
+            if (player == null)
+                return;
+
+            if (IsRemoteOnline(player))
+            {
+                Send(player, MsgMail, new MailPayload { MailId = mailId });
+                Say($"Orden de correo enviada a {player.Name}: {mailId}; esperando confirmación...", LogLevel.Info);
+                return;
+            }
+
+            Done("p4e_mail", ApplyMail(player, mailId));
+        }
+
+        private void OnVital(string[] args, bool isHealth)
+        {
+            string command = isHealth ? "p4e_health" : "p4e_energy";
+            if (args.Length < 1 || !FarmTestCommandLogic.TryParseVital(args[0], out FarmTestVital vital))
+            {
+                Say($"Uso: {command} <n|full> [jugador]", LogLevel.Warn);
+                return;
+            }
+
+            Farmer? player = ResolvePlayer(args.Skip(1).ToArray());
+            if (player == null)
+                return;
+
+            var payload = new VitalPayload { IsHealth = isHealth, Full = vital.Full, Value = vital.Value };
+            if (IsRemoteOnline(player))
+            {
+                Send(player, MsgVital, payload);
+                Say($"Orden enviada al cliente de {player.Name}; esperando confirmación...", LogLevel.Info);
+                return;
+            }
+
+            Done(command, ApplyVital(player, payload));
+        }
+
+        /// <summary>Teletransporte fino a una casilla concreta de cualquier ubicación cargada (o residencia por hueco).</summary>
+        private void OnTeleportTile(string[] args)
+        {
+            if (args.Length < 3 || !FarmTestCommandLogic.TryParseTile(args[1], args[2], out int x, out int y))
+            {
+                Say("Uso: p4e_tp <location|host|hueco> <x> <y> [jugador]", LogLevel.Warn);
+                return;
+            }
+
+            GameLocation? location = ResolveLocation(args[0]);
+            if (location == null)
+            {
+                Say($"Ubicación no encontrada o no cargada: '{args[0]}'.", LogLevel.Warn);
+                return;
+            }
+            if (!IsTileInBounds(location, x, y, out string bounds))
+            {
+                Say($"Casilla ({x}, {y}) fuera de {location.NameOrUniqueName} ({bounds}).", LogLevel.Warn);
+                return;
+            }
+
+            Farmer? player = ResolvePlayer(args.Skip(3).ToArray());
+            if (player == null)
+                return;
+
+            string note = TilePassableNote(location, x, y);
+            var payload = new WarpPayload { Location = location.NameOrUniqueName, X = x, Y = y, Facing = player.FacingDirection };
+            if (IsRemoteOnline(player))
+            {
+                Send(player, MsgWarp, payload);
+                Say($"Orden de teletransporte enviada a {player.Name}: {payload.Location} ({x}, {y}).{note}", LogLevel.Info);
+                return;
+            }
+            if (!player.IsLocalPlayer)
+            {
+                Say($"{player.Name} no está conectado.", LogLevel.Warn);
+                return;
+            }
+
+            string from = $"{player.currentLocation?.NameOrUniqueName ?? "?"} ({player.TilePoint.X}, {player.TilePoint.Y})";
+            using (FarmSlotModule.BeginForcedEntryOrigin(LocationEntryOrigin.AdminTeleport))
+            {
+                Game1.warpFarmer(payload.Location, x, y, payload.Facing);
+            }
+            Done("p4e_tp", $"{player.Name}: {from} -> {payload.Location} ({x}, {y}).{note}");
+        }
+
+        /// <summary>
+        /// Arar + plantar + regar en bloque, solo en granjas (principal, residencias y anexos) y solo sobre
+        /// casillas libres o tierra arada: nunca borra objetos, árboles ni edificios. Un cultivo existente
+        /// en la casilla sí se sustituye, para poder repetir el escenario.
+        /// </summary>
+        private void OnCrop(string[] args)
+        {
+            if (args.Length != 5
+                || !FarmTestCommandLogic.TryParseTile(args[1], args[2], out int x, out int y)
+                || !FarmTestCommandLogic.TryParseSeedId(args[3], out string seedId)
+                || !FarmTestCommandLogic.TryParseCropPhase(args[4], out FarmTestCropPhase phase))
+            {
+                Say("Uso: p4e_crop <location|host|hueco> <x> <y> <seedId> <fase|ready>  (p. ej. p4e_crop Farm 64 15 472 ready)", LogLevel.Warn);
+                return;
+            }
+
+            GameLocation? location = ResolveLocation(args[0]);
+            if (location == null)
+            {
+                Say($"Ubicación no encontrada o no cargada: '{args[0]}'.", LogLevel.Warn);
+                return;
+            }
+            if (location is not Farm farm)
+            {
+                Say($"p4e_crop solo planta en granjas; {location.NameOrUniqueName} no lo es.", LogLevel.Warn);
+                return;
+            }
+            if (!IsTileInBounds(farm, x, y, out string bounds))
+            {
+                Say($"Casilla ({x}, {y}) fuera de {farm.NameOrUniqueName} ({bounds}).", LogLevel.Warn);
+                return;
+            }
+
+            var tile = new Vector2(x, y);
+            if (farm.objects.ContainsKey(tile))
+            {
+                Say($"Casilla ({x}, {y}) de {farm.NameOrUniqueName} ocupada por un objeto; no se toca.", LogLevel.Warn);
+                return;
+            }
+            if (farm.terrainFeatures.TryGetValue(tile, out TerrainFeature? existing) && existing is not HoeDirt)
+            {
+                Say($"Casilla ({x}, {y}) de {farm.NameOrUniqueName} ocupada por {existing.GetType().Name}; no se toca.", LogLevel.Warn);
+                return;
+            }
+
+            var crop = new Crop(seedId, x, y, farm);
+            if (crop.phaseDays.Count == 0 || string.IsNullOrEmpty(crop.indexOfHarvest.Value) || crop.indexOfHarvest.Value == "-1")
+            {
+                Say($"Semilla desconocida o sin cultivo asociado: '{args[3]}'.", LogLevel.Warn);
+                return;
+            }
+
+            string before = existing is HoeDirt oldDirt
+                ? oldDirt.crop != null ? $"cultivo {oldDirt.crop.indexOfHarvest.Value} fase {oldDirt.crop.currentPhase.Value}" : "tierra arada vacía"
+                : "casilla libre";
+
+            int lastPhase = crop.phaseDays.Count - 1;
+            if (phase.Ready || phase.Phase >= lastPhase)
+            {
+                crop.growCompletely();
+            }
+            else
+            {
+                crop.currentPhase.Value = phase.Phase;
+                crop.dayOfCurrentPhase.Value = 0;
+            }
+
+            var dirt = new HoeDirt(HoeDirt.watered, farm);
+            dirt.crop = crop;
+            farm.terrainFeatures[tile] = dirt;
+
+            Done("p4e_crop",
+                $"{farm.NameOrUniqueName} ({x}, {y}): {before} -> semilla {seedId}, cosecha {crop.indexOfHarvest.Value}, fase {crop.currentPhase.Value}/{lastPhase}{(phase.Ready || phase.Phase >= lastPhase ? " (listo)" : string.Empty)}, tierra regada.");
+        }
+
         // ---------- Mensajes ----------
 
         private void Send(Farmer player, string type, object payload)
@@ -773,6 +984,28 @@ namespace Pelican4Ever.Modules
                     SkillPayload p = e.ReadAs<SkillPayload>();
                     string result;
                     try { result = ApplySkill(Game1.player, p.Skill, p.Level); }
+                    catch (Exception ex) { result = $"Error en el cliente de {Game1.player.Name}: {ex.Message}"; }
+                    Game1.addHUDMessage(new HUDMessage(result, HUDMessage.newQuest_type));
+                    Reply(result);
+                    break;
+                }
+
+                case MsgMail when fromHost:
+                {
+                    MailPayload p = e.ReadAs<MailPayload>();
+                    string result;
+                    try { result = ApplyMail(Game1.player, p.MailId); }
+                    catch (Exception ex) { result = $"Error en el cliente de {Game1.player.Name}: {ex.Message}"; }
+                    Game1.addHUDMessage(new HUDMessage(result, HUDMessage.newQuest_type));
+                    Reply(result);
+                    break;
+                }
+
+                case MsgVital when fromHost:
+                {
+                    VitalPayload p = e.ReadAs<VitalPayload>();
+                    string result;
+                    try { result = ApplyVital(Game1.player, p); }
                     catch (Exception ex) { result = $"Error en el cliente de {Game1.player.Name}: {ex.Message}"; }
                     Game1.addHUDMessage(new HUDMessage(result, HUDMessage.newQuest_type));
                     Reply(result);
@@ -813,6 +1046,86 @@ namespace Pelican4Ever.Modules
             }
             player.experiencePoints[skill] = FarmTestCommandLogic.ExperienceForLevel(level);
             return $"{player.Name}: {FarmTestCommandLogic.SkillNames[skill]} = {level} ({player.experiencePoints[skill]} XP; sin profesiones nuevas).";
+        }
+
+        /// <summary>
+        /// Añade la carta al buzón ahora mismo, aunque ya conste como recibida (para repetir el escenario de
+        /// lectura); si ya está en el buzón no la duplica. No valida contra <c>Data/mail</c>: los ids de mods
+        /// pueden vivir fuera, y una carta desconocida se verá al abrirla.
+        /// </summary>
+        private static string ApplyMail(Farmer player, string mailId)
+        {
+            int before = player.mailbox.Count;
+            if (player.mailbox.Contains(mailId))
+                return $"{player.Name}: '{mailId}' ya estaba en el buzón ({before} cartas).";
+
+            bool alreadyReceived = player.mailReceived.Contains(mailId);
+            player.mailbox.Add(mailId);
+            return $"{player.Name}: carta '{mailId}' al buzón ({before} -> {player.mailbox.Count}){(alreadyReceived ? "; ya constaba como recibida" : string.Empty)}.";
+        }
+
+        private static string ApplyVital(Farmer player, VitalPayload payload)
+        {
+            if (payload.IsHealth)
+            {
+                int beforeHealth = player.health;
+                int targetHealth = payload.Full ? player.maxHealth : Math.Clamp(payload.Value, 0, player.maxHealth);
+                player.health = targetHealth;
+                return $"{player.Name}: salud {beforeHealth} -> {player.health}/{player.maxHealth}.";
+            }
+
+            float beforeStamina = player.Stamina;
+            float targetStamina = payload.Full ? player.MaxStamina : Math.Clamp(payload.Value, 0, player.MaxStamina);
+            player.Stamina = targetStamina;
+            player.exhausted.Value = player.Stamina <= 0f;
+            return $"{player.Name}: energía {beforeStamina:0} -> {player.Stamina:0}/{player.MaxStamina}{(player.exhausted.Value ? " (agotado)" : string.Empty)}.";
+        }
+
+        /// <summary>
+        /// Resuelve una ubicación por nombre exacto, por hueco de residencia (<c>host</c>, <c>03</c>, <c>03/North</c>)
+        /// o por nombre sin distinguir mayúsculas entre las ubicaciones cargadas. No crea residencias sin fundar.
+        /// </summary>
+        private GameLocation? ResolveLocation(string text)
+        {
+            GameLocation? location = Game1.getLocationFromName(text);
+            if (location != null)
+                return location;
+
+            if (FarmTestCommandLogic.TryParseTarget(text, out FarmTestTarget target)
+                && TryGetFarm(target, out Farm? farm, out _))
+                return farm;
+
+            return Game1.locations?.FirstOrDefault(l =>
+                string.Equals(l.NameOrUniqueName, text, StringComparison.OrdinalIgnoreCase)
+                || string.Equals(l.Name, text, StringComparison.OrdinalIgnoreCase));
+        }
+
+        private static bool IsTileInBounds(GameLocation location, int x, int y, out string bounds)
+        {
+            var layer = location.map?.Layers.FirstOrDefault();
+            if (layer == null)
+            {
+                bounds = "sin mapa cargado";
+                return false;
+            }
+
+            bounds = $"{layer.LayerWidth}x{layer.LayerHeight}";
+            return x >= 0 && y >= 0 && x < layer.LayerWidth && y < layer.LayerHeight;
+        }
+
+        /// <summary>Aviso si la casilla no es transitable; el teletransporte se hace igual (puertas y mostradores).</summary>
+        private static string TilePassableNote(GameLocation location, int x, int y)
+        {
+            try
+            {
+                return location.isTilePassable(new Vector2(x, y))
+                    ? string.Empty
+                    : " Ojo: la casilla no es transitable.";
+            }
+            catch
+            {
+                return string.Empty;
+            }
         }
 
         /// <summary>Cajas de suministros como las crea Farm.DayUpdate en la playa: (O)922-924 con fragilidad 2 sobre casillas BeachSpawn.</summary>
@@ -1047,6 +1360,18 @@ namespace Pelican4Ever.Modules
         {
             public int Skill { get; set; }
             public int Level { get; set; }
+        }
+
+        public sealed class MailPayload
+        {
+            public string MailId { get; set; } = string.Empty;
+        }
+
+        public sealed class VitalPayload
+        {
+            public bool IsHealth { get; set; }
+            public bool Full { get; set; }
+            public int Value { get; set; }
         }
 
         public sealed class ResultPayload
