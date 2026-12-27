@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Text;
 using System.Text.RegularExpressions;
 using Pelican4Ever.Core.Players;
 using Pelican4Ever.Core.Time;
@@ -49,7 +50,16 @@ namespace Pelican4Ever.Core.Admin
         public const int MaxOutputLines = 40;
         public const int MaxOutputLineLength = 300;
 
-        private static readonly Regex ArgPattern = new("^[-A-Za-z0-9_.@:+=]{1,64}$", RegexOptions.Compiled);
+        /// <summary>
+        /// Letras de cualquier alfabeto (los nombres de jugador llevan tildes y eñes), cifras ASCII y <c>. _ - + = @ :</c>.
+        /// Se restan las «letras» Unicode que se ven como un espacio o unas comillas: los modificadores
+        /// <c>U+02B0–U+02FF</c> y los rellenos invisibles del hangul. <c>\z</c> y no <c>$</c>, que admitiría un salto de
+        /// línea final.
+        /// </summary>
+        private static readonly Regex ArgPattern = new(
+            @"\A[-_.@:+=0-9\p{L}-[\u02B0-\u02FF\u115F\u1160\u3164\uFFA0]]{1,64}\z",
+            RegexOptions.Compiled | RegexOptions.CultureInvariant);
+
         private static readonly string[] Seasons = { "spring", "summer", "fall", "winter" };
 
         public static readonly IReadOnlyList<RemoteCommandSpec> Commands = new List<RemoteCommandSpec>
@@ -80,6 +90,23 @@ namespace Pelican4Ever.Core.Admin
         public static RemoteCommandSpec? Find(string? name) =>
             Commands.FirstOrDefault(c => string.Equals(c.Name, name?.Trim(), StringComparison.OrdinalIgnoreCase));
 
+        /// <summary>
+        /// Deja un argumento como lo compara el juego: sin espacios en los extremos y con las tildes compuestas (NFC). Hay
+        /// clientes que envían «ó» como «o» más una tilde suelta, y así no coincidiría con el nombre guardado.
+        /// </summary>
+        public static string NormalizeArg(string? arg)
+        {
+            string trimmed = arg?.Trim() ?? string.Empty;
+            try
+            {
+                return trimmed.Normalize(NormalizationForm.FormC);
+            }
+            catch (ArgumentException)
+            {
+                return trimmed; // Unicode mal formado: lo rechaza Validate.
+            }
+        }
+
         /// <summary>Devuelve el motivo del rechazo o null si el comando y sus argumentos son válidos.</summary>
         public static string? Validate(string? name, IReadOnlyList<string>? args, out RemoteCommandSpec? spec)
         {
@@ -94,7 +121,7 @@ namespace Pelican4Ever.Core.Admin
             foreach (string arg in args)
             {
                 if (!ArgPattern.IsMatch(arg ?? string.Empty))
-                    return $"Argumento no válido '{arg}': solo letras, cifras y . _ - + = @ : (máx. {MaxArgLength}).";
+                    return $"Argumento no válido '{arg}': solo letras (también con tilde o eñe), cifras y . _ - + = @ : (máx. {MaxArgLength}).";
             }
 
             return spec.Check?.Invoke(args);
@@ -119,6 +146,62 @@ namespace Pelican4Ever.Core.Admin
             if (!int.TryParse(args[1], out int from) || !int.TryParse(args[2], out int to) || from is < 1 or > 28 || to is < 1 or > 28)
                 return "Los días deben ser números entre 1 y 28.";
             return null;
+        }
+    }
+
+    /// <summary>El juego no aplicó un comando. <see cref="Exception.Message"/> es el motivo, tal cual para quien lo invocó.</summary>
+    public sealed class RemoteCommandRejectedException : Exception
+    {
+        public RemoteCommandRejectedException(string reason) : base(reason)
+        {
+        }
+    }
+
+    /// <summary>
+    /// Ejecuta el manejador de un comando de consola por la API. Los manejadores son <c>void</c>: el que no puede aplicar
+    /// lo pedido debe llamar a <see cref="Reject"/>, porque un aviso en el registro seguido de <c>return</c> llega al
+    /// operador como un éxito.
+    /// </summary>
+    public static class RemoteCommandRunner
+    {
+        /// <summary>
+        /// Ejecuta <paramref name="handler"/> recogiendo su salida. Devuelve false, con el motivo en
+        /// <paramref name="error"/>, si el comando se rechaza o lanza una excepción; ninguna se propaga.
+        /// </summary>
+        /// <param name="onUnexpected">Aviso de una excepción que no es un rechazo, para registrarla.</param>
+        public static bool Run(Action handler, out IReadOnlyList<string> output, out string? error, Action<Exception>? onUnexpected = null)
+        {
+            error = null;
+            using (RemoteCommandOutput.Begin())
+            {
+                try
+                {
+                    handler();
+                }
+                catch (RemoteCommandRejectedException ex)
+                {
+                    error = ex.Message;
+                }
+                catch (Exception ex)
+                {
+                    onUnexpected?.Invoke(ex);
+                    error = $"{ex.GetType().Name}: {ex.Message}";
+                }
+
+                output = RemoteCommandOutput.Snapshot();
+            }
+
+            return error == null;
+        }
+
+        /// <summary>
+        /// Señala que el comando en curso no se aplicó. En una ejecución remota lo interrumpe; desde la consola de SMAPI
+        /// no hace nada, así que quien llama debe escribir el motivo en el registro y terminar con <c>return</c>.
+        /// </summary>
+        public static void Reject(string reason)
+        {
+            if (RemoteCommandOutput.IsCapturing)
+                throw new RemoteCommandRejectedException(reason);
         }
     }
 

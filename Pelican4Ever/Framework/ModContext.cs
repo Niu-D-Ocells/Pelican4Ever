@@ -69,7 +69,7 @@ namespace Pelican4Ever.Framework
 
         /// <summary>
         /// Ejecuta un comando registrado con <see cref="AddCommand"/> y recoge lo que escribe en el registro. Debe llamarse
-        /// desde el hilo del juego. Una excepción del comando no se propaga: se devuelve como fallo.
+        /// desde el hilo del juego. Un rechazo o una excepción del comando no se propagan: se devuelven como fallo.
         /// </summary>
         public bool TryRunRemote(string name, string[] args, out IReadOnlyList<string> output, out string? error)
         {
@@ -81,22 +81,11 @@ namespace Pelican4Ever.Framework
                 return false;
             }
 
-            using (RemoteCommandOutput.Begin())
-            {
-                try
-                {
-                    callback(name, args);
-                }
-                catch (Exception ex)
-                {
-                    Monitor.Log($"[RemoteCommand] {name} falló: {ex}", LogLevel.Error);
-                    error = $"{ex.GetType().Name}: {ex.Message}";
-                }
-
-                output = RemoteCommandOutput.Snapshot();
-            }
-
-            return error == null;
+            return RemoteCommandRunner.Run(
+                () => callback(name, args),
+                out output,
+                out error,
+                ex => Monitor.Log($"[RemoteCommand] {name} falló: {ex}", LogLevel.Error));
         }
 
         public ModContext(IModHelper helper, IMonitor monitor, IManifest manifest, ServerConfig config, Harmony harmony)

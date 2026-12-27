@@ -1369,7 +1369,7 @@ namespace Pelican4Ever.Modules
         private HostCommandResultDto RunRemoteCommandOnMainThread(HostCommandRequestDto body)
         {
             var result = new HostCommandResultDto { Command = body.Command?.Trim() ?? string.Empty };
-            List<string> args = (body.Args ?? new List<string>()).Select(a => a?.Trim() ?? string.Empty).ToList();
+            List<string> args = (body.Args ?? new List<string>()).Select(RemoteCommandCatalog.NormalizeArg).ToList();
 
             string? rejection = RemoteCommandCatalog.Validate(result.Command, args, out RemoteCommandSpec? spec);
             if (spec != null)
