@@ -160,6 +160,14 @@ namespace Pelican4Ever.Core.Networking
         /// <c>BedLogoutResult.ReasonCode</c> es opcional y retrocompatible, la exención de rollover sin residencia solo
         /// corre en el host y el resto son mejoras locales de UI/UX y consola (<c>#61</c>–<c>#64</c>, <c>#66</c>).
         /// </para>
+        /// <para>
+        /// <b>Actualización v0.7.3 (compilación con #66 y #75):</b> se mantiene en <c>0.7.2</c>. Exenciones auditadas
+        /// (<c>--audit-safe</c>): <c>GameClock.cs</c> y <c>RealTimeClockModule.cs</c> solo cambian el formato del reloj
+        /// visible del HUD (<c>GetDisplayTimeOfDay</c> y el texto de <c>DayTimeMoneyBox.draw</c>) sin alterar
+        /// <c>GameClock.Read</c>, los ticks de 10 minutos, el protocolo ni el mundo; <c>PlazaCatalogFormatter.cs</c>,
+        /// <c>FarmSlotModule.cs</c> y <c>FallbackTranslationProvider.cs</c> solo añaden el alias de texto de una granja
+        /// reasignada. <see cref="ProtocolRevision"/> sigue en <c>"2"</c>.
+        /// </para>
         /// </summary>
         public static readonly SemVer MinCompatibleClientVersion = new(0, 7, 2);
 
