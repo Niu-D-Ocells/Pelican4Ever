@@ -112,4 +112,137 @@ public class FarmTestCommandLogicTests
         Assert.Equal("Storm", FarmTestCommandLogic.VanillaWeatherId(weather));
         Assert.Equal("Sun", FarmTestCommandLogic.VanillaWeatherId(FarmTestWeather.Sun));
     }
+
+    [Theory]
+    [InlineData("spring", "1", null, 1, "spring", 1, 1, 0)]
+    [InlineData("summer", "21", null, 1, "summer", 21, 1, 48)]
+    [InlineData("FALL", "28", "2", 1, "fall", 28, 2, 195)]
+    [InlineData("invierno", "5", null, 3, "winter", 5, 3, 312)]
+    [InlineData("otoño", "13", "1", 9, "fall", 13, 1, 68)]
+    [InlineData("autumn", "2", null, 1, "fall", 2, 1, 57)]
+    public void TryParseDate_AcceptsSeasonsAndDefaultsToCurrentYear(
+        string season, string day, string? year, int currentYear,
+        string expectedKey, int expectedDay, int expectedYear, int expectedTotalDays)
+    {
+        Assert.True(FarmTestCommandLogic.TryParseDate(season, day, year, currentYear, out FarmTestDate date));
+        Assert.Equal(expectedKey, date.SeasonKey);
+        Assert.Equal(expectedDay, date.Day);
+        Assert.Equal(expectedYear, date.Year);
+        Assert.Equal(expectedTotalDays, date.TotalDays);
+    }
+
+    [Theory]
+    [InlineData("spring", "0", null)]
+    [InlineData("spring", "29", null)]
+    [InlineData("spring", "x", null)]
+    [InlineData("spring", null, null)]
+    [InlineData("monsoon", "1", null)]
+    [InlineData(null, "1", null)]
+    [InlineData("spring", "1", "0")]
+    [InlineData("spring", "1", "-1")]
+    [InlineData("spring", "1", "1000")]
+    public void TryParseDate_RejectsInvalidDates(string? season, string? day, string? year)
+    {
+        Assert.False(FarmTestCommandLogic.TryParseDate(season, day, year, currentYear: 1, out _));
+    }
+
+    [Theory]
+    [InlineData("full", true, 0)]
+    [InlineData("FULL", true, 0)]
+    [InlineData("llena", true, 0)]
+    [InlineData("0", false, 0)]
+    [InlineData("42", false, 42)]
+    public void TryParseVital_AcceptsFullAndNumbers(string text, bool full, int value)
+    {
+        Assert.True(FarmTestCommandLogic.TryParseVital(text, out FarmTestVital vital));
+        Assert.Equal(full, vital.Full);
+        Assert.Equal(value, vital.Value);
+    }
+
+    [Theory]
+    [InlineData(null)]
+    [InlineData("")]
+    [InlineData("-5")]
+    [InlineData("1.5")]
+    [InlineData("mucho")]
+    public void TryParseVital_RejectsInvalidValues(string? text)
+    {
+        Assert.False(FarmTestCommandLogic.TryParseVital(text, out _));
+    }
+
+    [Theory]
+    [InlineData("spring_2_1", "spring_2_1")]
+    [InlineData("ccDoorUnlock", "ccDoorUnlock")]
+    [InlineData("Pelican4Ever_WelcomeNeighbor", "Pelican4Ever_WelcomeNeighbor")]
+    [InlineData("mod.mail-1", "mod.mail-1")]
+    public void TryParseMailId_AcceptsVanillaAndModIds(string text, string expected)
+    {
+        Assert.True(FarmTestCommandLogic.TryParseMailId(text, out string mailId));
+        Assert.Equal(expected, mailId);
+    }
+
+    [Theory]
+    [InlineData(null)]
+    [InlineData("")]
+    [InlineData("con espacios")]
+    [InlineData("%broadcast")]
+    [InlineData("id/con/barra")]
+    [InlineData("_empiezaMal")]
+    public void TryParseMailId_RejectsInvalidIds(string? text)
+    {
+        Assert.False(FarmTestCommandLogic.TryParseMailId(text, out _));
+    }
+
+    [Fact]
+    public void TryParseTile_AcceptsNonNegativeCoordinatesOnly()
+    {
+        Assert.True(FarmTestCommandLogic.TryParseTile("64", "15", out int x, out int y));
+        Assert.Equal(64, x);
+        Assert.Equal(15, y);
+        Assert.False(FarmTestCommandLogic.TryParseTile("-1", "15", out _, out _));
+        Assert.False(FarmTestCommandLogic.TryParseTile("64", null, out _, out _));
+        Assert.False(FarmTestCommandLogic.TryParseTile("x", "15", out _, out _));
+    }
+
+    [Theory]
+    [InlineData("472", "472")]
+    [InlineData("(O)472", "472")]
+    [InlineData("(o)297", "297")]
+    [InlineData("BlueJazzSeeds", "BlueJazzSeeds")]
+    public void TryParseSeedId_StripsObjectQualifier(string text, string expected)
+    {
+        Assert.True(FarmTestCommandLogic.TryParseSeedId(text, out string seedId));
+        Assert.Equal(expected, seedId);
+    }
+
+    [Theory]
+    [InlineData(null)]
+    [InlineData("")]
+    [InlineData("(BC)9")]
+    [InlineData("con espacios")]
+    public void TryParseSeedId_RejectsInvalidIds(string? text)
+    {
+        Assert.False(FarmTestCommandLogic.TryParseSeedId(text, out _));
+    }
+
+    [Theory]
+    [InlineData("ready", true, 0)]
+    [InlineData("maduro", true, 0)]
+    [InlineData("0", false, 0)]
+    [InlineData("3", false, 3)]
+    public void TryParseCropPhase_AcceptsReadyAndNumbers(string text, bool ready, int phase)
+    {
+        Assert.True(FarmTestCommandLogic.TryParseCropPhase(text, out FarmTestCropPhase parsed));
+        Assert.Equal(ready, parsed.Ready);
+        Assert.Equal(phase, parsed.Phase);
+    }
+
+    [Theory]
+    [InlineData(null)]
+    [InlineData("-1")]
+    [InlineData("crecido")]
+    public void TryParseCropPhase_RejectsInvalidPhases(string? text)
+    {
+        Assert.False(FarmTestCommandLogic.TryParseCropPhase(text, out _));
+    }
 }
