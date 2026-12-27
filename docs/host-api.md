@@ -436,7 +436,7 @@ Este desafío autentica la identidad del dispositivo y el acceso a la ranura de 
 
 ### `POST /api/v1/host/command`
 
-Ejecuta **en el hilo del juego** un comando de esa lista y devuelve lo que escribe en el registro de SMAPI mientras se ejecuta (hasta 40 líneas de 300 caracteres; lo que emita más tarde, en otros ticks, no entra). Valida el comando, el número de argumentos y su alfabeto (`A-Z a-z 0-9 . _ - @ :`, máx. 64 para huellas SHA-256) y exige una partida cargada. Todo intento, aceptado o rechazado, deja un suceso `host.command`.
+Ejecuta **en el hilo del juego** un comando de esa lista y devuelve lo que escribe en el registro de SMAPI mientras se ejecuta (hasta 40 líneas de 300 caracteres; lo que emita más tarde, en otros ticks, no entra). Valida el comando, el número de argumentos y su alfabeto (letras de cualquier idioma, tildes y eñes incluidas, `0-9` y `. _ - + = @ :`; máx. 64 para huellas SHA-256; ni espacios, ni comillas, ni saltos de línea o caracteres de control) y exige una partida cargada. Todo intento, aceptado o rechazado, deja un suceso `host.command`.
 
 **Cuerpo de petición (`HostCommandRequestDto`):**
 ```json
@@ -460,6 +460,8 @@ Ejecuta **en el hilo del juego** un comando de esa lista y devuelve lo que escri
 ```
 
 Un comando no permitido o con argumentos no válidos devuelve `Ok: false` con el motivo en `Message` y no se ejecuta.
+
+Los comandos de emparejamiento, posesión y admisión (`p4e_pair_*`, `p4e_device_*`, `p4e_claim_*`, `p4e_migrate_player`, `p4e_probation_*`, `p4e_blacklist_remove`) devuelven también `Ok: false`, con el motivo en `Message`, cuando se ejecutan pero el juego no aplica lo pedido: por ejemplo, un `p4e_pair_approve` sin una conexión ECDSA de esa huella en los últimos 15 minutos o un `p4e_pair_revoke` que no encuentra a nadie. En ese caso no cambian nada del emparejamiento.
 
 ### `GET /api/v1/host/render`
 

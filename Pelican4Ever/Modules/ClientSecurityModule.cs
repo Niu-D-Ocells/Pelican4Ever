@@ -289,7 +289,7 @@ namespace Pelican4Ever.Modules
 
             if (!Context.IsMainPlayer)
             {
-                context.Monitor.Log("Este comando solo puede ejecutarse en el Host.", LogLevel.Warn);
+                FailCommand("Este comando solo puede ejecutarse en el Host.");
                 return;
             }
 
@@ -322,13 +322,13 @@ namespace Pelican4Ever.Modules
 
             if (!Context.IsMainPlayer)
             {
-                context.Monitor.Log("Este comando solo puede ejecutarse en el Host.", LogLevel.Warn);
+                FailCommand("Este comando solo puede ejecutarse en el Host.");
                 return;
             }
 
             if (args.Length == 0)
             {
-                context.Monitor.Log("Uso: p4e_claim_reset <nombre_o_id>", LogLevel.Warn);
+                FailCommand("Uso: p4e_claim_reset <nombre_o_id>");
                 return;
             }
 
@@ -348,7 +348,7 @@ namespace Pelican4Ever.Modules
 
             if (found == null)
             {
-                context.Monitor.Log($"No se encontró ningún jugador registrado con '{target}'.", LogLevel.Error);
+                FailCommand($"No se encontró ningún jugador registrado con '{target}'.");
                 return;
             }
 
@@ -378,7 +378,7 @@ namespace Pelican4Ever.Modules
 
             if (!Context.IsMainPlayer)
             {
-                context.Monitor.Log("Este comando solo puede ejecutarse en el Host.", LogLevel.Warn);
+                FailCommand("Este comando solo puede ejecutarse en el Host.");
                 return;
             }
 
@@ -477,13 +477,13 @@ namespace Pelican4Ever.Modules
 
             if (!Context.IsMainPlayer)
             {
-                context.Monitor.Log("Este comando solo puede ejecutarse en el Host.", LogLevel.Warn);
+                FailCommand("Este comando solo puede ejecutarse en el Host.");
                 return;
             }
 
             if (args.Length == 0)
             {
-                context.Monitor.Log("Uso: p4e_pair_approve <huella> [alias_o_peon]", LogLevel.Warn);
+                FailCommand("Uso: p4e_pair_approve <huella> [alias_o_peon]");
                 return;
             }
 
@@ -517,7 +517,7 @@ namespace Pelican4Ever.Modules
 
                     if (!DeviceMigrationLogic.MigratePlayer(context.WorldState, target, secondArg, now, out AuthorizedDevice? dev, out PlayerRecord? rec, out string migMsg, observations))
                     {
-                        context.Monitor.Log(migMsg, LogLevel.Warn);
+                        FailCommand(migMsg);
                         return;
                     }
 
@@ -532,15 +532,13 @@ namespace Pelican4Ever.Modules
                     return;
                 }
 
-                context.Monitor.Log(
-                    $"No existe ningún peón llamado '{secondArg}' para migrar y no pudo aprobarse '{target}': {obsMsg}",
-                    LogLevel.Warn);
+                FailCommand($"No existe ningún peón llamado '{secondArg}' para migrar y no pudo aprobarse '{target}': {obsMsg}");
                 return;
             }
 
             if (!DeviceEnrollmentLogic.ApproveObservedDevice(context.WorldState, target, null, observations, now, out AuthorizedDevice? device, out string message))
             {
-                context.Monitor.Log(message, LogLevel.Warn);
+                FailCommand(message);
                 return;
             }
 
@@ -553,13 +551,13 @@ namespace Pelican4Ever.Modules
 
             if (!Context.IsMainPlayer)
             {
-                context.Monitor.Log("Este comando solo puede ejecutarse en el Host.", LogLevel.Warn);
+                FailCommand("Este comando solo puede ejecutarse en el Host.");
                 return;
             }
 
             if (args.Length < 2)
             {
-                context.Monitor.Log("Uso: p4e_migrate_player <huella_o_alias> <peon_o_nombre>", LogLevel.Warn);
+                FailCommand("Uso: p4e_migrate_player <huella_o_alias> <peon_o_nombre>");
                 return;
             }
 
@@ -568,7 +566,7 @@ namespace Pelican4Ever.Modules
             string? sidecarPath = GetPairingSidecarPath();
             if (string.IsNullOrEmpty(sidecarPath))
             {
-                context.Monitor.Log("[ClientSecurity] No hay una partida activa cargada con ruta en disco para migración.", LogLevel.Warn);
+                FailCommand("[ClientSecurity] No hay una partida activa cargada con ruta en disco para migración.");
                 return;
             }
 
@@ -577,7 +575,7 @@ namespace Pelican4Ever.Modules
             // 1. Respaldo verificable con suma SHA-256 antes de cualquier cambio
             if (!DeviceMigrationLogic.CreateVerifiableBackup(sidecarPath, context.WorldState, now, out VerifiableBackupResult? backup, out string? backupError))
             {
-                context.Monitor.Log($"[ClientSecurity] Error crítico al crear la copia de seguridad verificable previa a la migración: {backupError}", LogLevel.Error);
+                FailCommand($"[ClientSecurity] Error crítico al crear la copia de seguridad verificable previa a la migración: {backupError}");
                 return;
             }
 
@@ -587,7 +585,7 @@ namespace Pelican4Ever.Modules
             var observations = GetRecentUnpairedObservationsSnapshot(now);
             if (!DeviceMigrationLogic.MigratePlayer(context.WorldState, targetDevice, targetPlayer, now, out AuthorizedDevice? dev, out PlayerRecord? rec, out string message, observations))
             {
-                context.Monitor.Log(message, LogLevel.Warn);
+                FailCommand(message);
                 return;
             }
 
@@ -787,20 +785,20 @@ namespace Pelican4Ever.Modules
 
             if (!Context.IsMainPlayer)
             {
-                context.Monitor.Log("Este comando solo puede ejecutarse en el Host.", LogLevel.Warn);
+                FailCommand("Este comando solo puede ejecutarse en el Host.");
                 return;
             }
 
             if (args.Length == 0)
             {
-                context.Monitor.Log("Uso: p4e_pair_revoke <huella_alias_discord_o_id>", LogLevel.Warn);
+                FailCommand("Uso: p4e_pair_revoke <huella_alias_discord_o_id>");
                 return;
             }
 
             string target = string.Join(" ", args).Trim();
             if (!ClientPairingLogic.Revoke(context.WorldState, target, out List<long> affectedPlayerIds, out string summary))
             {
-                context.Monitor.Log(summary, LogLevel.Warn);
+                FailCommand(summary);
                 return;
             }
 
@@ -834,11 +832,14 @@ namespace Pelican4Ever.Modules
             context.Monitor.Log(summary, LogLevel.Info);
         }
 
+        /// <summary>
+        /// Rechaza el comando en curso: escribe el motivo en el registro y, si llegó por la API, lo devuelve como fallo.
+        /// Todo manejador que no aplique lo pedido debe salir por aquí (<see cref="RemoteCommandRunner"/>).
+        /// </summary>
         private static void FailCommand(string message)
         {
             context?.Monitor.Log(message, LogLevel.Warn);
-            if (RemoteCommandOutput.IsCapturing)
-                throw new InvalidOperationException(message);
+            RemoteCommandRunner.Reject(message);
         }
 
         private static void RecordUnpairedObservation(string fingerprint, byte[] pubKeySpki, string remoteIp, DateTimeOffset nowUtc)

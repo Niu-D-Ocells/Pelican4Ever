@@ -1,4 +1,8 @@
+using System.Text.RegularExpressions;
 using Pelican4Ever.Core.Admin;
+using Pelican4Ever.Core.Players;
+using Pelican4Ever.Core.Security;
+using Pelican4Ever.Core.World;
 using Xunit;
 
 namespace Pelican4Ever.Tests;
@@ -72,6 +76,77 @@ public class RemoteCommandsTests
     public void Arguments_AreRestrictedToASafeAlphabet(string arg, bool valid)
     {
         Assert.Equal(valid, Validate("p4e_claim_reset", arg) == null);
+    }
+
+    [Theory]
+    [InlineData("Begoña")]
+    [InlineData("Íñigo")]
+    [InlineData("Güell_2")]
+    [InlineData("Çelik")]
+    [InlineData("Ольга")]
+    [InlineData("小明")]
+    [InlineData("ルーシー")]
+    public void Arguments_AcceptLettersOfAnyAlphabet(string arg)
+    {
+        Assert.Null(Validate("p4e_pair_revoke", arg));
+        Assert.Null(Validate("p4e_pair_approve", "abcdef012345", arg));
+    }
+
+    [Theory]
+    [InlineData("Bego ña")]           // espacio
+    [InlineData("Bego\u00A0ña")]      // espacio duro
+    [InlineData("Bego\u2003ña")]      // espacio largo
+    [InlineData("Bego\u3000ña")]      // espacio ideográfico
+    [InlineData("Bego\u3164ña")]      // relleno hangul: letra invisible
+    [InlineData("Bego\u200Bña")]      // espacio de ancho cero
+    [InlineData("Bego\u202Eña")]      // inversión del sentido de lectura
+    [InlineData("Begoña\n")]          // salto final: «$» lo aceptaría
+    [InlineData("Bego\nña")]
+    [InlineData("Bego\rña")]
+    [InlineData("Bego\u2028ña")]      // separador de línea
+    [InlineData("Bego\tña")]
+    [InlineData("Bego\0ña")]
+    [InlineData("Bego\u001Bña")]
+    [InlineData("Bego\u0085ña")]
+    [InlineData("\"Begoña\"")]
+    [InlineData("'Begoña'")]
+    [InlineData("`Begoña`")]
+    [InlineData("«Begoña»")]
+    [InlineData("“Begoña”")]
+    [InlineData("Begoña\u02BC")]      // apóstrofo modificador: letra que parece comilla
+    [InlineData("Begoña;id")]
+    [InlineData("Begoña|id")]
+    [InlineData("Begoña&id")]
+    [InlineData("$Begoña")]
+    [InlineData("Begoña/..")]
+    [InlineData("Begoña\\")]
+    [InlineData("<Begoña>")]
+    public void Arguments_RejectSpacesQuotesControlsAndShellCharacters(string arg)
+    {
+        Assert.NotNull(Validate("p4e_pair_revoke", arg));
+    }
+
+    [Fact]
+    public void NormalizeArg_TrimsAndComposesAccents()
+    {
+        Assert.Equal("Begoña", RemoteCommandCatalog.NormalizeArg("  Begon\u0303a "));
+        Assert.Equal(string.Empty, RemoteCommandCatalog.NormalizeArg(null));
+
+        // Unicode mal formado: no lanza y Validate lo rechaza.
+        string broken = RemoteCommandCatalog.NormalizeArg("a" + (char)0xD800);
+        Assert.NotNull(Validate("p4e_pair_revoke", broken));
+    }
+
+    [Fact]
+    public void AccentedName_PassesValidationAndIsRevoked()
+    {
+        var state = new ServerWorldState();
+        state.Players[7] = new PlayerRecord { UniqueMultiplayerID = 7, PlayerName = "Begoña", OwnerToken = "token-de-prueba" };
+        string arg = RemoteCommandCatalog.NormalizeArg("begon\u0303a");
+
+        Assert.Null(Validate("p4e_pair_revoke", arg));
+        Assert.True(ClientPairingLogic.Revoke(state, arg, out List<long> affected, out _));
+        Assert.Equal(new long[] { 7 }, affected);
     }
 
     [Fact]
@@ -237,5 +312,125 @@ public class RemoteCommandsTests
             Assert.Equal(RemoteCommandCatalog.MaxOutputLines, lines.Count);
             Assert.All(lines, l => Assert.True(l.Length <= RemoteCommandCatalog.MaxOutputLineLength + 1));
         }
+    }
+
+    [Fact]
+    public void Runner_ReportsARejectionAsAFailureWithItsReason()
+    {
+        bool reachedEnd = false;
+        bool unexpected = false;
+
+        bool ok = RemoteCommandRunner.Run(
+            () =>
+            {
+                RemoteCommandOutput.Append("motivo del rechazo");
+                RemoteCommandRunner.Reject("motivo del rechazo");
+                reachedEnd = true;
+            },
+            out IReadOnlyList<string> output,
+            out string? error,
+            _ => unexpected = true);
+
+        Assert.False(ok);
+        Assert.Equal("motivo del rechazo", error);
+        Assert.Equal(new[] { "motivo del rechazo" }, output);
+        Assert.False(reachedEnd);
+        Assert.False(unexpected);
+        Assert.False(RemoteCommandOutput.IsCapturing);
+    }
+
+    [Fact]
+    public void Runner_ReportsSuccessAndUnexpectedExceptions()
+    {
+        Assert.True(RemoteCommandRunner.Run(() => RemoteCommandOutput.Append("hecho"), out var output, out string? error));
+        Assert.Null(error);
+        Assert.Equal(new[] { "hecho" }, output);
+
+        Exception? seen = null;
+        Assert.False(RemoteCommandRunner.Run(() => throw new InvalidOperationException("avería"), out _, out error, ex => seen = ex));
+        Assert.Equal("InvalidOperationException: avería", error);
+        Assert.IsType<InvalidOperationException>(seen);
+        Assert.False(RemoteCommandOutput.IsCapturing);
+    }
+
+    [Fact]
+    public void Reject_OutsideARemoteExecution_DoesNothing()
+    {
+        RemoteCommandRunner.Reject("desde la consola de SMAPI");
+    }
+
+    /// <summary>Aprobación sin observación ECDSA vigente, por los dos caminos de <c>p4e_pair_approve</c>.</summary>
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void RejectedApproval_ReturnsAnErrorWithTheReason(bool existingPlayer)
+    {
+        const string fingerprint = "abcdef012345";
+        var now = new DateTimeOffset(2026, 1, 1, 12, 0, 0, TimeSpan.Zero);
+        var state = new ServerWorldState();
+        state.Players[7] = new PlayerRecord { UniqueMultiplayerID = 7, PlayerName = "Begoña" };
+        var expired = new[]
+        {
+            new UnpairedHandshakeObservation
+            {
+                Fingerprint = fingerprint.PadRight(64, '0'),
+                PublicKeyBase64 = "AA==",
+                RemoteIp = "192.0.2.1",
+                ObservedAtUtc = now - ProbationAndBlacklistLogic.UnpairedObservationTtl - TimeSpan.FromSeconds(1)
+            }
+        };
+
+        bool ok = RemoteCommandRunner.Run(
+            () =>
+            {
+                string message;
+                bool applied = existingPlayer
+                    ? DeviceMigrationLogic.MigratePlayer(state, fingerprint, "Begoña", now, out _, out _, out message, expired)
+                    : DeviceEnrollmentLogic.ApproveObservedDevice(state, fingerprint, "alias", expired, now, out _, out message);
+                if (!applied)
+                    RemoteCommandRunner.Reject(message);
+            },
+            out _,
+            out string? error);
+
+        Assert.False(ok);
+        Assert.Contains(fingerprint, error);
+        Assert.Contains(existingPlayer ? "no ha completado el desafío" : "ninguna conexión ECDSA reciente", error);
+        Assert.Empty(state.AuthorizedDevices);
+    }
+
+    /// <summary>
+    /// El proyecto del mod no se puede cargar aquí (depende del juego), así que se vigila su fuente: ningún manejador de
+    /// emparejamiento puede escribir un aviso y salir con <c>return</c>, porque la API lo daría por bueno.
+    /// </summary>
+    [Fact]
+    public void PairingHandlers_NeverWarnAndReturnWithoutRejecting()
+    {
+        string source = File.ReadAllText(Path.Combine(FindRepoRoot(), "Pelican4Ever", "Modules", "ClientSecurityModule.cs"));
+        var handlers = Regex.Matches(source, @"\n        private void (OnConsole\w+)\(string command, string\[\] args\)\r?\n        \{(.*?)\n        \}", RegexOptions.Singleline);
+
+        string[] expected =
+        {
+            "OnConsoleClaimReset", "OnConsolePairApprove", "OnConsoleMigratePlayer",
+            "OnConsoleDeviceLink", "OnConsoleDeviceUnlink", "OnConsolePairRevoke"
+        };
+        Assert.Subset(handlers.Select(m => m.Groups[1].Value).ToHashSet(), expected.ToHashSet());
+
+        foreach (Match handler in handlers)
+        {
+            string body = handler.Groups[2].Value;
+            Assert.False(
+                Regex.IsMatch(body, @"LogLevel\.(Warn|Error)\);\s*return;"),
+                $"{handler.Groups[1].Value} avisa y sale sin FailCommand: la API devolvería Ok: true.");
+            Assert.Contains("FailCommand(", body);
+        }
+    }
+
+    private static string FindRepoRoot()
+    {
+        DirectoryInfo? dir = new(AppContext.BaseDirectory);
+        while (dir != null && !File.Exists(Path.Combine(dir.FullName, "Pelican4Ever.sln")))
+            dir = dir.Parent;
+        return dir?.FullName ?? throw new InvalidOperationException("No se encontró la raíz del repositorio.");
     }
 }
