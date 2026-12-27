@@ -482,6 +482,7 @@
   "farm_template.FourCorners.name": "四角农场",
   "farm_template.Ranching.name": "草原农场",
   "farm_template.Beach.name": "海滩农场",
+  "door.remapped_alias": "{{description}}（通往 {{number}} 号农场）",
   "door.Farm_Portal_01.description": "1 号农场，主农场西北侧",
   "door.Farm_Portal_02.description": "2 号农场，主农场东北侧",
   "door.Farm_Portal_03.description": "3 号农场，主农场西南侧",

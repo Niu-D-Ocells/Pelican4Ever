@@ -195,11 +195,7 @@ namespace Pelican4Ever.Modules
         }
 
         public static string GetDoorDescription(DoorModel door)
-        {
-            string key = $"door.{door.DoorId}.description";
-            string localized = I18n.Get(key);
-            return string.Equals(localized, key, StringComparison.OrdinalIgnoreCase) ? door.Description : localized;
-        }
+            => PlazaCatalogFormatter.GetDoorDescription(door.DoorId, door.Description, door.DefaultSlotId);
 
         private void OnAssetRequested(object? sender, AssetRequestedEventArgs e)
         {

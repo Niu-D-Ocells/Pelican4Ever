@@ -42,13 +42,34 @@ namespace Pelican4Ever.Core.World
         public static string GetFarmTypeName(string? farmType)
             => CoreI18n.Get($"farm_template.{FarmTemplateCatalog.GetTemplate(farmType).Id}.name");
 
-        public static string GetDoorDescription(string doorId, string? fallbackDescription = null)
+        public static string GetDoorDescription(string doorId, string? fallbackDescription = null, string? defaultSlotId = null)
         {
             string key = $"door.{doorId}.description";
             string localized = CoreI18n.Get(key);
-            return string.Equals(localized, key, StringComparison.OrdinalIgnoreCase)
+            string description = string.Equals(localized, key, StringComparison.OrdinalIgnoreCase)
                 ? (fallbackDescription ?? string.Empty)
                 : localized;
+            return FormatDoorDescription(description, doorId, defaultSlotId);
+        }
+
+        /// <summary>
+        /// Añade la parcela interna cuando el servidor reasigna un portal (<c>DoorSlotOverrides</c>):
+        /// así el número visible y el mapa que aparece en registros coinciden en el mismo texto.
+        /// </summary>
+        public static string FormatDoorDescription(string description, string? doorId, string? defaultSlotId)
+        {
+            if (!IsSlotRemapped(doorId, defaultSlotId))
+                return description;
+
+            int slotNumber = ExtractSlotNumber(defaultSlotId!);
+            if (slotNumber == int.MaxValue)
+                return description;
+
+            return CoreI18n.Get("door.remapped_alias", new
+            {
+                description,
+                number = slotNumber.ToString("D2")
+            });
         }
 
         public static int ExtractSlotNumber(string defaultSlotId)
@@ -96,7 +117,7 @@ namespace Pelican4Ever.Core.World
             {
                 var (isClaimed, ownerName, farmType, desc) = statusLookup(d.DoorId);
                 string locDisp = GetLocationDisplayName(d.LocationName);
-                string resolvedDesc = GetDoorDescription(d.DoorId, desc);
+                string resolvedDesc = GetDoorDescription(d.DoorId, desc, d.DefaultSlotId);
                 entries.Add(new CatalogEntry(
                     d.DoorId,
                     d.LocationName,
