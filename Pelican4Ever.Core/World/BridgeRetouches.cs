@@ -95,6 +95,11 @@ namespace Pelican4Ever.Core.World
             new("Buildings2", 30, 1, 330),
             new("Front", 1, 11, 140),
             new("Front", 2, 11, 140),
+            // #82: el paso oeste recorta dos columnas del árbol de Town sobre la valla.
+            new("AlwaysFront3", 0, 25, 783, "spring_town"),
+            new("AlwaysFront3", 1, 25, 784, "spring_town"),
+            new("AlwaysFront3", 0, 26, 815, "spring_town"),
+            new("AlwaysFront3", 1, 26, 816, "spring_town"),
         };
 
         /// <summary>

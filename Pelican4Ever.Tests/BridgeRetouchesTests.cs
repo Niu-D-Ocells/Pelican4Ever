@@ -6,7 +6,7 @@ namespace Pelican4Ever.Tests
 {
     public class BridgeRetouchesTests
     {
-        private static readonly string[] AllowedLayers = { "Back", "Buildings", "Buildings2", "Front", "AlwaysFront2" };
+        private static readonly string[] AllowedLayers = { "Back", "Buildings", "Buildings2", "Front", "AlwaysFront2", "AlwaysFront3" };
 
         [Fact]
         public void Retouches_StayInsideBridgeMapAndUseKnownLayers()
@@ -26,6 +26,14 @@ namespace Pelican4Ever.Tests
         public void Retouches_NeverDrawPathsMarkers()
         {
             Assert.DoesNotContain(BridgeRetouches.All, r => string.Equals(r.TileSheetId, "Paths", System.StringComparison.OrdinalIgnoreCase));
+        }
+
+        [Fact]
+        public void WestCanopy_MatchesSealedBridge()
+        {
+            for (int y = 25; y <= 26; y++)
+                for (int x = 0; x <= 1; x++)
+                    Assert.Contains(new BridgeRetouch("AlwaysFront3", x, y, 783 + x + 32 * (y - 25), "spring_town"), BridgeRetouches.Common);
         }
 
         [Fact]
