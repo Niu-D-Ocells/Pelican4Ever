@@ -18,7 +18,7 @@ Hechos verificados sobre el decompilado de Stardew Valley 1.6.15 y el código de
 4. **El saludo envía todos los peones.** `GameServer.sendAvailableFarmhands` serializa completo (`NetRef<Farmer>.WriteFull`) cada peón disponible y `Prefix_SendAvailableFarmhands` no filtra la lista. Con co-residencia (Épica 23) hay hasta dos cuentas por residencia: 64 residencias son hasta 128 peones por intento de conexión, además de exponer a cada cliente los personajes de todos.
 5. **La topología es una cadena única.** `HostPlazaLayout.Chain` describe Granja Host → `Pelican4Ever_Bridge_1..3` (`MaxBridges = 3`), y `doors.json` cataloga 16 portales.
 6. **Los puentes se registran con `AlwaysActive = true`** (`FarmSlotModule`, entrada de `Data/Locations`). `GameLocation.CanBuildHere` solo exige esa condición a las ubicaciones donde se construye, que son las granjas.
-7. **La red de vagonetas admite muchos destinos.** `GameLocation.MinecartTransport` muestra los destinos con `ShowPagedResponses` (5 por página).
+7. **La red de vagonetas admite muchos destinos.** `GameLocation.MinecartTransport` usa `ShowPagedResponses` con cinco destinos por página y navegación nativa «siguiente/anterior»; no se crea un menú propio. La lista del mod contiene como máximo 15 destinos de puente y el menú pagina también el resto de paradas de la red.
 
 ## Decisión
 
@@ -80,7 +80,7 @@ La plaza pasa de una cadena a un conjunto de **cadenas con ancla**:
 2. Con `FarmSlotCount ≤ 16` no hay gates ni puentes al este y `Maps/Town` no se modifica. Con `32` se abren los dos gates y los puentes `4..7` (dos por cadena). Con `64`, los puentes `4..15` (seis por cadena).
 3. Los gates se tallan editando `Maps/Town` en `AssetRequested` (edición, no sustitución) y escribiendo sus warps en la propiedad `Warp` del mapa, igual que los pasos de ADR-0005. Las casillas exactas se fijan con `MapStudio` y verificación BFS, y se anotan en este ADR como hallazgo empírico.
 4. Los puentes del este se generan con `MapCloneHelper.CreateBridgeMap`, el mismo generador verificado de los puentes `1..3`. El primer puente de cada cadena conecta con `Town` por su borde oeste; la cadena crece hacia el este.
-5. Cada puente del este tiene vagoneta en la red existente (`MinecartPlazaLogic`).
+5. Cada puente activo (`1..N`) tiene vagoneta en la red existente (`MinecartPlazaLogic`): el Puente 1 usa el destino de la Plaza y los puentes siguientes, incluidos todos los puentes occidentales 2 y 3, usan su propio identificador. El máximo admitido de 15 puentes limita los destinos añadidos por el mod; la acción de la vagoneta omite el puente actual para no ofrecerlo como destino.
 6. **Los puentes `4..15` se registran sin `AlwaysActive`.** Los puentes `1..3` se migran a la misma condición si la verificación no encuentra código que dependa de tenerlos sincronizados fuera de ellos.
 
 ### 7. Desescalado seguro
