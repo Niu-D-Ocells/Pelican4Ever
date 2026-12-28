@@ -29,6 +29,14 @@ namespace Pelican4Ever.Tests
         }
 
         [Fact]
+        public void GrassAtFormerRock_HasNoBlockingRetouch()
+        {
+            Assert.Contains(new BridgeRetouch("Back", 16, 13, 175), BridgeRetouches.Common);
+            Assert.DoesNotContain(BridgeRetouches.All, tile => tile.X == 16 && tile.Y == 13
+                && tile.Layer is "Buildings" or "Buildings2");
+        }
+
+        [Fact]
         public void WestCanopy_MatchesSealedBridge()
         {
             for (int y = 25; y <= 26; y++)

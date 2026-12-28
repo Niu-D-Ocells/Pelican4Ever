@@ -1587,6 +1587,10 @@ namespace Pelican4Ever.Modules
         /// </summary>
         private static void ApplyBridgeHandRetouches(xTile.Map bridgeMap, xTile.Tiles.TileSheet defaultSheet, bool eastPassageActive)
         {
+            // El suelo de hierba sustituye a la roca de BusStop. Una tesela transparente
+            // sigue bloqueando el paso en Buildings, así que hay que quitarla por completo.
+            ClearTile(bridgeMap.GetLayer("Buildings"), 16, 13);
+            ClearTile(bridgeMap.GetLayer("Buildings2"), 16, 13);
             foreach (BridgeRetouch r in BridgeRetouches.For(eastPassageActive))
             {
                 xTile.Tiles.TileSheet? sheet = string.IsNullOrEmpty(r.TileSheetId)
@@ -2884,7 +2888,7 @@ namespace Pelican4Ever.Modules
                 if (canShowOnClient || canShowOnHost)
                 {
                     welcomeNotified = true;
-                    QuestionDialog.ShowCornerNotice(I18n.Get("plaza.welcome"));
+                    QuestionDialog.ShowCornerNotice(I18n.Get("plaza.welcome"), dismissible: true);
                 }
             }
 
@@ -4860,6 +4864,13 @@ namespace Pelican4Ever.Modules
         {
             if (!Context.IsWorldReady || context == null)
                 return;
+
+            if (e.Button == SButton.MouseLeft && Game1.activeClickableMenu == null
+                && QuestionDialog.DismissCornerNotice(Game1.getMouseX(true), Game1.getMouseY(true)))
+            {
+                context.Helper.Input.Suppress(e.Button);
+                return;
+            }
 
             if (!e.Button.IsActionButton())
                 return;
