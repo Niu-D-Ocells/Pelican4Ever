@@ -35,6 +35,22 @@ namespace Pelican4Ever.Tests
             Assert.Equal(all.Count, all.Select(r => (r.Layer, r.X, r.Y)).Distinct().Count());
         }
 
+        [Theory]
+        [InlineData(1)]
+        [InlineData(2)]
+        public void TreeCanopyBaseTiles_AreRetouchedOnBack(int x)
+        {
+            BridgeRetouch retouch = Assert.Single(
+                BridgeRetouches.Common,
+                r => r.Layer == "Back" && r.X == x && r.Y == 11);
+
+            Assert.Equal(140, retouch.TileIndex);
+            Assert.DoesNotContain(
+                BridgeRetouches.Common,
+                r => r.X == x && r.Y == 11 &&
+                    (r.Layer == "Front" || r.Layer.StartsWith("AlwaysFront", StringComparison.Ordinal)));
+        }
+
         [Fact]
         public void Retouches_DoNotOverlapPortalsMailboxesOrMinecart()
         {

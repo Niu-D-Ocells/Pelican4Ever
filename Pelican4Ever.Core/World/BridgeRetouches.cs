@@ -93,8 +93,8 @@ namespace Pelican4Ever.Core.World
             new("Buildings2", 16, 13, 667),
             new("Buildings2", 29, 1, 330),
             new("Buildings2", 30, 1, 330),
-            new("Front", 1, 11, 140),
-            new("Front", 2, 11, 140),
+            new("Back", 1, 11, 140),
+            new("Back", 2, 11, 140),
         };
 
         /// <summary>
