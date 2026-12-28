@@ -12,6 +12,9 @@ public class GameClockTests
     [InlineData(6, 0, 600, false)]
     [InlineData(6, 9, 600, false)]
     [InlineData(6, 10, 610, false)]
+    [InlineData(6, 38, 630, false)]
+    [InlineData(6, 39, 630, false)]
+    [InlineData(6, 40, 640, false)]
     [InlineData(12, 34, 1230, false)]
     [InlineData(23, 59, 2350, false)]
     [InlineData(0, 0, 2400, false)]
@@ -108,6 +111,7 @@ public class GameClockTests
 
     [Theory]
     [InlineData(6, 0, 600)]
+    [InlineData(6, 38, 638)]
     [InlineData(12, 34, 1234)]
     [InlineData(0, 0, 2400)]
     [InlineData(1, 49, 2549)]

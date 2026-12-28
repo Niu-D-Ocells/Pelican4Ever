@@ -1,6 +1,9 @@
 using System.Collections.Generic;
+using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
 using Pelican4Ever.Core.World;
 using StardewValley;
+using StardewValley.Extensions;
 using StardewValley.Menus;
 
 namespace Pelican4Ever.Framework
@@ -94,7 +97,7 @@ namespace Pelican4Ever.Framework
         /// Muestra un aviso en la esquina inferior izquierda con ajuste automático de línea (<c>noIcon = true</c>),
         /// evitando que textos largos se recorten por la derecha a 1280×720. Compatible con PC y Android.
         /// </summary>
-        public static void ShowCornerNotice(string text, float durationMs = 10000f, int wrapWidth = 420)
+        public static void ShowCornerNotice(string text, float durationMs = 10000f, int wrapWidth = 420, bool dismissible = false)
         {
             if (string.IsNullOrWhiteSpace(text))
                 return;
@@ -103,11 +106,40 @@ namespace Pelican4Ever.Framework
                 ? Game1.parseText(text, Game1.dialogueFont, wrapWidth)
                 : text;
 
-            Game1.addHUDMessage(new HUDMessage(wrapped)
+            HUDMessage notice = dismissible ? new DismissibleNotice(wrapped) : new HUDMessage(wrapped);
+            notice.noIcon = true;
+            notice.timeLeft = durationMs;
+            Game1.addHUDMessage(notice);
+        }
+
+        public static bool DismissCornerNotice(int x, int y)
+        {
+            for (int i = Game1.hudMessages.Count - 1; i >= 0; i--)
             {
-                noIcon = true,
-                timeLeft = durationMs
-            });
+                if (Game1.hudMessages[i] is DismissibleNotice notice && notice.Bounds.Contains(x, y))
+                {
+                    Game1.hudMessages.RemoveAt(i);
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        private sealed class DismissibleNotice : HUDMessage
+        {
+            public Rectangle Bounds { get; private set; }
+
+            public DismissibleNotice(string text) : base(text) { }
+
+            public override void draw(SpriteBatch b, int i, ref int heightUsed)
+            {
+                base.draw(b, i, ref heightUsed);
+                // HUDMessage.noIcon apila desde abajo y reserva otra fila en pantallas estrechas.
+                Rectangle safe = b.GraphicsDevice.Viewport.GetTitleSafeArea();
+                Vector2 size = Game1.dialogueFont.MeasureString(message);
+                int y = safe.Bottom - heightUsed - (Game1.uiViewport.Width < 1400 ? 128 : 64);
+                Bounds = new Rectangle(safe.Left + 16, y, (int)size.X + 32, (int)size.Y + 32);
+            }
         }
     }
 }

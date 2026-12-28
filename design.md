@@ -115,6 +115,9 @@ El anfitrión y cada cliente deben ejecutar la versión de Pelican 4Ever que inc
 
 ### 4.5. Vida Urbana, Mascotas, Chat e Intersección con Mods
 
+* **Nombres de vecinos (#72)**. Cada cliente muestra los nombres de los demás granjeros visibles en el mismo mapa, incluidos anfitrión y agentes. Se ocultan durante escenas, eventos y gestos. Para desactivarlos, establece `"NeighborLabels": false` dentro de `Modules` en la configuración local.
+* **Bienvenida (#76)**. Al entregar por primera vez la carta inicial a un vecino sin residencia, se muestra un diálogo cuando puede actuar. La carta explica cómo elegir granja, consultar entradas libres y hablar en el chat. Se puede releer en Colecciones. Un clic sobre el aviso de la esquina lo cierra sin activar la herramienta.
+
 * **NPCs y Festivales:** *Micro-wandering* ($\pm 2$ casillas cada 45–90 s a mitad de velocidad) y festivales desacoplados en ventana `18:00–23:50` (`FestivalWindowStart = 1800`, `FestivalWindowEnd = 2350`), con reprogramación (`p4e_festival_move`), entrada/salida libre, tandas por inscripción y ceremonias automáticas.
 * **Mascotas de clientes (Épica 20):** Comprar un `Pet Bowl` en Robin dispara la visita de adopción de Marnie al despertar en la residencia del cliente y vincula la mascota de forma autoritativa.
 * **Integración con `PelicanChat` y `Nature In The Valley` (Épica 24):** Canales `/l`, `/g`, `/w` y puente Discord vía `HostEventLog` + `/api/v1/host/chat`; exposición de códigos de bioma NITV (`"0"`/`"Outside"`, `"1"`/`"Forest"`, `"2"`/`"Beach"`, `"3"`/`"Underground"`) en `Pelican4Ever.NITVCompat`, exclusión del buff transitorio `"NatCSpeedN"` del escalado temporal `85.7x` y permiso de redes NITV para visitantes.

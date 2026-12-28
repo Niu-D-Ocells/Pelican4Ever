@@ -6,6 +6,14 @@ namespace Pelican4Ever.Tests;
 
 public class OnboardingAndDialogueTests
 {
+    [Theory]
+    [InlineData(false, false, true)]
+    [InlineData(true, false, false)]
+    [InlineData(false, true, false)]
+    [InlineData(true, true, false)]
+    public void WelcomeLetter_OnlyOnFirstDelivery(bool read, bool queued, bool expected)
+        => Assert.Equal(expected, OnboardingQuestLogic.NeedsWelcomeLetter(read, queued));
+
     [Fact]
     public void PagedDialogue_SlicesEightFarmTypesIntoTwoFourItemPages()
     {
