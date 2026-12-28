@@ -197,17 +197,19 @@ namespace Pelican4Ever.Tests
         }
 
         [Fact]
-        public void MinecartPlazaLogic_ExposesEastBridgesWhenFarmSlotCountExceeds16()
+        public void MinecartPlazaLogic_ExposesEveryActiveBridge()
         {
             var dest16 = MinecartPlazaLogic.GetActiveMinecartDestinations(16);
-            Assert.Single(dest16);
+            Assert.Equal(3, dest16.Count);
             Assert.Equal(MinecartPlazaLogic.PlazaDestinationId, dest16[0].DestinationId);
+            Assert.Equal("Pelican4Ever_Bridge_2", dest16[1].DestinationId);
+            Assert.Equal("Pelican4Ever_Bridge_3", dest16[2].DestinationId);
 
             var dest32 = MinecartPlazaLogic.GetActiveMinecartDestinations(32);
-            Assert.Equal(5, dest32.Count); // Bridge 1 + Bridges 4..7
+            Assert.Equal(7, dest32.Count); // Bridges 1..7
 
             var dest64 = MinecartPlazaLogic.GetActiveMinecartDestinations(64);
-            Assert.Equal(13, dest64.Count); // Bridge 1 + Bridges 4..15
+            Assert.Equal(15, dest64.Count); // Bridges 1..15
             Assert.Contains("Pelican4Ever_Bridge_4", MinecartPlazaLogic.GetBridgeMinecartAction("Pelican4Ever_Bridge_4"));
         }
 

@@ -613,7 +613,7 @@ namespace Pelican4Ever.Modules
             }
             else if (e.NameWithoutLocale.IsEquivalentTo("Data/Minecarts"))
             {
-                // TASK-1501 / TASK-2407: Añadir la Plaza Central (Puente 1) y los puentes del este a la red nativa de vagonetas
+                // TASK-1501 / TASK-2407: Añadir todos los puentes activos a la red nativa de vagonetas
                 e.Edit(asset =>
                 {
                     var networks = asset.AsDictionary<string, StardewValley.GameData.Minecarts.MinecartNetworkData>().Data;

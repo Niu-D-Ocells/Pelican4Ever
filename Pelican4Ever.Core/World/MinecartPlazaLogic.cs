@@ -49,7 +49,7 @@ namespace Pelican4Ever.Core.World
         }
 
         /// <summary>
-        /// Devuelve todos los destinos de vagoneta activos en la Plaza (Puente 1 + puentes del este 4..N).
+        /// Devuelve todos los puentes activos como destinos de vagoneta, usando la Plaza para el Puente 1.
         /// </summary>
         public static IReadOnlyList<BridgeMinecartDestination> GetActiveMinecartDestinations(int farmSlotCount)
         {
@@ -62,7 +62,7 @@ namespace Pelican4Ever.Core.World
                 new(PlazaDestinationId, 1, HostPlazaLayout.BridgeName(1))
             };
 
-            for (int n = 4; n <= bridges; n++)
+            for (int n = 2; n <= bridges; n++)
             {
                 list.Add(new BridgeMinecartDestination(
                     GetDestinationIdForBridge(n),
@@ -75,7 +75,7 @@ namespace Pelican4Ever.Core.World
 
         /// <summary>
         /// Acción nativa de Stardew Valley 1.6 (<c>MinecartTransport</c>) asignada a la vagoneta del puente.
-        /// En <c>Pelican4Ever_Bridge_1</c> y en los puentes del este (<c>4..15</c>) excluye el propio destino
+        /// En el puente actual excluye el propio destino
         /// para no duplicar el punto actual en el menú.
         /// </summary>
         public static string GetBridgeMinecartAction(string bridgeLocationName)
@@ -84,7 +84,7 @@ namespace Pelican4Ever.Core.World
             {
                 if (n == 1)
                     return $"MinecartTransport {NetworkId} {PlazaDestinationId}";
-                if (n >= 4)
+                if (n >= 2)
                     return $"MinecartTransport {NetworkId} {GetDestinationIdForBridge(n)}";
             }
 

@@ -17,17 +17,45 @@ namespace Pelican4Ever.Tests
         }
 
         [Fact]
-        public void GetBridgeMinecartAction_ExcludesPlazaOnlyOnBridgeOne()
+        public void GetBridgeMinecartAction_ExcludesCurrentBridgeFromDestinationMenu()
         {
             Assert.Equal(
                 "MinecartTransport Default Pelican4Ever_Plaza",
                 MinecartPlazaLogic.GetBridgeMinecartAction("Pelican4Ever_Bridge_1"));
             Assert.Equal(
-                "MinecartTransport Default",
+                "MinecartTransport Default Pelican4Ever_Bridge_2",
                 MinecartPlazaLogic.GetBridgeMinecartAction("Pelican4Ever_Bridge_2"));
             Assert.Equal(
-                "MinecartTransport Default",
+                "MinecartTransport Default Pelican4Ever_Bridge_3",
                 MinecartPlazaLogic.GetBridgeMinecartAction("Pelican4Ever_Bridge_3"));
+            Assert.Equal(
+                "MinecartTransport Default Pelican4Ever_Bridge_4",
+                MinecartPlazaLogic.GetBridgeMinecartAction("Pelican4Ever_Bridge_4"));
+        }
+
+        [Theory]
+        [InlineData(4, 0)]
+        [InlineData(8, 1)]
+        [InlineData(9, 2)]
+        [InlineData(16, 3)]
+        [InlineData(32, 7)]
+        [InlineData(64, 15)]
+        public void GetActiveMinecartDestinations_IncludesEveryActiveBridge(int farmSlotCount, int expectedCount)
+        {
+            var destinations = MinecartPlazaLogic.GetActiveMinecartDestinations(farmSlotCount);
+
+            Assert.Equal(expectedCount, destinations.Count);
+            if (expectedCount > 0)
+            {
+                Assert.Equal(MinecartPlazaLogic.PlazaDestinationId, destinations[0].DestinationId);
+                Assert.Equal(1, destinations[0].BridgeNumber);
+            }
+
+            for (int i = 1; i < destinations.Count; i++)
+            {
+                Assert.Equal(i + 1, destinations[i].BridgeNumber);
+                Assert.Equal(HostPlazaLayout.BridgeName(i + 1), destinations[i].DestinationId);
+            }
         }
 
         [Fact]
