@@ -39,7 +39,7 @@ El número de puentes activos sale de `FarmSlotCount`: `⌈(FarmSlotCount − 4)
 
 * **Extremo de cadena.** El último puente activo se cierra con una valla en el lado sin vecino. Qué puente es depende de `FarmSlotCount`: con `32`, los puentes 6 y 7 cierran al este; con `64`, lo hacen 14 y 15.
 * **Tres dibujos.** `Abierto` tiene los dos pasos; `OesteSellado` y `EsteSellado`, uno. Sus TMX están en [`maps/tmx/`](mapas-tmx-paralelos.md). Casillas transitables conectadas (medido el 2026-12-23): 689, 685 y 685.
-* **Vagoneta de los puentes 2 y 3.** Permite salir, pero la red no ofrece volver a ellos: solo son destino el puente 1 y los del este.
+* **Destinos de vagoneta.** Todos los puentes activos (`1..N`) son destinos: el puente 1 usa `Pelican4Ever_Plaza` y los puentes 2..15 usan su propio identificador. La vagoneta omite el puente actual. Stardew muestra cinco destinos por página y añade navegación «siguiente/anterior» cuando hace falta.
 * **Puente 1.** Su destino se llama `Pelican4Ever_Plaza`, no `Pelican4Ever_Bridge_1`, y su paso este da a la Granja Host en `(2, 26)`.
 * **Fuera de la cadena activa.** Volver a un puente que ya no existe lleva a la Granja Host `(64, 16)` desde los puentes 1 a 3, y al gate correspondiente de `Town` desde los demás: `(128, 66)` los pares y `(128, 92)` los impares.
 * **No es permanente en el cliente.** `AlwaysActive = false`: el cliente registra los puentes activos al conocer la configuración del host (ADR-0005, `TASK-3014`).
@@ -76,8 +76,8 @@ Número de la residencia que se asigna por defecto a cada portal; el servidor pu
 | Puente | Norte izquierda | Norte derecha | Sur izquierda | Sur derecha | Destino de vagoneta | Dibujo |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | 05 | 06 | 07 | 08 | `Pelican4Ever_Plaza` | `Abierto` |
-| 2 | 09 | 10 | 11 | 12 | Solo salida | `Abierto` |
-| 3 | 13 | 14 | 15 | 16 | Solo salida | `OesteSellado` |
+| 2 | 09 | 10 | 11 | 12 | `Pelican4Ever_Bridge_2` | `Abierto` |
+| 3 | 13 | 14 | 15 | 16 | `Pelican4Ever_Bridge_3` | `OesteSellado` |
 | 4 | 17 | 18 | 19 | 20 | `Pelican4Ever_Bridge_4` | `Abierto` |
 | 5 | 21 | 22 | 23 | 24 | `Pelican4Ever_Bridge_5` | `Abierto` |
 | 6 | 25 | 26 | 27 | 28 | `Pelican4Ever_Bridge_6` | `Abierto` |
