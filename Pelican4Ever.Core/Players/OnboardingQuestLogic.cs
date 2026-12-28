@@ -11,6 +11,8 @@ namespace Pelican4Ever.Core.Players
         /// <summary>Clave de carta en <c>Data/Mail</c> con las instrucciones iniciales para vecinos.</summary>
         public const string WelcomeMailKey = "Pelican4Ever_WelcomeNeighbor";
 
+        public static bool NeedsWelcomeLetter(bool read, bool queued) => !read && !queued;
+
         /// <summary>
         /// Determina si el jugador local debe recibir el recordatorio persistente (misión del diario y carta)
         /// para fundar su primera granja.

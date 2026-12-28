@@ -615,8 +615,9 @@
   "onboarding.quest.title": "建立你的农场",
   "onboarding.quest.description": "欢迎来到鹈鹕镇 4Ever！步行前往中央广场北侧或南侧的空闲农场入口，或沿西边小路过桥，走入入口即可选择农场类型并安家。你也可以在聊天框输入 /doors 或 /residencias 查看空闲农场。",
   "onboarding.quest.objective": "前往中央广场或桥梁处的空闲入口",
+  "onboarding.dialogue": "欢迎来到山谷！输入 /doors 查看空闲的农场。信箱里有一份指南，读过后可以在收藏中再次查看。",
   "onboarding.mail.title": "欢迎来到鹈鹕镇 4Ever！",
-  "onboarding.mail.body": "你好，{{player}}：^^欢迎来到山谷！每位邻居都可以建立属于自己的农场。^^步行前往中央广场北侧或南侧的空闲入口，或沿西边小路过桥，走入入口即可选择你的农场类型。^^你也可以在聊天框输入 /doors 或 /residencias 查看哪些农场还空着。^^  - Pelican 4Ever",
+  "onboarding.mail.body": "你好，{{player}}：^^欢迎来到山谷！每位邻居都可以建立属于自己的农场。^^步行前往中央广场北侧或南侧的空闲入口，或沿西边小路过桥，走入入口即可选择你的农场类型。^^你也可以在聊天框输入 /doors 或 /residencias 查看哪些农场还空着。^^这里的一分钟也是现实中的一分钟。离开后，世界仍会继续运转。^^使用 /l 与附近的玩家聊天，或使用 /g 向整个山谷问好。^^  - Pelican 4Ever",
   "bed_logout.rejected_no_residence": "你还没有自己的房子，无法在这里睡觉。请先前往中央广场或过桥寻找空闲入口，建立你的农场。",
   "bed_logout.rejected_not_own_bed": "这不是你的床。你只能在自己家的床上休息。"
 }

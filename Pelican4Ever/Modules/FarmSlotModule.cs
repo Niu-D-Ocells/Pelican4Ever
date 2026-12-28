@@ -2872,7 +2872,10 @@ namespace Pelican4Ever.Modules
 
             bool hasResidence = context.WorldState.FindResidenceOf(Game1.player.UniqueMultiplayerID) != null;
 
-            if (!welcomeNotified && !hasResidence)
+            bool needsLetter = OnboardingQuestLogic.NeedsWelcomeLetter(
+                Game1.player.mailReceived.Contains(OnboardingQuestLogic.WelcomeMailKey),
+                Game1.player.mailbox.Contains(OnboardingQuestLogic.WelcomeMailKey));
+            if (!welcomeNotified && !hasResidence && (Context.IsMainPlayer || !needsLetter))
             {
                 bool canShowOnClient = !Context.IsMainPlayer
                     && hostPlazaLayoutSynced
@@ -2900,10 +2903,14 @@ namespace Pelican4Ever.Modules
                 return;
             }
 
-            if (!Game1.player.mailReceived.Contains(OnboardingQuestLogic.WelcomeMailKey)
-                && !Game1.player.mailbox.Contains(OnboardingQuestLogic.WelcomeMailKey))
+            if (needsLetter)
             {
+                if (!Context.IsPlayerFree)
+                    return;
+
                 Game1.player.mailbox.Add(OnboardingQuestLogic.WelcomeMailKey);
+                welcomeNotified = true;
+                Game1.drawObjectDialogue(I18n.Get("onboarding.dialogue"));
             }
 
             var quest = Game1.player.questLog.FirstOrDefault(q => q?.id.Value == OnboardingQuestLogic.ClaimFarmQuestId);
