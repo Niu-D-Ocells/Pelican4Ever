@@ -29,8 +29,6 @@ Documentos relacionados: [despliegue/cliente.md](despliegue/cliente.md) (guía c
 | --- | --- | --- |
 | Content Patcher | `Pathoschild.ContentPatcher` | 2.9.1 |
 | SpaceCore | `spacechase0.SpaceCore` | 1.28.4 |
-| Fashion Sense | `PeacefulEnd.FashionSense` | 7.5.0 |
-| Dr4co Dragon Body | `Dr4co.Stardew.FashionSenseBody` | 0.5.0 |
 | Nature In The Valley | `Nature.NatureInTheValley` | 1.3.4 |
 | Nature In The Valley Content | `Nature.NatureInValleyContent` | 1.3.4 |
 | SH's Wild Animals In The Valley | `SmolHooman.WildAnimalsInTheValley` | 1.2.1 |
