@@ -94,6 +94,7 @@ namespace Pelican4Ever
                 new AutoHostModule(),
                 new HeadlessRenderModule(),
                 new ClientLabRenderModule(),
+                new DrawBoundEventModule(),
                 new HeadlessEventGuardModule(),
                 new ClientPetAdoptionModule(),
                 new ModToggleModule()

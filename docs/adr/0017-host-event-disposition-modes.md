@@ -131,6 +131,13 @@ Fuera de `AdvancingDay`, un bloqueo desconocido nunca se convierte en una acció
 
 **Fundidos (TASK-2709).** Un `ShippingMenu` que admite entrada es una espera de entrada aunque siga activo `globalFade`: ese fundido es su estado nativo. Cualquier otro `Fade` o `Animation` sin progreso durante `HostEventFadeEscalationSeconds` se diagnostica (`Escalated`, `host.event.diagnosed`) sin actuar. Con un préstamo de render autorizado, el intento sobre el `ShippingMenu` vence a los 20 s, no antes, para que una negativa temprana no deje la espera protegida.
 
+**Eventos que solo avanzan al dibujarse (TASK-2713).** `QiPlaneEvent` lleva sus contadores de final en `draw()`: sin dibujado no termina nunca y ningún menú lo delata. `DrawBoundEventModule` lo salta según el modo:
+
+- `headless`: siempre, sin preguntar si se dibuja.
+- `human` y `agent`: solo si no han salido fotogramas reales en los últimos 120 ticks. Se miden las llamadas a `GameRunner.Draw`, no la configuración.
+
+Se salta al elegir el evento de la noche y, si se deja de dibujar a mitad, se termina por su salida nativa (`tickUpdate` devuelve `true`). No se pierde nada del mundo: `sawQiPlane` se apunta en el constructor. Es el único `FarmEvent` de Stardew 1.6.15 con esa dependencia (inventario del 29-dic-2026 sobre el código descompilado). El resto avanza en `tickUpdate` y **no debe saltarse**: varios aplican cambios de mundo en `setUp` o `makeChangesToLocation` (barco de Willy, JojaMart abandonado, loro dorado). Fuera de los `FarmEvent`, solo `SaveGameMenu` y `ShippingMenu` exigen dibujado, y ya lo fuerzan.
+
 ### 5. Orden de decisión
 
 En cada tick del hilo del juego:

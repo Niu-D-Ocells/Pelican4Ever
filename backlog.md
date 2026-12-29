@@ -2862,6 +2862,11 @@ El terremoto tiene una incidencia confirmada en Pelican4Ever. Para los demás ca
 
 > **Incidencia del 22 de diciembre de 2026 (CET).** A las 09:04:39 terminó con error la sesión de Voyager que movía a Yuki. A las 09:05:33 el host apareció en `Hospital`, y el comando `showItemsLost` del evento dejó abierto un `ItemListMenu`. `ClassifyMenu` lo trataba como `Other`: el guardián avanzó cinco diálogos y se quedó en `CurrentEvent`/`Unknown`, escalado y sin acción. El menú estuvo abierto 7 h 7 min. Mientras tanto no hubo checkpoints (`FestivalOrEvent`) y la salida de un jugador, a las 14:12, no se tramitó hasta las 16:12. Se cerró pulsando su OK por el puente de Voyager (`POST /item_list_ok`). No se perdieron objetos. No consta qué dañó a Yuki en `Forest`.
 
+- [ ] **TASK-2713: Saltar los eventos nocturnos que solo avanzan al dibujarse**
+  * **Contexto:** la noche del 2026-12-29 salió `QiPlaneEvent` con el dibujado suprimido. Sus contadores de final suben en `draw()`, así que el cambio de día se quedó parado 13 min y el reinicio lo deshizo: día perdido, sin copia en S3 y sin mantenimiento. Se habría repetido cada noche.
+  * **Arreglo:** `DrawBoundEventModule` y `DrawBoundEventPolicy` ([ADR-0017 §4](docs/adr/0017-host-event-disposition-modes.md)). `headless` lo salta siempre; `human` y `agent`, si no hay fotogramas reales.
+  * **Fuera de este arreglo:** `BirthingEvent`, `PlayerCoupleBirthingEvent` y `QuestionEvent` 2 esperan un nombre en `NamingMenu`. Si `RolloverStallBreaker` cierra ese menú, por lectura del código el evento no termina. Exige que el host tenga pareja con parto pendiente o animales que críen; hay que darles nombre, no saltarlos.
+
 - [ ] **TASK-2710: Confirmar la lista de objetos perdidos (`ItemListMenu`) en un host desatendido**
   * **Prioridad:** Alta (P1). Depende de `TASK-2705` y [ADR-0017](docs/adr/0017-host-event-disposition-modes.md).
   * **Arreglo:** `HostBlockingMenuKind.ItemListMenu`, acción y disposición `ConfirmItemList` y regla `vanilla.items-lost`. Pulsa el `okButton` nativo tras el plazo habitual, o tras 20 s si hay préstamo de render. El tipo se reconoce por nombre para no añadir referencias que puedan faltar en Android.

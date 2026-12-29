@@ -408,6 +408,8 @@ IP 不需要重新配对。服务器和客户端都必须使用这一版本。�
 `WorldNotReady`（标题画面或加载中）、`DrawRequiredMenu`（存档保存界面）、`Lease`
 （借用仍然有效）或 `Suppressed`（未绘制）。
 
+仅在绘制时才会推进的夜间事件（`QiPlaneEvent`）在主机不绘制时会被跳过，在 `headless` 模式下始终跳过；记录为 `host.event.resolved`（[ADR-0017](adr/0017-host-event-disposition-modes.md)）。
+
 ### `POST /api/v1/host/render`
 
 申请或撤销一次**带有效期的绘制借用**，供需要看到主机画面的人使用（操作菜单的 Stardew

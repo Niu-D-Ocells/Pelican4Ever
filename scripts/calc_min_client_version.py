@@ -38,6 +38,7 @@ HOST_ONLY_FILES = {
     "Pelican4Ever/Modules/FarmTypeModule.cs",
     "Pelican4Ever/Modules/HeadlessEventGuardModule.cs",
     "Pelican4Ever/Modules/HeadlessRenderModule.cs",
+    "Pelican4Ever/Modules/DrawBoundEventModule.cs",
     "Pelican4Ever/Modules/PersistenceModule.cs",
     "Pelican4Ever/Modules/ProbationTelemetryModule.cs",
     "Pelican4Ever/Modules/RolloverLockModule.cs",

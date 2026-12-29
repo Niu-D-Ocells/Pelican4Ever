@@ -426,6 +426,8 @@ saving until it has been rendered) and while there is a render lease.
 host), `WorldNotReady` (title or loading), `DrawRequiredMenu` (save screen), `Lease` (active
 lease) or `Suppressed` (not rendering).
 
+Night events that only advance while being drawn (`QiPlaneEvent`) are skipped when the host is not rendering, and always in `headless` mode; this is logged as `host.event.resolved` ([ADR-0017](adr/0017-host-event-disposition-modes.md)).
+
 ### `POST /api/v1/host/render`
 
 Requests or releases an expiring **render lease**, for whoever needs to see the host screen

@@ -485,6 +485,8 @@ Estado del **servidor sin dibujado** (`HeadlessRendering`). En un servidor desat
 
 `Reason`: `Disabled` (opción desactivada), `Attended` (sin `AutoHostSaveName`: hay una persona de host), `WorldNotReady` (título o carga), `DrawRequiredMenu` (pantalla de guardado o resumen de envíos con guardado privado), `Lease` (préstamo vigente) o `Suppressed` (sin dibujar).
 
+Los eventos nocturnos que solo avanzan al dibujarse (`QiPlaneEvent`) se saltan si el host no dibuja, y siempre en modo `headless`; queda anotado como `host.event.resolved` ([ADR-0017](adr/0017-host-event-disposition-modes.md)).
+
 ### `POST /api/v1/host/render`
 
 Pide o retira un **préstamo de dibujado** con caducidad, para quien necesite ver la pantalla del host (Stardew Voyager manejando menús, Putre o un diagnóstico). Cada solicitante tiene como mucho uno: pedirlo de nuevo lo renueva. Dura entre 1 y 120 minutos (se recorta); si quien lo pidió se cae, caduca solo y el host vuelve a no dibujar. `Minutes: 0` lo retira. No toca el estado del juego. Las capturas de `takeMapScreenshot` (las del puente de Voyager) no necesitan préstamo.
