@@ -194,6 +194,7 @@ ROUTING_RULES: list[tuple[str, tuple[str, ...], tuple[str, ...]]] = [
             "Pelican4Ever/Modules/CheckpointModule.cs",
             "Pelican4Ever/Modules/CheckpointSpikeModule.cs",
             "Pelican4Ever/Modules/HeadlessRenderModule.cs",
+            "Pelican4Ever/Modules/DrawBoundEventModule.cs",
             "Pelican4Ever/Modules/HeadlessEventGuardModule.cs",
             "Pelican4Ever/Modules/PersistenceModule.cs",
             "Pelican4Ever/Modules/StatusCommandModule.cs",
