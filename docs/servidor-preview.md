@@ -19,7 +19,7 @@ Documentos relacionados: [despliegue/cliente.md](despliegue/cliente.md) (guía c
 | --- | --- |
 | Stardew Valley | 1.6.15 (PC) · **1.6.15.3** (Android, solo cliente) |
 | SMAPI | PC: 4.1 o superior · Android (NRTnarathip, solo cliente): **SMAPI v4.3.2.1** con **SMAPI Launcher v1.1.7** |
-| Pelican 4Ever | **0.7.2+** en PC y Android (versión actual `0.7.2`, mínimo compatible en [ADR-0012](adr/0012-client-version-compatibility-and-branching.md)) |
+| Pelican 4Ever | **0.7.4+** en PC y Android (versión actual `0.7.4`, mínimo compatible en [ADR-0012](adr/0012-client-version-compatibility-and-branching.md)) |
 | Modpack | **Versiones exactas** (tabla abajo; en Android ver nota de `SpaceCore` en [despliegue/cliente-android.md](despliegue/cliente-android.md)) |
 | Aprobación de dispositivo | Sí, hay que emparejarse |
 
@@ -32,7 +32,6 @@ Documentos relacionados: [despliegue/cliente.md](despliegue/cliente.md) (guía c
 | Nature In The Valley | `Nature.NatureInTheValley` | 1.3.4 |
 | Nature In The Valley Content | `Nature.NatureInValleyContent` | 1.3.4 |
 | SH's Wild Animals In The Valley | `SmolHooman.WildAnimalsInTheValley` | 1.2.1 |
-| Pelican 4Ever NITV Compat | `Pelican4Ever.NITVCompat` | 1.0.0 |
 
 Nature In The Valley es la versión publicada por su autor, sin modificar. Pelican 4Ever no necesita
 un build propio de NITV.
@@ -53,7 +52,9 @@ reportes de errores.
 
 ### Paso 2 · Instala el mod y el modpack
 
-Descomprime [`Pelican4Ever.0.7.2.zip`](https://github.com/Niu-D-Ocells/Pelican4Ever/releases/tag/0.7.2) dentro de tu carpeta `Mods/` e instala el resto del modpack
+En Windows y Linux x64 puedes usar [PelicanLauncher](https://github.com/Niu-D-Ocells/PelicanLauncher/releases). Instala SMAPI primero, abre el perfil de preview y actualiza Pelican 4Ever. Descarga los mods externos desde sus enlaces y arrastra los ZIP a la ventana. El botón Jugar inicia SMAPI con la carpeta de mods del perfil. Si ya tenías acceso, importa tu archivo de identidad desde la instalación anterior antes de conectar. Guarda esa clave en privado.
+
+En Android sigue la [guía manual](despliegue/cliente-android.md). Para instalar manualmente en PC, descomprime [`Pelican4Ever.0.7.4.zip`](https://github.com/Niu-D-Ocells/Pelican4Ever/releases/tag/0.7.4) dentro de tu carpeta `Mods/` e instala el resto del modpack
 con **las versiones exactas** de la tabla de arriba. Detalle de rutas y permisos en
 [despliegue/cliente.md](despliegue/cliente.md).
 
@@ -110,7 +111,7 @@ Esta es una fase de pruebas: lo que reportes alimenta el backlog. Lo que convien
 | **Spa** | Una visita a las vías del tren regenera hasta 120 de energía y salud durante 2 horas reales |
 | **Mercado vecinal** | Compra y venta de cosechas y productos artesanales, con cobro aunque el comprador estuviera desconectado |
 | **Chat** | `/g` global, `/l` por proximidad, `/w` susurros privados |
-| **Fauna de NITV** | Animales e insectos en las 16 residencias, en la plaza y en los puentes (requiere el pack de compatibilidad) |
+| **Fauna de NITV** | Animales e insectos en las 16 residencias, en la plaza y en los puentes |
 | **Insectario** | Cada personaje lleva su colección de Nature In The Valley y Wild Animals y reclama cada recompensa una vez, al cumplir sus requisitos con sus propias donaciones. |
 | **Mascotas** | Recogida y adopción de mascotas desde la pestaña **Animales** del cliente |
 
@@ -127,7 +128,7 @@ inicial. El log del servidor dice el motivo exacto (`player.rejected`):
 - `no tiene el modpack del servidor: <ID> <tuversión> (el servidor usa <versión>).` → versión
   distinta.
 - `no usa SMAPI.` → estás arrancando el juego sin SMAPI.
-- `versión incompatible (…)` → tu versión del mod no coincide (se compara por *major.minor*).
+- `versión incompatible (…)` → tu versión del mod no coincide (comprueba la serie y el mínimo de cliente).
 
 ### «`<huella>`: escribe este código en #pelican-gate…»
 

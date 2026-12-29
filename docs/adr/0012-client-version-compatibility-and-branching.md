@@ -72,3 +72,7 @@ Al evaluar `0.5.3..0.5.4` con `scripts/calc_min_client_version.py`:
 
 * **Positivas:** despliegues solo-host en Putre sin forzar actualizaciones masivas de clientes PC/Android; hotfixes cliente sin reiniciar el servidor; regla objetiva, auditable y probada en CI; cero duplicación de código en los 32 módulos compartidos.
 * **Negativas:** ante un cambio en un módulo `Both`, la regla *fail-safe* exige revisar si es realmente inocuo (`--audit-safe`) o elevar `MinCompatibleClientVersion`.
+
+## Aplicación en 0.7.4
+
+El mínimo sube de `0.7.2` a `0.7.4` en PC y Android. Los retoques de puentes y destinos de vagonetas se calculan también en el cliente. Se aplica la regla de cambios de mundo al intervalo desde `0.7.2`, sin exenciones. El protocolo sigue en `2`.
