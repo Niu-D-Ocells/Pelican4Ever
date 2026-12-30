@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using System.Reflection.Emit;
 using HarmonyLib;
 using Lidgren.Network;
 using Pelican4Ever.Core.Admin;
@@ -26,6 +27,10 @@ namespace Pelican4Ever.Modules
         private Framework.ModContext context = null!;
         private static byte modContextMessageType;
 
+        // Only the synchronous kick for this peer should carry the version guard's explanation.
+        [ThreadStatic]
+        private static (long PlayerId, string Reason)? rejection;
+
         /// <summary>UniqueID → versión instalada en el host de cada mod de <c>RequiredClientMods</c>.</summary>
         private List<KeyValuePair<string, string>> requiredMods = new();
 
@@ -48,6 +53,10 @@ namespace Pelican4Ever.Modules
                 PatchCriticality.Security,
                 AccessTools.Method(multiplayerType, "OnServerProcessingMessage"),
                 prefix: new HarmonyMethod(typeof(ClientVersionGuardModule), nameof(BeforeServerMessage)));
+            context.Patch("LidgrenServer.kick.VersionReason", Name, PatchCriticality.Experience,
+                AccessTools.Method(typeof(LidgrenServer), "kick", new[] { typeof(long) }),
+                transpiler: new HarmonyMethod(typeof(ClientVersionGuardModule), nameof(ExplainRejection)),
+                optional: true);
             context.Helper.Events.Multiplayer.PeerContextReceived += OnPeerContextReceived;
             context.Helper.Events.GameLoop.GameLaunched += (_, _) => ResolveRequiredMods();
         }
@@ -146,7 +155,7 @@ namespace Pelican4Ever.Modules
             if (!Context.IsMainPlayer || !context.Config.RequireClientMod || e.Peer.IsHost)
                 return;
 
-            string? reason = GetRejectionReason(e.Peer);
+            string? reason = GetRejectionReason(e.Peer, out string key, out string detail);
             if (reason is null)
                 return;
 
@@ -165,15 +174,47 @@ namespace Pelican4Ever.Modules
             void KickNextTick(object? s, UpdateTickedEventArgs args)
             {
                 context.Helper.Events.GameLoop.UpdateTicked -= KickNextTick;
-                Game1.server?.kick(playerId);
+                var previous = rejection;
+                try
+                {
+                    rejection = (playerId, ClientSecurityModule.EntryReasonInEnglish(key)
+                        .Replace(EntryReasonText.CodeToken, detail));
+                }
+                catch (Exception ex)
+                {
+                    context.Monitor.Log($"[ClientVersionGuard] {ex.Message}", LogLevel.Warn);
+                }
+
+                try { Game1.server?.kick(playerId); }
+                finally { rejection = previous; }
             }
         }
 
-        private string? GetRejectionReason(IMultiplayerPeer peer)
+        // Change just the text passed to Disconnect. Keep the game's flush, cleanup and other kicks.
+        private static IEnumerable<CodeInstruction> ExplainRejection(IEnumerable<CodeInstruction> instructions)
         {
+            var codes = instructions.ToList();
+            var disconnect = AccessTools.Method(typeof(NetConnection), nameof(NetConnection.Disconnect), new[] { typeof(string) });
+            int index = codes.FindIndex(c => c.Calls(disconnect));
+            if (index < 0 || codes.Count(c => c.Calls(disconnect)) != 1)
+                throw new InvalidOperationException("No se encontró una llamada única a Disconnect en LidgrenServer.kick.");
+
+            codes.Insert(index, new CodeInstruction(OpCodes.Ldarg_1).MoveLabelsFrom(codes[index]));
+            codes.Insert(index + 1, CodeInstruction.Call(typeof(ClientVersionGuardModule), nameof(ReasonForKick)));
+            return codes;
+        }
+
+        private static string ReasonForKick(string original, long playerId) =>
+            rejection is { } current && current.PlayerId == playerId ? current.Reason : original;
+
+        private string? GetRejectionReason(IMultiplayerPeer peer, out string key, out string detail)
+        {
+            key = "entry.required";
+            detail = "SMAPI";
             if (!peer.HasSmapi)
                 return "no usa SMAPI.";
 
+            detail = $"Pelican 4Ever {context.Manifest.Version}";
             IMultiplayerPeerMod? mod = peer.Mods.FirstOrDefault(m => string.Equals(m.ID, context.Manifest.UniqueID, StringComparison.OrdinalIgnoreCase));
             if (mod is null)
                 return $"no tiene instalado {context.Manifest.Name}.";
@@ -185,7 +226,11 @@ namespace Pelican4Ever.Modules
                 ClientVersionPolicy.MinCompatibleClientVersion,
                 clientVersion);
             if (!versionDecision.IsCompatible)
+            {
+                key = "entry.version";
+                detail = $"Pelican 4Ever {clientVersion} -> {hostVersion}";
                 return versionDecision.RejectionReason;
+            }
 
             if (requiredMods.Count > 0)
             {
@@ -194,7 +239,10 @@ namespace Pelican4Ever.Modules
                     clientMods[m.ID] = m.Version.ToString();
                 var problems = ClientModRequirements.Check(requiredMods, clientMods);
                 if (problems.Count > 0)
+                {
+                    detail = EntryReasonText.RequiredVersions(problems);
                     return ClientModRequirements.DescribeRejection(problems);
+                }
             }
 
             return null;

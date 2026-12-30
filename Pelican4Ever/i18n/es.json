@@ -590,6 +590,8 @@
   "residence.marriage.need_residence": "Necesitas tener tu propia granja antes de casarte o de pedirle a alguien que viva contigo.",
   "farmhand.taken": "De otro jugador",
   "entry.not_invited": "Para visitar este valle necesitas una invitación y tener Pelican 4Ever al día.",
+  "entry.version": "{{code}}. Versión incompatible. Actualiza Pelican 4Ever con PelicanLauncher o a mano y vuelve a entrar.",
+  "entry.required": "{{code}}. Necesitas estas versiones para entrar. Instálalas y reinicia el juego.",
   "entry.outdated": "Tu Pelican 4Ever no está al día. ¡Actualízalo y vuelve!",
   "entry.already_here": "Tu granjero ya está en el valle.",
   "entry.revoked": "Tu invitación a este valle ya no es válida.",
