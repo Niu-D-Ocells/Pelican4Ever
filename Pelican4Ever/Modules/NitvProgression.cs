@@ -53,6 +53,11 @@ namespace Pelican4Ever.Modules
 
         public static void Apply(ModContext context, Type entryType)
         {
+            if (HarmonyNativeMethodFix.IsNeeded(entryType.Assembly))
+                context.PatchRegistry.TryExecute(context.Monitor, "FarmSlot.NiTV.HarmonyNet8", "FarmSlot",
+                    PatchCriticality.Experience, () => HarmonyNativeMethodFix.Apply(context.Harmony, entryType.Assembly),
+                    optional: true);
+
             context.PatchRegistry.TryExecute(context.Monitor, "FarmSlot.NiTV.PlayerProgression",
                 "FarmSlot", PatchCriticality.Experience, () =>
                 {
