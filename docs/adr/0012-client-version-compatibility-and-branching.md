@@ -76,3 +76,7 @@ Al evaluar `0.5.3..0.5.4` con `scripts/calc_min_client_version.py`:
 ## Aplicación en 0.7.4
 
 El mínimo sube de `0.7.2` a `0.7.4` en PC y Android. Los retoques de puentes y destinos de vagonetas se calculan también en el cliente. Se aplica la regla de cambios de mundo al intervalo desde `0.7.2`, sin exenciones. El protocolo sigue en `2`.
+
+## Aplicación en 0.7.5
+
+El mínimo pasa de `0.7.4` a `0.7.5` en PC y Android. Con Nature In The Valley 1.3.4 oficial, un cliente anterior puede consultar el registro compartido mientras el anfitrión usa el individual. La corrección afecta a ambos extremos. Se aplica la regla de módulos compartidos desde `0.7.4` sin exenciones y se mantiene el protocolo `2`.

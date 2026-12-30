@@ -176,8 +176,8 @@ namespace Pelican4Ever.Core.Networking
         /// recibe el campo de red estándar de un Cofre vanilla. <see cref="ProtocolRevision"/> sigue en <c>"2"</c>.
         /// </para>
         /// </summary>
-        /// <remarks>0.7.4 sincroniza los retoques de puentes y destinos de vagonetas entre host y cliente (ADR-0012).</remarks>
-        public static readonly SemVer MinCompatibleClientVersion = new(0, 7, 4);
+        /// <remarks>0.7.5 exige la colección individual con NITV oficial en ambos extremos (ADR-0012).</remarks>
+        public static readonly SemVer MinCompatibleClientVersion = new(0, 7, 5);
 
         private static readonly HashSet<string> HostOnlyFiles = new(StringComparer.OrdinalIgnoreCase)
         {
