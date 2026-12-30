@@ -120,6 +120,33 @@ namespace Pelican4Ever.Tests
         public void FarmType_IsShownByNameAndNeverByIdentifier(string farmType, string expected)
             => Assert.Equal(expected, PlazaCatalogFormatter.GetFarmTypeName(farmType));
 
+        [Theory]
+        [InlineData("entry.version", "Pelican 4Ever 0.7.4 -> 0.7.5")]
+        [InlineData("entry.required", "Nature.NatureInTheValley 1.3.4, spacechase0.SpaceCore 1.28.4")]
+        public void RejectionDetails_SurviveTranslation(string key, string details)
+        {
+            Assert.Contains(key, EntryReasonText.Keys);
+            string english = Load("default.json")[key];
+            string sent = english.Replace(EntryReasonText.CodeToken, details);
+            Assert.True(EntryReasonText.TryMatch(english, sent, out string code));
+            Assert.Equal(details, code);
+            foreach (string file in Banned.Keys)
+                Assert.Contains(details, Load(file)[key].Replace(EntryReasonText.CodeToken, code));
+        }
+
+        [Fact]
+        public void RejectionDetails_LimitTheListAndOmitPeerInput()
+        {
+            var problems = new[]
+            {
+                new ClientModProblem("One", "1.0", null),
+                new ClientModProblem("Two", "2.0", "untrusted"),
+                new ClientModProblem("Three", "3.0", null),
+                new ClientModProblem("Four", "4.0", null)
+            };
+            Assert.Equal("One 1.0, Two 2.0, Three 3.0 (+1)", EntryReasonText.RequiredVersions(problems));
+        }
+
         [Fact]
         public void EntryReasons_AreRecognisedInEveryLanguage()
         {

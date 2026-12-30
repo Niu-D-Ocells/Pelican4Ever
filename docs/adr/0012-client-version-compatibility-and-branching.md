@@ -80,3 +80,9 @@ El mínimo sube de `0.7.2` a `0.7.4` en PC y Android. Los retoques de puentes y 
 ## Aplicación en 0.7.5
 
 El mínimo pasa de `0.7.4` a `0.7.5` en PC y Android. Con Nature In The Valley 1.3.4 oficial, un cliente anterior puede consultar el registro compartido mientras el anfitrión usa el individual. La corrección afecta a ambos extremos. Se aplica la regla de módulos compartidos desde `0.7.4` sin exenciones y se mantiene el protocolo `2`.
+
+### Revisión de avisos de la 0.7.5
+
+El rechazo por versión en conexiones IP informa de la versión instalada y la del anfitrión como destino compatible. Si faltan dependencias o sus versiones difieren, indica hasta tres identificadores y versiones exigidas. El registro interno conserva el diagnóstico. Solo cambia el texto de la desconexión que ya se producía. El cliente traduce los motivos que reconoce y conserva el inglés para los demás.
+
+La revisión de `EntryReasonText` y la exposición interna del localizador de `ClientSecurityModule` se consideran seguras para clientes existentes. No cambian el criterio de admisión, los datos de partida ni el protocolo. Se conserva el mínimo `0.7.5`.

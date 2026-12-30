@@ -2327,7 +2327,7 @@ namespace Pelican4Ever.Modules
         }
 
         /// <summary>Texto en inglés: lo leen quienes aún no tienen acceso, que pueden usar una versión sin <see cref="LocalizeEntryReason"/>.</summary>
-        private static string EntryReasonInEnglish(string key)
+        internal static string EntryReasonInEnglish(string key)
             => context?.Helper.Translation.GetInAllLocales(key).TryGetValue("default", out Translation? text) == true
                 ? text.ToString()
                 : I18n.Get(key);

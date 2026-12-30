@@ -590,6 +590,8 @@
   "residence.marriage.need_residence": "You need a farm of your own before you can get married or ask someone to move in.",
   "farmhand.taken": "Someone else's farmer",
   "entry.not_invited": "You need an invitation and an up-to-date Pelican 4Ever to visit this valley.",
+  "entry.version": "{{code}}. Incompatible version. Update Pelican 4Ever with PelicanLauncher or manually, then rejoin.",
+  "entry.required": "{{code}}. Required to join. Install the listed versions and restart the game.",
   "entry.outdated": "Your Pelican 4Ever is out of date. Update it and come back!",
   "entry.already_here": "Your farmer is already in the valley.",
   "entry.revoked": "Your invitation to this valley is no longer valid.",

@@ -590,6 +590,8 @@
   "residence.marriage.need_residence": "你需要先有自己的农场，才能结婚或邀请别人同住。",
   "farmhand.taken": "其他玩家的角色",
   "entry.not_invited": "你需要收到邀请，并将 Pelican 4Ever 更新到最新，才能前往这座山谷。",
+  "entry.version": "{{code}}. 版本不兼容。请用 PelicanLauncher 或手动更新 Pelican 4Ever，然后重新加入。",
+  "entry.required": "{{code}}. 请安装所列版本并重新启动游戏后再加入。",
   "entry.outdated": "你的 Pelican 4Ever 版本太旧了。更新后再来吧！",
   "entry.already_here": "你的农夫已经在山谷里了。",
   "entry.revoked": "你的山谷邀请已经失效。",

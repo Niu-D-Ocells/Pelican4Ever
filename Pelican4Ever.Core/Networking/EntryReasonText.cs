@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace Pelican4Ever.Core.Networking
 {
@@ -12,12 +13,22 @@ namespace Pelican4Ever.Core.Networking
         {
             "entry.not_invited",
             "entry.outdated",
+            "entry.version",
+            "entry.required",
             "entry.already_here",
             "entry.revoked",
             "entry.banned",
             "entry.write_code",
             "admission.queue_full"
         };
+
+        /// <summary>Solo muestra los identificadores y versiones del anfitrión, sin repetir texto del cliente.</summary>
+        public static string RequiredVersions(IReadOnlyList<ClientModProblem> problems)
+        {
+            const int limit = 3;
+            string detail = string.Join(", ", problems.Take(limit).Select(p => $"{p.UniqueId} {p.RequiredVersion}"));
+            return problems.Count > limit ? $"{detail} (+{problems.Count - limit})" : detail;
+        }
 
         /// <summary>
         /// Compara <paramref name="message"/> con un texto traducido. Si el texto empieza por <c>{{code}}</c>,
