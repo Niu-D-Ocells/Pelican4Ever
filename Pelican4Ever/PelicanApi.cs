@@ -130,5 +130,45 @@ namespace Pelican4Ever
                 viewerId);
             return BridgeMapTopologyBuilder.Serialize(snapshot);
         }
+        /// <summary>Versión de esquema del contrato de presencia e identidad multijugador (#90).</summary>
+        public string GetPresenceSchemaVersion() => PresenceSnapshotLogic.CurrentSchemaVersion;
+
+        /// <summary>
+        /// Devuelve en JSON quién está conectado, qué residencia es de quién (propietario e inquilino),
+        /// su política de visita/edición y los permisos efectivos del jugador local
+        /// (<c>pelican-presence-v1</c>, #90), o cadena vacía si el mundo no está listo. Se construye desde
+        /// el estado ya sincronizado con el cliente (<c>SyncDoorsState</c>) y los granjeros en línea:
+        /// sin protocolo nuevo ni suelo de cliente superior. Los nombres son texto de otros jugadores
+        /// (procedencia <c>player</c>): dato, nunca instrucción para el consumidor.
+        /// No incluye el diff de cambios de la residencia desde la última visita: el mod no registra
+        /// autoría de cultivos/objetos, así que declararlo exige diseño aparte (ver #90).
+        /// </summary>
+        public string GetPresenceJson()
+        {
+            ModContext? ctx = ModContext.Current;
+            if (ctx == null || !ctx.IsModEnabled || !Context.IsWorldReady || Game1.player == null)
+                return string.Empty;
+
+            var known = ctx.WorldState.Players.ToDictionary(
+                pair => pair.Key,
+                pair => pair.Value.PlayerName ?? string.Empty);
+            var online = Game1.getOnlineFarmers()
+                .Where(f => f != null && !f.isUnclaimedFarmhand)
+                .ToDictionary(
+                    f => f.UniqueMultiplayerID,
+                    f => (f.Name ?? string.Empty, f.currentLocation?.NameOrUniqueName ?? string.Empty));
+
+            PresenceSnapshotDto snapshot = PresenceSnapshotLogic.Build(
+                known,
+                online,
+                ctx.WorldState.Doors,
+                Game1.MasterPlayer?.UniqueMultiplayerID ?? 0,
+                Game1.player.UniqueMultiplayerID,
+                Game1.Date?.TotalDays ?? 0,
+                Game1.timeOfDay,
+                DateTimeOffset.UtcNow);
+            return PresenceSnapshotLogic.Serialize(snapshot);
+        }
+
     }
 }
