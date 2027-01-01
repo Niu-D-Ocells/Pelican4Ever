@@ -46,6 +46,10 @@ La reordenación automática de muebles de inicio solo puede ejecutarse **una ve
 - Si el inquilino se marcha o es expulsado, la mascota **se queda** en la residencia. Si el propietario libera la parcela con inquilino, la mascota pasa con la residencia al nuevo titular (traspaso de `TASK-2308`).
 - Una residencia puede tener tantas mascotas como cuencos construidos, adopte quien adopte.
 
+### 5. Recibo observable del cajón de envío individual (#89)
+
+El cajón de envío es individual (matriz §1) y su cobro en el rollover debe ser acreditable sin deducirlo del oro: al cerrar el día el host captura el desglose por jugador (objeto × cantidad × importe y total) antes de que el juego cobre y vacíe los cajones, lo guarda con la partida (`Pelican4Ever.ShippingBinReceipts`) y lo muestra al jugador en el chat cuando entra, con el mensaje `ServerBroadcast` existente dirigido solo a él. Si al cargar se descarta la copia de cajones de un día anterior sin recibo de cobro, el envío se perdió entre reinicios y el aviso lo declara explícitamente (`lost`) en vez de desaparecer en silencio; un recibo cobrado nunca se degrada a perdido. Solo observabilidad: el cobro y su importe no cambian, y al no haber protocolo nuevo no se exige suelo de cliente superior.
+
 ## Consecuencias
 
 - Sustituye la regla de "mascota propia por residente" de `backlog.md` §23.0 Conflicto 5 y del criterio 3 de `TASK-2307`.

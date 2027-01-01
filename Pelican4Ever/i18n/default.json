@@ -621,5 +621,9 @@
   "onboarding.mail.title": "Welcome to Pelican 4Ever!",
   "onboarding.mail.body": "Hello {{player}},^^Welcome to the valley! Every neighbor can claim their own farm.^^Walk to any free farm entrance on the north or south edges of Central Plaza, or follow the western path across the bridges, and step into the entrance to choose your farm type.^^You can also type /doors (or /residencias) in chat to see which farms are free.^^The clock runs in real time. The world keeps going while you are away.^^Use /l to chat with nearby players or /g to greet the whole valley.^^  - Pelican 4Ever",
   "bed_logout.rejected_no_residence": "You can't sleep here because you don't have your own house yet. Walk to a free farm entrance in Central Plaza or across the bridges to start your farm.",
-  "bed_logout.rejected_not_own_bed": "This isn't your bed. You can only rest in the bed at your own house."
+  "bed_logout.rejected_not_own_bed": "This isn't your bed. You can only rest in the bed at your own house.",
+  "shipping_receipt.paid": "[Pelican] Shipping bin, day {{day}}: {{lines}}. Total: {{total}}g.",
+  "shipping_receipt.lost": "[Pelican] Shipping bin, day {{day}}: this shipment was lost between restarts and was NOT paid: {{lines}}. Total lost: {{total}}g.",
+  "shipping_receipt.line": "{{item}} x{{count}}: {{gold}}g",
+  "shipping_receipt.more": "+{{count}} more item(s)"
 }
