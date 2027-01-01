@@ -259,9 +259,9 @@ print("RESULT_JSON=" + json.dumps(result))
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Measure v0.5 residence tiers (16/32/64) on AWS VM via SSM.")
-    parser.add_argument("--profile", default="androtuxiano")
+    parser.add_argument("--profile", required=True)
     parser.add_argument("--region", default="eu-north-1")
-    parser.add_argument("--instance-id", default="i-053e53c1536f541fd")
+    parser.add_argument("--instance-id", required=True)
     parser.add_argument("--save-name", default="Pelican4Ever_999999999")
     parser.add_argument("--tiers", default="16,32,64")
     parser.add_argument("--output", default="")
