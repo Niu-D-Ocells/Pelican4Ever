@@ -622,8 +622,8 @@
   "onboarding.mail.body": "Hola, {{player}}:^^¡Te damos la bienvenida al valle! Cada vecino puede fundar su propia granja.^^Camina hasta cualquier entrada libre en los bordes norte o sur de la Plaza Central, o sigue el camino del oeste cruzando los puentes, y entra en la abertura para elegir tu tipo de granja.^^También puedes escribir /residencias en el chat para ver cuáles quedan libres.^^El reloj avanza al ritmo de la vida real. El mundo continúa cuando sales.^^Escribe /l para hablar con quienes estén cerca o /g para saludar a todo el valle.^^  - Pelican 4Ever",
   "bed_logout.rejected_no_residence": "No puedes dormir aquí porque todavía no tienes casa propia. Busca una entrada libre en la Plaza Central o cruzando los puentes para fundar tu granja.",
   "bed_logout.rejected_not_own_bed": "Esta no es tu cama. Solo puedes descansar en la cama de tu propia casa.",
-  "shipping_receipt.paid": "[Pelican] Cajón de envío, día {{day}}: {{lines}}. Total cobrado: {{total}}g.",
-  "shipping_receipt.lost": "[Pelican] Cajón de envío, día {{day}}: este envío se perdió entre reinicios y NO se cobró: {{lines}}. Total perdido: {{total}}g.",
+  "shipping_receipt.paid": "Cajón de envío, día {{day}}: {{lines}}. Total cobrado: {{total}}g.",
+  "shipping_receipt.lost": "Cajón de envío, día {{day}}: este envío se perdió entre reinicios y NO se cobró: {{lines}}. Total perdido: {{total}}g.",
   "shipping_receipt.line": "{{item}} x{{count}}: {{gold}}g",
   "shipping_receipt.more": "+{{count}} objeto(s) más"
 }
