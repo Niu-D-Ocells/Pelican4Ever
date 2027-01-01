@@ -33,6 +33,10 @@ Stardew Voyager presentaba dos bloqueos de integración con Pelican 4Ever:
 3. El fichero publica la identidad de partida (`Save.SaveFolderName`, `Save.UniqueIdForThisGame`, `Save.LoadId`, `FarmName`), estado `Health`, `Clock`, la lista `Players` (con `PlayerId`, `PlayerIdDigest` y `SaveId = sha256("{UniqueIdForThisGame}:{PlayerId}")`) y `BridgeTopology` (`pelican-bridge-topology-v1`).
 4. **Cero credenciales:** `PlayerStateSnapshotLogic.SerializeAndVerify` prohíbe explícitamente serializar `AdminApiToken`, `OwnerToken`, `OwnerTokenMasked`, `Bearer`, `Fingerprint`, `DiscordUserId` o cualquier clave de secreto antes de escribir a disco.
 
+### 3. Presencia, identidad y permisos observables (`pelican-presence-v1`, #90)
+
+`PelicanApi` expone además `GetPresenceSchemaVersion()` y `GetPresenceJson()`: instantánea JSON construida en host o cliente desde el estado ya sincronizado (`SyncDoorsState`) y los granjeros en línea, sin protocolo nuevo. Publica jugadores conocidos y conectados (nombre con procedencia `player` —texto de otro jugador, dato nunca instrucción—, ubicación solo si está conectado, residencia y rol `owner`/`tenant`/`none`) y residencias reclamadas (propietario, inquilino, `Policy`, `VisitorsCanEdit`, ids de amigos y permisos efectivos de entrada/edición del jugador local según `VisitorPermissionLogic`). No incluye el diff de cambios de la residencia desde la última visita: el mod no registra autoría de cultivos ni objetos, y declararlo exige diseño aparte (#90).
+
 ## Consecuencias
 
 * Los cambios de `PlayerStateFileWriter.cs` y `Pelican4Ever.Core/Admin/*` son exclusivos del host (`HostOnlyFiles` / `HostOnlyPrefixes` en `ClientVersionPolicy`) y no rompen la compatibilidad de clientes ni alteran `HostApiCatalog.Routes`.
